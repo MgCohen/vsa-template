@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Tests of the rule answers (the queries, src/framework/Kernel/Definition/Queries) and the Rules step of the engine on the fixture apps in tests/Fixtures/Architecture,
+  <!-- Tests of the rule answers (the queries, src/check/Queries) and the Rules step of the engine on the fixture apps in tests/Fixtures/Architecture,
        with a small test definition, and the pack variant of tests/Fixtures/PackVariant. -->
   <PropertyGroup>
     <RootNamespace>EngineCore.Tests</RootNamespace>
@@ -21,8 +21,9 @@
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/engine/Engine.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" Aliases="testing" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Architecture/*/*.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/PackVariant/PackVariant.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/PackVariant/App/Packs/Ecs/Definition/Ecs.Definition.csproj" />

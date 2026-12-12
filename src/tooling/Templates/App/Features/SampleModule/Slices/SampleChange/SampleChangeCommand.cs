@@ -1,5 +1,5 @@
 namespace SampleApp.Features.SampleModule.Slices.SampleChange;
 
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Messages.Contracts;
 
 public sealed record SampleChangeCommand : ICommand<SampleChangeResult>;

@@ -7,19 +7,19 @@ using Facts.Domain.Shared.Dll;
 sealed class DllMemberReader {
     const string Indexer = "this[]";
     const int TrivialConstructorSize = 7;
-    const string ParamArray = "System.ParamArrayAttribute";
 
     readonly Type type;
     readonly DllContext context;
-    readonly int fallbackLine;
     readonly ILookup<int, TypeName> implements;
+    readonly Dictionary<DllMember, IReadOnlyList<TypeName>> limits = new(ReferenceEqualityComparer.Instance);
 
-    public DllMemberReader(Type type, DllContext context, int fallbackLine) {
+    public DllMemberReader(Type type, DllContext context) {
         this.type = type;
         this.context = context;
-        this.fallbackLine = fallbackLine;
         implements = new Implementations(type, context).Read();
     }
+
+    public IReadOnlyList<TypeName> LimitTypes(DllMember member) => limits.TryGetValue(member, out var found) ? found : [];
 
     public IReadOnlyList<MethodInfo> Accessors => [.. Properties().SelectMany(AccessorsOf).Concat(Events().SelectMany(AccessorsOf))];
 
@@ -69,47 +69,45 @@ sealed class DllMemberReader {
         || context.Symbols.BodyOf(Handle(constructor)) is not { Size: <= TrivialConstructorSize };
 
     DllMember Field(FieldInfo field) => new(
-        field.Name, DllMemberKind.Field, ReflectionAccess.Of(field),
-        new DllMemberTraits(field.IsStatic, false, false, false, false, field.IsInitOnly, field.IsLiteral, false,
-            ReflectionFlags.IsCompilerMade(field)),
-        fallbackLine, Shape(() => field.FieldType));
+        field.Name, DllMemberKind.Field, ReflectionAccess.Of(field), ReflectionFlags.IsCompilerMade(field), Shape(() => field.FieldType));
 
     DllMember Property(PropertyInfo property) {
         var get = property.GetGetMethod(true);
         var set = property.GetSetMethod(true);
-        var any = get ?? set!;
         var parameters = ReflectionFlags.Safe(() => property.GetIndexParameters(), []);
         return new DllMember(
             parameters.Length > 0 ? Indexer : property.Name, DllMemberKind.Property, ReflectionAccess.Widest([get, set]),
-            Traits(any) with { IsReadOnly = set is null, IsImplicit = ReflectionFlags.IsCompilerMade(property) },
-            LineOf(any), Shape(() => property.PropertyType)) {
+            ReflectionFlags.IsCompilerMade(property), Shape(() => property.PropertyType)) {
             Parameters = [.. parameters.Select(Parameter)],
             Implements = [.. AccessorsOf(property).SelectMany(m => implements[m.MetadataToken]).Distinct()],
-            Get = get is null ? null : ReflectionAccess.Of(get),
-            Set = set is null ? null : ReflectionAccess.Of(set),
         };
     }
 
     DllMember Event(EventInfo declared) {
         var add = declared.GetAddMethod(true)!;
         return new DllMember(
-            declared.Name, DllMemberKind.Event, ReflectionAccess.Of(add),
-            Traits(add) with { IsImplicit = ReflectionFlags.IsCompilerMade(declared) }, LineOf(add), Shape(() => declared.EventHandlerType!)) {
+            declared.Name, DllMemberKind.Event, ReflectionAccess.Of(add), ReflectionFlags.IsCompilerMade(declared),
+            Shape(() => declared.EventHandlerType!)) {
             Implements = [.. AccessorsOf(declared).SelectMany(m => implements[m.MetadataToken]).Distinct()],
         };
     }
 
     DllMember Constructor(ConstructorInfo constructor) => new(
-        constructor.Name, DllMemberKind.Constructor, ReflectionAccess.Of(constructor), Traits(constructor), LineOf(constructor), null) {
+        constructor.Name, DllMemberKind.Constructor, ReflectionAccess.Of(constructor), ReflectionFlags.IsCompilerMade(constructor), null) {
         Parameters = [.. ReflectionFlags.Safe(() => constructor.GetParameters(), []).Select(Parameter)],
     };
 
-    DllMember Method(MethodInfo method) => new(
-        method.Name, KindOf(method), ReflectionAccess.Of(method), Traits(method), LineOf(method), Shape(() => method.ReturnType)) {
-        Parameters = [.. ReflectionFlags.Safe(() => method.GetParameters(), []).Select(Parameter)],
-        TypeParameters = method.IsGenericMethodDefinition ? [.. method.GetGenericArguments().Select(DllTypeParameters.Of)] : [],
-        Implements = [.. implements[method.MetadataToken].Distinct()],
-    };
+    DllMember Method(MethodInfo method) {
+        var member = new DllMember(
+            method.Name, KindOf(method), ReflectionAccess.Of(method), ReflectionFlags.IsCompilerMade(method), Shape(() => method.ReturnType)) {
+            Parameters = [.. ReflectionFlags.Safe(() => method.GetParameters(), []).Select(Parameter)],
+            Implements = [.. implements[method.MetadataToken].Distinct()],
+        };
+        if (method.IsGenericMethodDefinition) {
+            limits[member] = [.. method.GetGenericArguments().SelectMany(DllTypeParameters.LimitTypes)];
+        }
+        return member;
+    }
 
     static DllMemberKind KindOf(MethodInfo method) => method.Name switch {
         "Finalize" when method.IsFamily && ReflectionFlags.Safe(() => method.GetParameters().Length, 1) == 0 => DllMemberKind.Destructor,
@@ -117,29 +115,13 @@ sealed class DllMemberReader {
         _ => DllMemberKind.Method,
     };
 
-    static DllMemberTraits Traits(MethodBase method) {
-        var isOverride = method.IsVirtual && !method.Attributes.HasFlag(MethodAttributes.NewSlot);
-        var isInterface = method.DeclaringType?.IsInterface == true;
-        return new DllMemberTraits(
-            method.IsStatic, method.IsAbstract,
-            method.IsVirtual && !isOverride && !method.IsAbstract && !method.IsFinal && !isInterface,
-            isOverride, isOverride && method.IsFinal, ReflectionFlags.IsReadOnly(method), false, ReflectionFlags.IsAsync(method),
-            ReflectionFlags.IsCompilerMade(method));
-    }
-
     static DllParameter Parameter(ParameterInfo parameter) {
         var type = ReflectionFlags.Safe<Type?>(() => parameter.ParameterType, null);
-        var passing = type is not { IsByRef: true } ? null : parameter.IsIn ? "in" : parameter.IsOut ? "out" : "ref";
-        var isParams = ReflectionFlags.Safe(() => parameter.GetCustomAttributesData()
-            .Any(a => a.AttributeType.FullName == ParamArray), false);
-        return new DllParameter(
-            parameter.Name ?? "", (type is null ? null : Shape(() => type)) ?? new DllShape("", []), parameter.IsOptional, isParams, passing);
+        return new DllParameter((type is null ? null : Shape(() => type)) ?? new DllShape("", []), type is { IsByRef: true });
     }
 
     static DllShape? Shape(Func<Type> read) => ReflectionFlags.Safe<DllShape?>(() => ReflectionShapes.Of(read()), null);
 
     static System.Reflection.Metadata.MethodDefinitionHandle Handle(MethodBase method) =>
         System.Reflection.Metadata.Ecma335.MetadataTokens.MethodDefinitionHandle(method.MetadataToken);
-
-    int LineOf(MethodBase method) => context.Symbols.PointsOf(Handle(method)).Select(p => p.Line).DefaultIfEmpty(fallbackLine).First();
 }

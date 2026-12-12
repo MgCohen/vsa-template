@@ -2,24 +2,24 @@ namespace Engine.Tests;
 
 using Facts.Infrastructure.Json;
 using global::Tests.Shared;
-using Umpire.CheckModel;
-using Umpire.Config;
+using Umpire.Vsa.Domain;
+using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepositoryTests {
-    const string Pattern = StateLayout.StampExtension;
+    const string Pattern = ".sample";
 
     [Test]
     public async Task A_saved_entity_reads_back_with_its_id_and_value() {
         var folder = TempFolder.Create();
         try {
             var files = In(folder);
-            files.Add(new StampRecord("src/engine", "one"));
+            files.Add(new Sample("src/engine", "one"));
             await files.SaveChangesAsync(CancellationToken.None);
 
             var read = await In(folder).GetAsync("src/engine", CancellationToken.None);
 
             Assert.Multiple(() => {
-                Assert.That(File.Exists(Path.Combine(folder, "src.engine.stamp")), Is.True);
+                Assert.That(File.Exists(Path.Combine(folder, "src.engine.sample")), Is.True);
                 Assert.That(read?.Id, Is.EqualTo("src/engine"));
                 Assert.That(read?.Value, Is.EqualTo("one"));
             });
@@ -33,10 +33,10 @@ public sealed class JsonFileRepositoryTests {
         var folder = TempFolder.Create();
         try {
             var files = In(folder);
-            var stamp = new StampRecord("app", "one");
-            files.Add(stamp);
+            var sample = new Sample("app", "one");
+            files.Add(sample);
             await files.SaveChangesAsync(CancellationToken.None);
-            files.Remove(stamp);
+            files.Remove(sample);
             await files.SaveChangesAsync(CancellationToken.None);
 
             Assert.That(await files.ListAsync(_ => true, CancellationToken.None), Is.Empty);
@@ -49,7 +49,7 @@ public sealed class JsonFileRepositoryTests {
     public async Task A_file_with_no_id_is_not_an_entity() {
         var folder = TempFolder.Create();
         try {
-            await File.WriteAllTextAsync(Path.Combine(folder, "old.stamp"), "{\"path\":\"old\",\"value\":\"one\"}");
+            await File.WriteAllTextAsync(Path.Combine(folder, "old.sample"), "{\"path\":\"old\",\"value\":\"one\"}");
 
             await Assert.MultipleAsync(async () => {
                 Assert.That(await In(folder).GetAsync("old", CancellationToken.None), Is.Null);
@@ -60,6 +60,15 @@ public sealed class JsonFileRepositoryTests {
         }
     }
 
-    static JsonFileRepository<StampRecord, string> In(string folder) =>
-        new JsonFiles([]).In<StampRecord, string>(folder, Pattern, id => id.Replace('/', '.'));
+    static JsonFileRepository<Sample, string> In(string folder) =>
+        new JsonFiles([]).In<Sample, string>(folder, Pattern, id => id.Replace('/', '.'));
+
+    sealed class Sample : Entity<string> {
+        public Sample(string id, string value) {
+            Id = id;
+            Value = value;
+        }
+
+        public string Value { get; }
+    }
 }

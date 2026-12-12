@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Resources;
 using Resources.Domain.Shared;
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Vsa.Commands;
 using Umpire.Messages.Contracts;
 
 public sealed class CommandTests {
@@ -55,7 +55,7 @@ public sealed class CommandTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => builder.Build());
 
-        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:").And.EndWith("Remove one of them."));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two nearest responders:").And.EndWith("or remove one of them."));
     }
 
     static Task<WebRun> Start(params Umpire.Kernels.Module[] modules) => WebApps.OnTestServer(modules).Start();

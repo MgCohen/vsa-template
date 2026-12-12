@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Notebook.Slices.GetNote;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 using VsaApp.Features.Notebook.Slices.Shared;
 
 sealed class GetNoteHandler(IEnumerable<TitleCheck> checks) : RequestHandler<GetNoteRequest, GetNoteResponse> {

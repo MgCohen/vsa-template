@@ -6,17 +6,16 @@ The framework obeys the limits that Unity 6 gives, and a test checks each limit 
 
 | Limit | Value | Set in | Test |
 |---|---|---|---|
-| Target of the portable projects | `netstandard2.0` only (one build for Unity, .NET apps, the engine and the compiler) | `Directory.Build.props` (`UmpirePortableLayer`) | `PortableTargetTests` |
+| Target of the portable projects | `netstandard2.0` only (one build for Unity, .NET apps, the engine and the compiler) | The `TargetFramework` of each project file | `PortableTargetTests` |
 | APIs of the portable projects | `netstandard2.0` only | The compiler, on the `netstandard2.0` target | The build |
 | `Microsoft.Extensions` on `netstandard2.0` | 8.0 | `Directory.Packages.props` | `PortableReferenceTests` |
 | Roslyn of the analyzer entry | 4.10 at most | `src/engine/Entries/Analyzer/Engine.Analyzer.csproj` | `AnalyzerRoslynTests` |
-| Target of the analyzer items | `netstandard2.0` | `Directory.Build.props` (`UmpireEngineCore`) | `AnalyzerRoslynTests` |
+| Target of the analyzer items | `netstandard2.0` | The `TargetFramework` of each project file | `AnalyzerRoslynTests` |
 | Compiler assemblies of the analyzer items | SCI and `System.Reflection.Metadata` 8.0 at most, other references in the analyzer folder | `Directory.Packages.props` | `AnalyzerRoslynTests` |
 | The analyzer entry loads and reads `.umpireconfig` in the Unity compiler | .NET 8, Roslyn 4.10, SCI 8.0 | The analyzer items | `AnalyzerLoadTests` |
-| The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | `Directory.Build.props` (`UmpireEngineLayer`) | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
-| Target of `Umpire.Markers` | `netstandard2.0` | `src/framework/Kernel/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
+| The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | The `TargetFramework` of each project file | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
 
-The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
+The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a portable project (`TargetFramework` `netstandard2.0`), also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
 
 The reasons for the limits:
 
@@ -76,7 +75,7 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 | `--project` | Optional. With no `--project`, the block search starts at `--block` |
 | Projects of the block | From `State/Facts/`. With facts files, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
 | `Definition/` with an asmdef | Valid if a facts file has its root in `Definition/`: no `UMP030308` |
-| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `umpire-definitions/` copy |
+| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `--definitions` |
 | Unity packages | No facts file: `Library/` and `Packages/` are ignored folders |
 
 ## Build output
@@ -94,24 +93,30 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 
 | Layer | Package | Unity |
 |---|---|---|
-| Domain | `Umpire.Vsa.Domain` | Yes |
+| Domain | `Umpire.Vsa` (`Domain/`) | Yes |
 | Contracts (`IMessage`, `Envelope`, `Result`) | `Umpire.Messages.Contracts` | Yes |
 | Handler pipeline | `Umpire.Kernels` (namespace `Umpire.Messages.Handlers`) | Yes |
-| Contracts, commands and events | `Umpire.Vsa.Contracts.Commands`, `Umpire.Vsa.Contracts.Events` | Yes |
-| Handlers, commands and events | `Umpire.Vsa.Handlers.Commands`, `Umpire.Vsa.Handlers.Events` | Yes |
-| Infrastructure | `Umpire.Vsa.Infrastructure` | Yes |
+| Contracts and handlers, commands and events | `Umpire.Vsa` (`Commands/`, `Events/`) | Yes |
+| Infrastructure | `Umpire.Vsa` (`Infrastructure/`) | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
-| Composition | `Umpire.Vsa.Composition` | Yes, without presenters. `VsaKernel` and `Plugin` are here |
-| Contracts, requests | `Umpire.Vsa.Contracts.Requests` | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
-| Handlers, requests | `Umpire.Vsa.Handlers.Requests` | Yes |
-| Presenters | `Umpire.Vsa.Presenters` | Yes |
-| Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
+| Kernel top | `Umpire.Vsa` (`VsaKernel.cs`) | Yes, without presenters. `VsaKernel` is here |
+| Contracts, requests | `Umpire.Messages.Contracts` (core) | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
+| Handlers, requests | `Umpire.Vsa` (`Requests/`) | Yes |
+| Presenters | `Umpire.Vsa` (`Presenters/`) | Yes |
+| Architecture definition | `Umpire.Architecture`, `Umpire.Check`, `Umpire.Kernels.Definition`, `Umpire.Vsa.Definition` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
 | The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`src/packages/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |
 | The VSA kernel: each VSA layer above except the views, in one DLL | `Umpire.Vsa` (`src/packages/Vsa/Umpire.Vsa.Kernel.csproj`) | Yes. Unity vendors this DLL, not the projects above |
 | Host; Views | ASP.NET Core packages | No: ASP.NET Core |
 
 ## Rules for the netstandard2.0 target
+
+The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and eleven framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Check, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Types, Umpire.Vsa, Umpire.Vsa.Definition and Umpire.Vsa.Plugins.JsInterop.Contracts (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a request, a command, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
+
+- In these projects, use only APIs of `netstandard2.0` and the 8.0 `Microsoft.Extensions` packages.
+- Do not use default interface methods, `Index` or `Range`: `netstandard2.0` does not support them.
+- Do not add a `net8.0` target or `#if NET` code to them. Put .NET-only code in a .NET-only DLL, for example SIGTERM in the console and web hosts.
+- The .NET-only DLLs and the engine get the 8.0 `Microsoft.Extensions` packages through `Umpire.dll`, unless they reference a newer version directly.
 
 The portable projects target `netstandard2.0`, and not `netstandard2.1`, because the engine will run in the compiler as an analyzer. An analyzer must target `netstandard2.0`: the .NET Framework compiler of Visual Studio cannot load `netstandard2.1`. Unity loads `netstandard2.0` libraries.
 
@@ -139,11 +144,19 @@ The Umpire DLLs do not reference `Microsoft.Extensions.Configuration`, `Logging`
 |---|---|---|
 | The thread of `Run` | `LocalHost.Start` keeps `SynchronizationContext.Current`. If `Run` is not on the main thread, each publish runs on the thread of its caller | Call `Run` on the main thread, and add a test that a publish from a worker thread runs on the main thread |
 | `Stop` on the main thread | The stop cancels a send that waits for its post to the main thread. It still waits for a send that started. If that send then waits for the main thread (an `await` with no `ConfigureAwait(false)`), the stop and the send wait for each other | A test with a send in progress at the exit of Play Mode |
-| A synchronous `Send` | `host.Send` waits for its task. On the main thread it runs at once. From a worker thread it waits for the next frame | Use `SendAsync` from a worker thread |
+| A blocking wait on a send | `SendAsync(...).GetAwaiter().GetResult()` blocks the thread of the caller until the task completes. On the main thread the send runs at once. From a worker thread the wait lasts until the next frame | Use `await SendAsync` from a worker thread |
 | A scope with no context | The router runs the pipeline of a scope with no context on the thread pool (`Task.Run`). WebGL has no thread pool | A WebGL player with two scopes, or always a context in each joined scope |
 | A delay of one frame | A run from the router to the main thread starts on the next frame of `UnitySynchronizationContext` | Accept, or measure in a player |
 | More than one scope | One `LocalHost` gives one joined scope, so the router has no other scope to reach. A Unity app with more clients (for example one scope for each window) joins each scope with `JoinRouter()` | The scope design of vsa-unity |
 | The exit of Play Mode | If the app does not stop, its scope stays joined and its presenters stay alive | The stop of the app at the exit of Play Mode and at a domain reload |
+
+## Other items for vsa-unity
+
+| Item | What can occur | What vsa-unity examines |
+|---|---|---|
+| A handler call with a struct type argument | The pipeline closes one handler call for each pair of message and response at run time with `MakeGenericType` (`HandleCalls`). Each event closes it over `Unit`, a struct, and an `ICommand<int>` command closes it over `int`. On an IL2CPP player, a call with a struct type argument can fail. Accepted for now | A player with an event and an `ICommand<int>` command, before a Unity release |
+| The settings of a module | `UmpireConfigSettings` binds the settings of a module with reflection on the public setters (#388). Under IL2CPP stripping, a removed setter is skipped with no error | A player build with module settings, at the next consumer update |
+| The archive paths | The release archive has the folders `runtime/netstandard2.0/` and `definition/netstandard2.0/` (`docs/consumers.md`) | The paths that vsa-unity reads |
 
 ## Non-goals
 

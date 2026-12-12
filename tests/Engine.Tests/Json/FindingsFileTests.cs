@@ -1,7 +1,7 @@
+using Tests.Shared;
 using Engine.Tests.Json.Sarif;
 using Jobs.Infrastructure;
 using Operations.Domain.Shared;
-using Operations.Infrastructure;
 using Umpire.Architecture;
 
 namespace Engine.Tests.Json;
@@ -11,12 +11,11 @@ public sealed class FindingsFileTests {
 
     [SetUp]
     public void Start() {
-        root = Path.Combine(Path.GetTempPath(), "umpire-findings-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(root);
+        root = TempFolder.Create();
     }
 
     [TearDown]
-    public void Stop() => Directory.Delete(root, recursive: true);
+    public void Stop() => TempFolder.Delete(root);
 
     string File => Path.Combine(root, FindingsFile.Name);
 
@@ -48,33 +47,7 @@ public sealed class FindingsFileTests {
     }
 
     [Test]
-    public void The_cache_gives_the_findings_of_a_block_with_the_same_stamp_and_their_severity_before_the_mode() {
-        var block = Path.Combine(root, "Game");
-        var lowered = new Finding("UMP020303", FindingSeverity.Warning, "text") {
-            Kind = FindingKind.Rule, Block = block, Lowered = new Lowered(FindingSeverity.Error, LoweredReason.Mode),
-        };
-        FindingsFile.Write(File, root, [lowered], new Dictionary<string, string> { [block] = "s1" });
-        var log = new OperationLog();
-        var cache = FindingsCache.Of(log, File, "");
-
-        Assert.Multiple(() => {
-            Assert.That(cache.Replay(block.ToUpperInvariant(), "s2"), Is.False);
-            Assert.That(cache.Replay(block.ToUpperInvariant(), "s1"), Is.True);
-            Assert.That(log.Findings.Where(f => f.Code == "UMP020303"), Is.EqualTo(new[] {
-                lowered with { Severity = FindingSeverity.Error, Lowered = null },
-            }));
-        });
-    }
-
-    [Test]
-    public void The_cache_replays_a_block_that_is_the_root_folder() {
-        FindingsFile.Write(File, root, [], new Dictionary<string, string> { [root] = "s1" });
-
-        Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.True);
-    }
-
-    [Test]
-    public void A_SARIF_file_of_another_tool_is_no_cache() {
+    public void A_SARIF_file_of_another_tool_gives_no_findings() {
         System.IO.File.WriteAllText(File, """
             {
               "version": "2.1.0",
@@ -86,10 +59,7 @@ public sealed class FindingsFileTests {
             }
             """);
 
-        Assert.Multiple(() => {
-            Assert.That(FindingsFile.Read(File), Is.Null);
-            Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.False);
-        });
+        Assert.That(FindingsFile.Read(File), Is.Null);
     }
 
     [Test]

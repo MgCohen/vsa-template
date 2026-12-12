@@ -12,11 +12,9 @@ using Cards.Domain.Shared;
 using Cards.Slices.PayCost;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Vsa.Commands;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 
 public sealed class PipelineTests {
     TestBuild host = null!;
@@ -93,7 +91,7 @@ public sealed class PipelineTests {
 
     [Test]
     public async Task A_fault_that_the_runner_catches_gives_a_failed_result() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>)).Runner<CatchRunner>()
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>)).Runner<CatchRunner>()
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new FailCommand());
@@ -105,18 +103,18 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_synchronous_run_completes_at_once() {
-        var inline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
+        var inline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
 
         var sent = inline.SendAsync<int>(new StrikeCommand(3));
 
         Assert.That(sent.IsCompleted, Is.True);
-        Assert.That(sent.Result.Value, Is.EqualTo(3));
+        Assert.That(sent.Result.Value, Is.EqualTo(2));
     }
 
     [Test]
     public async Task A_custom_pipeline_with_no_handler_for_the_message_falls_back() {
         using var app = new TestApp(new ArenaModule())
-            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().SingleHandler().EndsRun().CallsTestHandlers().HandlersOf(typeof(FinisherHandler<>))))
+            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().Where<IHandler>(typeof(FinisherHandler<>))))
             .Build();
         await using var appScope = app.Services.CreateAsyncScope();
 
@@ -128,55 +126,14 @@ public sealed class PipelineTests {
     }
 
     [Test]
-    public async Task A_pipeline_with_no_hook_base_runs_no_hook() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))
+    public async Task A_pipeline_runs_the_hooks_of_its_message_type_with_no_hook_base() {
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
 
-        Assert.That(result.Value, Is.EqualTo(5));
-        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:5:none" }));
-    }
-
-    [Test]
-    public void A_hook_base_is_a_type_that_implements_a_call_interface() {
-        var error = Assert.Throws<ArgumentException>(
-            () => new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HooksOf(typeof(CommandHandler<,>)));
-
-        Assert.That(error!.Message, Does.StartWith("Umpire.Vsa.Handlers.Commands.CommandHandler`2 is not a hook base."));
-    }
-
-    [TestCase(typeof(BeforeStep<>))]
-    [TestCase(typeof(AfterStep<>))]
-    [TestCase(typeof(BeforeStep))]
-    [TestCase(typeof(TagStep))]
-    public void A_step_base_is_not_a_hook_base(Type stepBase) {
-        var error = Assert.Throws<ArgumentException>(() => new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HooksOf(stepBase));
-
-        Assert.That(error!.Message, Does.Contain("is not a hook base"));
-    }
-
-    [Test]
-    public void A_step_is_added_one_time() {
-        var builder = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().BeforeStep<TagStep>().AfterStep<AuditStep>();
-
-        var before = Assert.Throws<InvalidOperationException>(() => builder.BeforeStep<TagStep>());
-        var after = Assert.Throws<InvalidOperationException>(() => builder.AfterStep<AuditStep>());
-
-        Assert.That(before!.Message, Does.StartWith("Arena.Slices.Duel.TagStep is already a before step"));
-        Assert.That(after!.Message, Does.StartWith("Arena.Slices.Duel.AuditStep is already an after step"));
-    }
-
-    [TestCase(typeof(AfterEventHook<>))]
-    [TestCase(typeof(BeforeEventHook<>))]
-    public void No_hook_base_takes_a_request(Type hookBase) {
-        Assert.Throws<ArgumentException>(() => hookBase.MakeGenericType(typeof(AnswerRequest)));
-    }
-
-    [Test]
-    public void The_After_command_hook_takes_no_request() {
-        Assert.Throws<ArgumentException>(
-            () => typeof(AfterCommandHook<,>).MakeGenericType(typeof(AnswerRequest), typeof(AnswerResponse)));
+        Assert.That(result.Value, Is.EqualTo(4));
+        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:arena", "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted" }));
     }
 
     [Test]
@@ -201,7 +158,7 @@ public sealed class PipelineTests {
             .Publish(new UppercutCommand(), default);
 
         Assert.That(result.Value, Is.EqualTo(9));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut" }));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "after:UppercutCommand:Accepted:0:none", "audit:UppercutCommand:Accepted" }));
     }
 
     [Test]
@@ -222,15 +179,31 @@ public sealed class PipelineTests {
     public void A_second_pipeline_for_the_same_message_type_fails() {
         var error = Assert.Throws<InvalidOperationException>(() => new TestApp(new ArenaModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))))
+                new PipelineBuilder(typeof(ICommand<>))))
             .Build());
 
-        Assert.That(error!.Message, Does.Contain("A message type has one pipeline"));
+        Assert.That(error!.Message, Does.Contain("with the same filters"));
+    }
+
+    [Test]
+    public async Task A_second_command_pipeline_that_takes_each_command_handler_runs_a_command_of_no_nearer_pipeline() {
+        using var app = new TestApp(new ArenaModule(), new ResourcesModule())
+            .With(services => services.AddPipeline(
+                new PipelineBuilder(typeof(ICommand<>)).Where<IHandler>(typeof(CommandHandler<,>))))
+            .Build();
+        await using var appScope = app.Services.CreateAsyncScope();
+        var bus = appScope.ServiceProvider.GetRequiredService<IBus>();
+
+        var change = await bus.Publish(new Resources.Slices.ChangeResource.ChangeResourceCommand(ResourceKeys.Mana, 2), default);
+        var feint = await bus.Publish(new FeintCommand(), default);
+
+        Assert.That(change.Value?.Changed, Is.True);
+        Assert.That(feint.Value, Is.EqualTo(1));
     }
 
     [Test]
     public void A_pipeline_rejects_a_message_that_is_not_of_its_base() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var error = Assert.ThrowsAsync<ArgumentException>(() => pipeline.SendAsync<int>(new AnswerRequest(null)));
@@ -239,18 +212,26 @@ public sealed class PipelineTests {
     }
 
     [Test]
-    public void A_message_base_has_one_pipeline() {
-        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler().CallsTestHandlers());
+    public void A_message_base_has_one_pipeline_for_each_filter() {
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
 
         var error = Assert.Throws<InvalidOperationException>(
-            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))));
+            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).AcrossScopes()));
 
-        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same handlers."));
+        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same filters,"));
+    }
+
+    [Test]
+    public void A_second_pipeline_of_a_message_base_with_another_filter_is_added() {
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
+
+        Assert.DoesNotThrow(
+            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).Where<IHandler>(typeof(CommandHandler<,>))));
     }
 
     static TestBuild FinisherApp() => new TestApp(new ArenaModule())
         .With(services => services.AddPipeline(
-            new PipelineBuilder<FinisherMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(FinisherHandler<>))))
+            new PipelineBuilder<FinisherMove>().Where<IHandler>(typeof(FinisherHandler<>))))
         .Build();
 
     sealed class CatchRunner : IRunner {

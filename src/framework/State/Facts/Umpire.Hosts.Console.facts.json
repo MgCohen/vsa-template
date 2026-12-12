@@ -1,0 +1,100 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Hosts.Console"},
+  "projectFile": "Hosts/Console/Umpire.Hosts.Console.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Console",
+    "System.Linq",
+    "System.Runtime",
+    "System.Runtime.InteropServices",
+    "System.Text.Json",
+    "Umpire.Messages.Contracts"
+  ],
+  "types": [
+    {
+      "ref": "Umpire.Hosts.Console.CommandLine",
+      "paths": ["Hosts/Console/CommandLine.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'IsWord(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'KeyOf(String[])' System.String@System.Runtime",
+        "expose:internal:'Options(String[])' System.String@System.Runtime",
+        "expose:internal:'ValuesOf(HostArguments)' System.Text.Json.Nodes.JsonObject@System.Text.Json Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Collections.Generic.KeyValuePair`2@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.StringComparison@System.Runtime",
+        "use System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "use Umpire.Utility.KebabCase@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Console.ConsoleHost",
+      "paths": ["Hosts/Console/ConsoleHost.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "mutable:members:'request':'signals':'terminate':'work'"
+      ],
+      "relations": [
+        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@System.ComponentModel",
+        "expose:public:'CancelsOnSignal(Object)' System.Boolean@System.Runtime System.Object@System.Runtime",
+        "expose:public:'Exposes(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Run(IServiceProvider,Result`1<Object>,AppStop)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.Tasks.Task@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'RequestOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
+        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'request' System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'terminate' System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices",
+        "expose:public:'.ctor(String[])' System.String@System.Runtime",
+        "expose:public:'Arguments(String[])' System.String@System.Runtime Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "expose:internal:'signalled' System.Threading.CancellationTokenSource@System.Runtime",
+        "expose:internal:'stopping' System.Threading.CancellationTokenSource@System.Runtime",
+        "expose:internal:'work' System.Threading.Tasks.Task@System.Runtime",
+        "expose:internal:'CancelOperation()' System.Void@System.Runtime",
+        "expose:public:'Dispose()' System.Void@System.Runtime",
+        "expose:internal:'signals' Umpire.Kernels.AppSignals@Umpire.Kernels",
+        "use Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Action@System.Runtime",
+        "use System.Console@System.Console",
+        "use System.Exception@System.Runtime",
+        "use System.IO.TextWriter@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.ObjectDisposedException@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use System.Runtime.CompilerServices.TaskAwaiter@System.Runtime",
+        "use System.Runtime.InteropServices.PosixSignal@System.Runtime.InteropServices",
+        "use System.Runtime.InteropServices.PosixSignalContext@System.Runtime.InteropServices",
+        "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Hosts.Console.CommandLine",
+        "use Umpire.Kernels.HostWork@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Bus@Umpire.Kernels",
+        "use Umpire.Serialization.ISerializer@Umpire.Kernels",
+        "use Umpire.Serialization.Serialized@Umpire.Kernels",
+        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    }
+  ]
+}

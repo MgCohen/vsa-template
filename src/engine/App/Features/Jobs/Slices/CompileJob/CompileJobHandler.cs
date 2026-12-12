@@ -7,7 +7,7 @@ using Model.Slices.SaveFacts;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class CompileJobHandler(IBus bus, OperationLog log)
     : RequestHandler<CompileJobRequest, CompileJobReport> {

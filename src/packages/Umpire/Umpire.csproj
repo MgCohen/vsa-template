@@ -1,43 +1,36 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Umpire.dll: the core of the runtime: the markers, the config reader, the kernel and the messages. It holds no pack:
        the package Umpire.Vsa holds the VSA kernel. It holds no definition code: the packages Umpire.Definition and
-       Umpire.Vsa.Definition hold it. Each package lists whole folders and excludes no subfolder: Kernel/Definition/ is in
-       Umpire.Definition.dll. The platform hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
+       Umpire.Vsa.Definition hold it. Kernel/Definition/ is a part of Umpire.Definition (Umpire.Bundles.props). The platform
+       hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire runtime core: the kernel and the messages.</Description>
+    <!-- NU5129: build/ has .targets files and no Umpire.targets. NuGet imports only Umpire.props, and Umpire.props imports
+         the .targets files itself, so the package needs no empty Umpire.targets. -->
+    <NoWarn>$(NoWarn);NU5129</NoWarn>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Markers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Components/Config/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Components/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/*.cs" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Hosts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/App/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Kernels/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Modules/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Operations/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Paths/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Scan/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Services/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Utility/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="System.Text.Json" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="System.Reflection.Metadata" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Vsa" />
+    <InternalsVisibleTo Include="Umpire.Testing" />
     <InternalsVisibleTo Include="Umpire.Web" />
     <InternalsVisibleTo Include="Umpire.Console" />
+    <InternalsVisibleTo Include="Umpire.Cli" />
+    <InternalsVisibleTo Include="Cli.Tests" />
+    <InternalsVisibleTo Include="Umpire.Engine" />
   </ItemGroup>
-  <!-- The build files of each project that gets the package: Umpire.props, Umpire.After.targets (the source folders, the
-       definitions, the rule values, the polyfills and the architecture check) and Umpire.targets (empty: NuGet needs a targets
-       file with the name of the package). They are also in buildTransitive/, so a project that gets Umpire through another
-       Umpire package gets them too. -->
+  <!-- The build files of each project that gets the package: Umpire.props, which NuGet imports, and the files that it
+       imports (Umpire.Shared.props, and Umpire.After.targets with the source folders, the definitions, the rule values, the
+       polyfills and the architecture check). They are also in buildTransitive/, so a project that gets Umpire through
+       another Umpire package gets them too. -->
   <ItemGroup>
     <None Remove="build/**" />
     <None Include="build/*" Pack="true" PackagePath="build;buildTransitive" />

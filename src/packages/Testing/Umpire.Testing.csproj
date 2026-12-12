@@ -3,16 +3,11 @@
        The definition test base needs the definition packages, so the package depends on them. The answers of the rules
        (the queries) are in Umpire.Definition.dll, so a test project does not get the engine. -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <Description>The Umpire test bases: VsaUnitTest and VsaArchitectureTest.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Tests/Unit/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <ProjectReference Include="../Vsa/Umpire.Vsa.Kernel.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../Definition/Umpire.Definition.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../VsaDefinition/Umpire.Vsa.Definition.csproj" PrivateAssets="none" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="NUnit" />
   </ItemGroup>

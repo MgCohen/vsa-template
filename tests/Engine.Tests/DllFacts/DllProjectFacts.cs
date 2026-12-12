@@ -1,82 +1,132 @@
 namespace Model.Infrastructure;
 
 using Facts.Domain.Shared.Dll;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 using DllName = Facts.Domain.Shared.TypeName;
 
 public static class DllProjectFacts {
+    const string Constructor = ".ctor";
+
     public static IReadOnlyList<ProjectFacts> Of(IReadOnlyList<DllFacts> dlls, string block) {
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        var facts = new List<ProjectFacts>();
+        var projects = new List<ProjectFacts>();
         foreach (var dll in dlls) {
-            var types = dll.Types.Where(t => Path.IsPathRooted(t.Source.File) && seen.Add(t.Name.FullName)).ToList();
-            facts.Add(Of(dll, types, block));
+            projects.Add(Rows(dll, TypesOf(dll, seen), block, false));
         }
-        return facts;
+        return projects;
     }
 
-    static ProjectFacts Of(DllFacts dll, IReadOnlyList<DllType> types, string block) {
+    public static ProjectFacts Library(DllFacts dll, string block) =>
+        Rows(dll, TypesOf(dll, new HashSet<string>(StringComparer.Ordinal)), block, true);
+
+    static IReadOnlyList<DllType> TypesOf(DllFacts dll, HashSet<string> seen) =>
+        [.. dll.Types.Where(t => Path.IsPathRooted(t.File) && seen.Add(t.Name.FullName))];
+
+    static ProjectFacts Rows(DllFacts dll, IReadOnlyList<DllType> types, string block, bool isLibrary) {
         var sources = dll.Files.Where(f => Path.IsPathRooted(f.Path)).Select(f => BlockPath.Full(f.Path));
-        var entries = types.SelectMany(Entries).ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
-        var paths = sources.Concat(entries.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase);
-        var files = paths.Select(file => new FileFacts(BlockPath.Of(block, file), false, [.. entries[file].Select(e => e.Facts)]));
-        return ProjectFacts.Of(Path.GetFileNameWithoutExtension(dll.Path), files);
+        var entries = types.SelectMany(Entries).ToList();
+        var byFile = entries.ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
+        var files = sources.Concat(byFile.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(file => new DllFile(PathOf(block, file, isLibrary), byFile[file].ToList())).ToList();
+        var rows = new FactsRows(Path.GetFileNameWithoutExtension(dll.Path));
+        foreach (var file in files) {
+            foreach (var entry in file.Entries) {
+                Write(rows, entry, new FileFacts(file.Path, false), isLibrary);
+            }
+        }
+        var merged = files.GroupBy(f => f.Path).Select(g => new FileFacts(g.Key, false, g.Any(f => f.Entries.Count > 0)));
+        return rows.Facts(merged);
     }
+
+    static string PathOf(string block, string file, bool isLibrary) =>
+        isLibrary ? BlockPath.In("", BlockPath.Of(block, file)).Replace('\\', '/') : BlockPath.Of(block, file);
+
+    static void Write(FactsRows rows, Entry entry, FileFacts file, bool isLibrary) {
+        var type = entry.Type;
+        var name = Name(type.Name);
+        rows.Local(name, Tags(type, isLibrary), file);
+        rows.Bases(
+            name,
+            type.Base is null ? null : [.. type.Base.Types.Select(Name)],
+            [.. type.Bases.Select(Name)],
+            [.. type.AllInterfaces.Select(i => (IReadOnlyList<TypeName>)[.. i.Types.Select(Name)])],
+            [.. type.BaseArguments.Select(Name)]);
+        if (entry.IsPrimary) {
+            foreach (var attribute in type.Attributes) {
+                rows.Attribute(name, [Name(attribute.Type), .. attribute.Bases.Skip(1).Select(Name)], attribute.Member);
+            }
+            foreach (var member in isLibrary ? [] : type.Members.Where(m => IsExposed(m, name))) {
+                rows.Expose(name, IsPublic(member.Access), Display(member), Targets(member));
+            }
+        }
+        foreach (var use in isLibrary ? [] : entry.Uses) {
+            rows.Use(name, Name(use.Target), file);
+        }
+    }
+
+    static IReadOnlyTagSet<TypeTag> Tags(DllType type, bool isLibrary) {
+        var tags = new TagSet<TypeTag>().Add(Kind(type.Kind)).Add(Visibility(type.Access));
+        AddIf(tags, type.Traits.IsAbstract, new TypeTag.Abstract());
+        AddIf(tags, type.Traits.IsStatic, new TypeTag.Static());
+        AddIf(tags, type.Traits.IsSealed, new TypeTag.Sealed());
+        AddIf(tags, type.Traits.IsRecord, new TypeTag.Record());
+        AddIf(tags, type.Traits.IsReadOnly, new TypeTag.ReadOnly());
+        AddIf(tags, type.Traits.IsRefLike, new TypeTag.RefLike());
+        AddIf(tags, !isLibrary && type.MutableMembers.Count > 0, new TypeTag.Mutable([.. type.MutableMembers.Distinct(StringComparer.Ordinal)]));
+        return tags.ToReadOnly();
+    }
+
+    static void AddIf(TagSet<TypeTag> tags, bool condition, TypeTag tag) {
+        if (condition) {
+            tags.Add(tag);
+        }
+    }
+
+    static TypeTag.Kind Kind(DllTypeKind kind) => kind switch {
+        DllTypeKind.Struct => TypeTag.Kind.Struct,
+        DllTypeKind.Interface => TypeTag.Kind.Interface,
+        DllTypeKind.Enum => TypeTag.Kind.Enum,
+        DllTypeKind.Delegate => TypeTag.Kind.Delegate,
+        _ => TypeTag.Kind.Class,
+    };
+
+    static TypeTag.Visibility Visibility(DllAccess access) => access switch {
+        DllAccess.Private => TypeTag.Visibility.Private,
+        DllAccess.PrivateProtected => TypeTag.Visibility.PrivateProtected,
+        DllAccess.Protected => TypeTag.Visibility.Protected,
+        DllAccess.Internal => TypeTag.Visibility.Internal,
+        DllAccess.ProtectedInternal => TypeTag.Visibility.ProtectedInternal,
+        _ => TypeTag.Visibility.Public,
+    };
+
+    static bool IsPublic(DllAccess access) => access is DllAccess.Public or DllAccess.Protected or DllAccess.ProtectedInternal;
+
+    static bool IsExposed(DllMember member, TypeName owner) =>
+        !member.IsImplicit && !FactsRows.IsCompilerMade(member.Name) && member.Implements.All(i => i.Assembly == owner.Assembly);
+
+    static string Display(DllMember member) => member.Kind is DllMemberKind.Field or DllMemberKind.Property or DllMemberKind.Event
+        ? member.Name
+        : $"{(member.Kind == DllMemberKind.Constructor ? Constructor : member.Name)}("
+            + $"{string.Join(",", member.Parameters.Select(p => p.IsByRef ? p.Type.Text + "&" : p.Type.Text))})";
+
+    static IEnumerable<TypeName> Targets(DllMember member) =>
+        (member.Type?.Types ?? []).Concat(member.Parameters.SelectMany(p => p.Type.Types)).Select(Name);
 
     static IEnumerable<Entry> Entries(DllType type) {
-        var name = Name(type.Name);
-        var content = Content(type);
-        var primary = BlockPath.Full(type.Source.File);
+        var primary = BlockPath.Full(type.File);
         var byFile = type.Uses.GroupBy(u => Path.IsPathRooted(u.File) ? BlockPath.Full(u.File) : primary, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        yield return new Entry(type.Source.File, new TypeFacts(
-            name, new TypeLocation(type.Namespace, type.Source.Line, type.Source.Column, type.Outer), content,
-            [.. byFile.Where(g => string.Equals(g.Key, primary, StringComparison.OrdinalIgnoreCase)).SelectMany(g => g).Select(Reference)]));
+        yield return new Entry(type.File, type, true,
+            [.. byFile.Where(g => string.Equals(g.Key, primary, StringComparison.OrdinalIgnoreCase)).SelectMany(g => g)]);
         foreach (var other in byFile.Where(g => !string.Equals(g.Key, primary, StringComparison.OrdinalIgnoreCase))) {
-            var first = other.OrderBy(u => u.Line).First();
-            yield return new Entry(other.Key, new TypeFacts(
-                name, new TypeLocation(type.Namespace, first.Line, first.Column, type.Outer),
-                content with { Members = [], Attributes = [] }, [.. other.Select(Reference)]));
+            yield return new Entry(other.Key, type, false, [.. other]);
         }
     }
-
-    static TypeContent Content(DllType type) => new(
-        Parsed<TypeKind>(type.Kind), Access(type.Access), type.Traits.IsAbstract, type.Traits.IsStatic, type.Traits.IsSealed,
-        type.Traits.IsRecord, false, type.Traits.IsReadOnly, type.Traits.IsRefLike,
-        [.. type.TypeParameters.Select(Parameter)],
-        [.. type.Interfaces.Select(Shape)],
-        [.. type.AllInterfaces.Select(Shape)],
-        [.. type.Bases.Select(Name)],
-        [.. type.BaseArguments.Select(Name)],
-        [.. type.Attributes.Select(a => new AttributeFact(Name(a.Type), [.. a.Bases.Select(Name)], a.Arguments, a.Member))],
-        [.. type.Members.Select(Member)],
-        type.MutableMembers,
-        type.Base is null ? null : Shape(type.Base));
-
-    static MemberFact Member(DllMember member) => new(
-        member.Name, Parsed<MemberKind>(member.Kind), Access(member.Access),
-        [.. member.Parameters.Select(p => new ParameterFact(p.Name, Shape(p.Type), p.IsOptional, p.IsParams, p.Passing))],
-        [.. member.TypeParameters.Select(Parameter)],
-        [.. member.Implements.Select(Name)],
-        member.Traits.IsStatic, member.Traits.IsAbstract, member.Traits.IsVirtual, member.Traits.IsOverride, member.Traits.IsSealed,
-        member.Traits.IsReadOnly, member.Traits.IsConst, member.Traits.IsAsync, member.Traits.IsImplicit, member.Line,
-        member.Type is null ? null : Shape(member.Type),
-        member.Get is { } get ? Access(get) : null,
-        member.Set is { } set ? Access(set) : null);
-
-    static ReferenceFact Reference(DllUse use) =>
-        new(Name(use.Target), Parsed<ReferenceKind>(use.Kind), use.Line, use.Column, use.Member, use.TargetMember);
-
-    static TypeParameterFact Parameter(DllTypeParameter parameter) =>
-        new(parameter.Name, parameter.Limits, [.. parameter.Types.Select(Shape)]);
-
-    static TypeShape Shape(DllShape shape) => new(shape.Text, [.. shape.Types.Select(Name)]);
 
     static TypeName Name(DllName name) => new(name.FullName, name.Assembly);
 
-    static MemberAccess Access(DllAccess access) => Parsed<MemberAccess>(access);
+    sealed record Entry(string File, DllType Type, bool IsPrimary, IReadOnlyList<DllUse> Uses);
 
-    static T Parsed<T>(Enum value) where T : struct => (T)Enum.Parse(typeof(T), value.ToString());
-
-    sealed record Entry(string File, TypeFacts Facts);
+    sealed record DllFile(string Path, IReadOnlyList<Entry> Entries);
 }

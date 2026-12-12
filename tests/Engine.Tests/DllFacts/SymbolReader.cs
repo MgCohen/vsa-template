@@ -1,11 +1,13 @@
 namespace Facts.Infrastructure;
 
 using System.Reflection.Metadata;
+using Tests.Shared;
 using TypeName = Facts.Domain.Shared.TypeName;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
+using Umpire.IO;
 using Umpire.Utility;
 
 sealed class SymbolReader : IDisposable {
@@ -73,7 +75,7 @@ sealed class SymbolReader : IDisposable {
 
     public IReadOnlyList<SourcePoint> PointsOf(MethodDefinitionHandle method) => HasSymbols
         ? [.. SequencePoints(method).Where(p => !p.IsHidden)
-            .Select(p => new SourcePoint(p.Offset, DocumentName(p.Document), p.StartLine, p.StartColumn))]
+            .Select(p => new SourcePoint(p.Offset, DocumentName(p.Document)))]
         : [];
 
     public MethodBodyBlock? BodyOf(MethodDefinitionHandle method) {
@@ -194,7 +196,7 @@ sealed class SymbolReader : IDisposable {
     string HashOf(Document document) =>
         document.HashAlgorithm.IsNil || pdb.GetGuid(document.HashAlgorithm) != Sha256 || document.Hash.IsNil
             ? ""
-            : BitConverter.ToString(pdb.GetBlobBytes(document.Hash)).Replace("-", "").ToLowerInvariant();
+            : Convert.ToHexStringLower(pdb.GetBlobBytes(document.Hash));
 
     string DocumentName(DocumentHandle handle) {
         if (!documentNames.TryGetValue(handle, out var name)) {
@@ -204,14 +206,14 @@ sealed class SymbolReader : IDisposable {
         return name;
     }
 
-    static bool IsGenerated(string file) => BuildOutput.Contains(file);
+    static bool IsGenerated(string file) => IgnoredFolders.IsInBuildOutput(file);
 
     Source? InProjectFolder(Source? source) {
         if (source is null || !IsGenerated(source.File)) {
             return source;
         }
         var segments = source.File.Split(Separators);
-        var output = Array.FindIndex(segments, BuildOutput.IsFolder);
+        var output = Array.FindIndex(segments, IgnoredFolders.IsBuildOutput);
         var project = ArtifactsProjectFolder(segments[output + 1]) ?? string.Join("/", Until(segments, output));
         var hint = HintPath(From(segments, output + 1));
         var path = hint.Length == 1 ? WithSourceFolders(project, hint[0]) : hint;
@@ -224,7 +226,7 @@ sealed class SymbolReader : IDisposable {
         }
         if (!flatHints.TryGetValue(project, out var hints)) {
             hints = sourceFiles.Value
-                .Select(file => RelativePath.Of(project, file).Replace('\\', '/'))
+                .Select(file => PathText.SlashOf(project, file))
                 .ToLookup(FlatHint, StringComparer.Ordinal);
             flatHints[project] = hints;
         }
@@ -243,15 +245,10 @@ sealed class SymbolReader : IDisposable {
 
     IReadOnlyList<string> SourceFoldersAndParents() =>
         [.. sourceFiles.Value
-            .SelectMany(file => Parents(Path.GetDirectoryName(file)))
+            .Where(file => Path.GetDirectoryName(file) is { Length: > 0 })
+            .SelectMany(file => FolderWalk.Up(Path.GetDirectoryName(file)!))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderByDescending(folder => folder.Length)];
-
-    static IEnumerable<string> Parents(string? folder) {
-        for (; folder is { Length: > 0 }; folder = Path.GetDirectoryName(folder)) {
-            yield return folder;
-        }
-    }
 
     static string[] HintPath(string[] underOutput) {
         var generated = underOutput.Length > OutputFolders ? From(underOutput, OutputFolders) : From(underOutput, underOutput.Length - 1);

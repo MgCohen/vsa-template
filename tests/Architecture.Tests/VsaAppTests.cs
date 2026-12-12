@@ -13,7 +13,7 @@ public sealed class VsaAppTests {
         Shop + "Domain/Shared/Price.cs(3): error UMP020303",
         Shop + "Domain/Shared/Price.cs(15): error UMP020303",
         Shop + "Domain/Shared/Slot.cs(3): error UMP020303",
-        Shop + "Slices/Sell/SellRequest.cs(6): error UMP020303",
+        Shop + "Slices/Sell/SellRequest.cs(5): error UMP020303",
         Shop + "Slices/Sell/SellResponse.cs(5): error UMP020303",
     ];
 
@@ -37,7 +37,6 @@ public sealed class VsaAppTests {
     [TestCase(Notebook + "Slices/ReadNote/")]
     [TestCase("VsaApp/App/Plugins/Tools/Infrastructure/ToolClock.cs")]
     [TestCase("VsaApp/App/Plugins/Clock/")]
-    [TestCase("VsaApp/App/Plugins/Clock/Infrastructure/ClockHubStep.cs")]
     [TestCase(Shop + "Domain/Shared/Amount.cs")]
     [TestCase(Shop + "Domain/Shared/Discount.cs")]
     [TestCase(Shop + "Presenters/ShopPresenter.cs")]
@@ -49,8 +48,8 @@ public sealed class VsaAppTests {
     }
 
     [TestCase("GetNoteValidator", "Slice.Validators")]
-    [TestCase("TitleCheck", "Handlers.Requests")]
-    [TestCase("ShortTitleCheck", "Handlers.Requests")]
+    [TestCase("TitleCheck", "Requests.Handlers")]
+    [TestCase("ShortTitleCheck", "Requests.Handlers")]
     public void A_type_in_a_slice_binds_to_its_part(string type, string part) {
         var placement = VsaMap.Value.Named(type).Instance!;
 

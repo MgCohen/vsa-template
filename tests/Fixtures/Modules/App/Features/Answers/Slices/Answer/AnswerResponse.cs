@@ -1,5 +1,5 @@
 namespace Answers.Slices.Answer;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record AnswerResponse(string Text) : IResponse;

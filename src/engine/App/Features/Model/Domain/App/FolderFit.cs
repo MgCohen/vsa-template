@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Umpire.IO;
+
 sealed class FolderFit {
     const string ValueStart = "{";
     readonly string[] pattern;
@@ -18,13 +20,8 @@ sealed class FolderFit {
     public int ValueCount => pattern.Count(segment => segment.StartsWith(ValueStart, StringComparison.Ordinal));
     public bool IsUndeclaredGroupFolder => Part.IsGroup && folders.Length > pattern.Length;
 
-    public static string[] FoldersOf(string path) {
-        var segments = path.Split('/');
-        return [.. segments.Take(segments.Length - 1)];
-    }
-
     public static FolderFit? Best(IReadOnlyList<string> paths, IReadOnlyList<Part> parts) => paths
-        .Select(FoldersOf)
+        .Select(PathText.FoldersOf)
         .SelectMany(folders => parts.Select(p => new FolderFit(p, folders)).Where(m => m.IsMatch))
         .OrderByDescending(m => m.Length)
         .ThenBy(m => m.ValueCount)

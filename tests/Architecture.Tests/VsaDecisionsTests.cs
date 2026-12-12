@@ -13,12 +13,11 @@ public sealed class VsaDecisionsTests {
         var actual = string.Join("\n", Decisions(new ResolvedDefinition(Definition))) + "\n";
         var expected = File.Exists(baseline) ? File.ReadAllText(baseline).Replace("\r\n", "\n") : "";
         if (actual != expected) {
-            File.WriteAllText(Path.ChangeExtension(baseline, ".actual.txt"), actual);
+            var file = Path.Combine(TestContext.CurrentContext.WorkDirectory, "VsaDecisions.actual.txt");
+            File.WriteAllText(file, actual);
+            Assert.That(actual, Is.EqualTo(expected),
+                $"The decisions changed. If the change is correct, copy {file} over {baseline}.");
         }
-
-        Assert.That(actual, Is.EqualTo(expected),
-            $"The decisions changed. Compare {Path.GetFileName(baseline)} with the .actual.txt file next to it. "
-            + "If the change is correct, copy the .actual.txt file over the baseline.");
     }
 
     internal static IEnumerable<string> Decisions(ResolvedDefinition resolved) {

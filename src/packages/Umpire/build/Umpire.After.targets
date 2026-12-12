@@ -45,7 +45,7 @@
     <_UmpireDefinitionProject Include="**/Definition/*.csproj" Exclude="$(MSBuildProjectFile);$(_UmpireNotSource);@(_UmpireNestedOwner->'%(RelativeDir)**/Definition/*.csproj')" />
     <ProjectReference Include="@(_UmpireDefinitionProject)" ReferenceOutputAssembly="false" Private="false"
                       OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" UmpireAdded="true"
-                      GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />
+                      GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties)" />
     <_UmpirePackKernel Include="App/Packs/*/Kernel/*.csproj" Exclude="@(ProjectReference)" />
     <ProjectReference Include="@(_UmpirePackKernel)" UmpireAdded="true" GlobalPropertiesToRemove="OutputPath;OutDir;_CommandLineDefinedOutputPath" />
   </ItemGroup>
@@ -61,7 +61,7 @@
     </ItemGroup>
     <MSBuild Projects="@(_UmpireAddedReference)" Targets="Restore" Condition="'@(_UmpireAddedReference)' != ''"
              Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid());_UmpireAddedReferencesRestored=true"
-             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />
+             RemoveProperties="$(_UmpireOwnBuildRemovedProperties)" />
     <PropertyGroup>
       <_UmpireAddedReferencesRestored>true</_UmpireAddedReferencesRestored>
     </PropertyGroup>
@@ -70,7 +70,7 @@
        The architecture check reads it next to the DLL in the output, so the build copies it from the package folder. -->
   <Target Name="_UmpireCopyBundleFacts" AfterTargets="CopyFilesToOutputDirectory">
     <ItemGroup>
-      <_UmpireBundleFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).facts.json')"
+      <_UmpireBundleFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename)$(_UmpireFactsExtension)')"
                           Condition="$([System.String]::Copy('%(ReferencePath.NuGetPackageId)').StartsWith('Umpire'))" />
       <_UmpireBundleFacts Remove="@(_UmpireBundleFacts)" Condition="!Exists('%(FullPath)')" />
     </ItemGroup>
@@ -78,62 +78,43 @@
       <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
     </Copy>
   </Target>
-  <!-- The architecture check reads the definitions from the folder umpire-definitions of the output, and a publish does not
-       copy that folder. It gets each definition DLL, each DLL that only a definition uses, the facts file next to each of
-       them (source mode), and the definitions of the referenced projects, with no PDB: the check reads no PDB of a definition DLL. The runtime gives the System, Microsoft.Extensions
-       and Microsoft.AspNetCore DLLs. -->
-  <Target Name="_UmpireCopyDefinitions" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(UmpireTestProject)' != 'true'">
-    <PropertyGroup>
-      <_UmpireDefinitionsDir>$([MSBuild]::NormalizeDirectory('$(TargetDir)', 'umpire-definitions'))</_UmpireDefinitionsDir>
-      <_UmpireDefinitionSources>@(_UmpireDefinition->'%(RootDir)%(Directory)*.dll')</_UmpireDefinitionSources>
-      <_UmpireDefinitionFactsSources>@(_UmpireDefinition->'%(RootDir)%(Directory)*.facts.json')</_UmpireDefinitionFactsSources>
-      <_UmpireDefinitionList>$(IntermediateOutputPath)umpire-definitions.$([MSBuild]::StableStringHash('$(_UmpireDefinitionsDir)').ToString('x8')).list</_UmpireDefinitionList>
-      <_UmpireReferencedDefinitions>@(_ResolvedProjectReferencePaths->'%(RootDir)%(Directory)umpire-definitions/*.dll')</_UmpireReferencedDefinitions>
-      <_UmpirePackDefinitionSources Condition="'$(UmpireFrameworkSourceDir)' != ''">@(_UmpirePackDefinitionOutput->'%(RootDir)%(Directory)*.dll')</_UmpirePackDefinitionSources>
-      <_UmpirePackDefinitionSources Condition="'$(UmpireFrameworkSourceDir)' == '' and '$(UmpireEngineDir)' != '' and '@(_UmpirePackDefinition)' != ''">$(UmpireEngineDir)Umpire.Definition.dll;@(_UmpirePackDefinition->'$(UmpireEngineDir)%(Package).dll')</_UmpirePackDefinitionSources>
-    </PropertyGroup>
-    <!-- Many projects can have one output folder (-o), so a project deletes only the files that it copied to this folder before. -->
-    <ReadLinesFromFile File="$(_UmpireDefinitionList)" Condition="Exists('$(_UmpireDefinitionList)')">
-      <Output TaskParameter="Lines" ItemName="_UmpireDefinitionBefore" />
-    </ReadLinesFromFile>
+  <!-- The architecture check reads each definition where it is built: the build gives the engine the entries of this target
+       with the engine option definitions. They are the output folders of the definitions of this project, the definitions of the pack (source
+       mode: the output folder of its definition project; package mode: its DLLs in the engine folder UmpireEngineDir), and
+       the entries of each project that this project references. The engine leaves out the DLLs that the runtime gives and
+       the DLLs of the bin. A publish has no definition. The entries are folders, not DLL files, because Exec runs through
+       cmd.exe: its command line has a limit of 8191 characters, about 60 definition folders. -->
+  <Target Name="UmpireDefinitionEntries" DependsOnTargets="ResolveProjectReferences" Returns="@(UmpireDefinitionEntry->Distinct())"
+          Condition="'$(UmpireTestProject)' != 'true'">
     <ItemGroup>
-      <_UmpireDefinitionCandidate Include="$(_UmpireDefinitionSources);$(_UmpireDefinitionFactsSources);$(_UmpireReferencedDefinitions)" Exclude="$(_UmpireDefinitionsDir)*" />
-      <_UmpireDefinitionName Include="@(_UmpireDefinitionCandidate->'%(Filename)%(Extension)')" Source="%(FullPath)"
-                             Condition="!$([System.String]::Copy('%(Filename)').StartsWith('System.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Extensions.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.AspNetCore.'))" />
-      <_UmpirePackDefinitionCandidate Include="$(_UmpirePackDefinitionSources)" />
-      <_UmpirePackDefinitionCandidate Include="@(_UmpirePackDefinitionCandidate->'%(RootDir)%(Directory)%(Filename).facts.json')" />
-      <_UmpirePackDefinitionCandidate Remove="@(_UmpirePackDefinitionCandidate)" Condition="!Exists('%(FullPath)')" />
-      <_UmpirePackDefinitionName Include="@(_UmpirePackDefinitionCandidate->'%(Filename)%(Extension)')" Source="%(FullPath)"
-                                 Condition="!$([System.String]::Copy('%(Filename)').StartsWith('System.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Extensions.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.AspNetCore.'))" />
-      <_UmpirePackDefinitionName Remove="@(_UmpireDefinitionName)" />
-      <_UmpireDefinitionName Include="@(_UmpirePackDefinitionName)" />
-      <_UmpireDefinitionName Remove="@(ReferenceCopyLocalPaths->'%(Filename)%(Extension)');$(TargetFileName)" />
-      <_UmpireDefinitionFile Include="@(_UmpireDefinitionName->'%(Source)'->Distinct())" />
-      <_UmpireDefinitionCopy Include="@(_UmpireDefinitionFile->'$(_UmpireDefinitionsDir)%(Filename)%(Extension)')" />
-      <_UmpireStaleDefinition Include="@(_UmpireDefinitionBefore)" Exclude="@(_UmpireDefinitionCopy)" />
+      <_UmpireReferencedProject Include="@(_MSBuildProjectReferenceExistent)" Condition="'%(_MSBuildProjectReferenceExistent.ReferenceOutputAssembly)' != 'false'" />
     </ItemGroup>
-    <Delete Files="@(_UmpireStaleDefinition)" />
-    <Copy SourceFiles="@(_UmpireDefinitionFile)" DestinationFolder="$(_UmpireDefinitionsDir)" SkipUnchangedFiles="true">
-      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
-    </Copy>
-    <WriteLinesToFile File="$(_UmpireDefinitionList)" Lines="@(_UmpireDefinitionCopy)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <MSBuild Projects="@(_UmpireReferencedProject)" Targets="UmpireDefinitionEntries" SkipNonexistentTargets="true" BuildInParallel="$(BuildInParallel)"
+             Properties="%(_UmpireReferencedProject.SetConfiguration);%(_UmpireReferencedProject.SetPlatform);%(_UmpireReferencedProject.SetTargetFramework)"
+             RemoveProperties="%(_UmpireReferencedProject.GlobalPropertiesToRemove)">
+      <Output TaskParameter="TargetOutputs" ItemName="UmpireDefinitionEntry" />
+    </MSBuild>
     <ItemGroup>
-      <FileWrites Include="$(_UmpireDefinitionList)" />
+      <UmpireDefinitionEntry Include="@(_UmpireDefinition->'%(RootDir)%(Directory)')" />
+      <UmpireDefinitionEntry Include="@(_UmpirePackDefinitionOutput->'%(RootDir)%(Directory)')" Condition="'$(UmpireFrameworkSourceDir)' != ''" />
+      <UmpireDefinitionEntry Include="$(UmpireEngineDir)Umpire.Definition.dll;@(_UmpirePackDefinition->'$(UmpireEngineDir)%(Package).dll')"
+                             Condition="'$(UmpireFrameworkSourceDir)' == '' and '$(UmpireEngineDir)' != '' and '@(_UmpirePackDefinition)' != ''" />
     </ItemGroup>
   </Target>
 
   <!-- The definition of the pack is check-time code: a project that is not a definition project and not a test project does
-       not compile against it. The architecture check of the app still needs it, so _UmpireCopyDefinitions copies it to the
-       folder umpire-definitions. The package of a pack names its definition with an item _UmpirePackDefinition in its own
+       not compile against it. The architecture check of the app still needs it, so UmpireDefinitionEntries gives it to the
+       engine. The package of a pack names its definition with an item _UmpirePackDefinition in its own
        build props. Package mode takes the DLLs from the engine folder of the package Umpire.Engine (UmpireEngineDir),
        the same build as the definition packages. Source mode builds the definition project of the pack first
        (Umpire.SourceMode.targets). -->
   <!-- The root project of the app runs the rule engine: the executable in the block root that is not a test project. A
        nested console project of the same block does not check the block again. UmpireEngine=false turns it off. The engine
        is in the package Umpire.Engine, in tools/net8.0/: its props set UmpireEngineFile and UmpireEngineDir. -->
-  <PropertyGroup Condition="'$(UmpireEngine)' == ''">
-    <UmpireEngine>false</UmpireEngine>
-    <UmpireEngine Condition="'$(OutputType)' == 'Exe' and '$(UmpireTestProject)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests')) and '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))' == '$([MSBuild]::NormalizeDirectory($(_UmpireBlockRoot)))'">true</UmpireEngine>
+  <PropertyGroup>
+    <_UmpireIsRootProject>false</_UmpireIsRootProject>
+    <_UmpireIsRootProject Condition="'$(OutputType)' == 'Exe' and '$(UmpireTestProject)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests')) and '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))' == '$([MSBuild]::NormalizeDirectory($(_UmpireBlockRoot)))'">true</_UmpireIsRootProject>
+    <UmpireEngine Condition="'$(UmpireEngine)' == ''">$(_UmpireIsRootProject)</UmpireEngine>
   </PropertyGroup>
 
   <!-- Source mode (this repository): the engine is the output of its console entry, src/engine/Entries/Console/Engine.Console.csproj. The engine checks itself with its own
@@ -150,10 +131,11 @@
   </ItemGroup>
 
   <!-- The architecture check after each build of the root project. MSBuild only calls the build job of the engine
-       (jobs build): the engine reads .umpireconfig (for example umpire.check.mode) and decides what to check. Its Changes
-       operation skips the check when no input changed. -p:UmpireCheck=false stops the call for one build. A finding is a warning (mode Warn). The key
+       (jobs build): the engine reads .umpireconfig (for example umpire.check.mode) and decides what to check.
+       -p:UmpireCheck=false stops the call for one build. A finding is a warning (mode Warn). The key
        umpire.check.mode = "Error" makes it an error. -p:UmpireCheckMode gives the mode for one build, and it wins over the key.
-       The hook reads the key itself only for its own codes, UMP030003 and UMP030004. UmpireBlock gives the block folder (this repository has one global.json for
+       The hook does not read .umpireconfig: its own codes, UMP030003 and UMP030004, are errors, and -p:UmpireCheckMode=Warn makes
+       them warnings, because a check that cannot run reads no key. UmpireBlock gives the block folder (this repository has one global.json for
        many apps). -->
   <PropertyGroup>
     <UmpireEngineRollForward Condition="'$(UmpireEngineRollForward)' == ''">LatestMajor</UmpireEngineRollForward>
@@ -161,24 +143,32 @@
     <_UmpireDotnet Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</_UmpireDotnet>
     <_UmpireDotnet Condition="'$(_UmpireDotnet)' == ''">dotnet</_UmpireDotnet>
   </PropertyGroup>
+  <!-- A switch that turns off the check of a root project gives one info line (UMP030005), so the build output shows it. -->
+  <Target Name="_UmpireCheckOff" AfterTargets="Build"
+          Condition="'$(_UmpireIsRootProject)' == 'true' and ('$(UmpireEngine)' != 'true' or '$(UmpireCheck)' == 'false') and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_UmpireOffSwitch Condition="'$(UmpireEngine)' != 'true'">UmpireEngine=false</_UmpireOffSwitch>
+      <_UmpireOffSwitch Condition="'$(UmpireEngine)' == 'true'">UmpireCheck=false</_UmpireOffSwitch>
+    </PropertyGroup>
+    <Message Importance="high" Text="umpire: UMP030005: The architecture check of $(MSBuildProjectName) did not run: $(_UmpireOffSwitch) turns it off." />
+  </Target>
+
   <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
-       facts file of each project in State/Facts/. The build job writes State/Definitions/ and State/Stamps/. The optional
+       facts file of each project in State/Facts/. The build job writes State/Definitions/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
-  <Target Name="UmpireCheck" AfterTargets="Build"
+  <Target Name="UmpireCheck" AfterTargets="Build" DependsOnTargets="UmpireDefinitionEntries"
           Condition="'$(UmpireEngine)' == 'true' and '$(UmpireCheck)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
     <PropertyGroup>
       <UmpireEngineFile Condition="'$(_UmpireIsEngine)' == 'true'">$(TargetPath)</UmpireEngineFile>
       <_UmpireModeArgument Condition="'$(UmpireCheckMode)' != ''"> --mode $(UmpireCheckMode)</_UmpireModeArgument>
       <_UmpireBlockArgument Condition="'$(UmpireBlock)' != ''"> --block &quot;$(UmpireBlock.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireBlockArgument>
       <_UmpireStateArgument Condition="'$(UmpireStateFolder)' != ''"> --state &quot;$(UmpireStateFolder.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireStateArgument>
+      <_UmpireLibraryArgument Condition="'$(UmpireFrameworkSourceDir)' != ''"> --libraryroot &quot;$([MSBuild]::NormalizeDirectory('$(UmpireFrameworkSourceDir)', 'src').TrimEnd('\').TrimEnd('/'))&quot;</_UmpireLibraryArgument>
+      <_UmpireDefinitionEntries>@(UmpireDefinitionEntry->Distinct())</_UmpireDefinitionEntries>
+      <_UmpireDefinitionsArgument Condition="'$(_UmpireDefinitionEntries)' != ''"> --definitions &quot;$(_UmpireDefinitionEntries.Replace('\;', ';').TrimEnd('\'))&quot;</_UmpireDefinitionsArgument>
     </PropertyGroup>
-    <PropertyGroup Condition="'$(UmpireCheckMode)' != ''">
-      <_UmpireHookMode>$(UmpireCheckMode)</_UmpireHookMode>
-    </PropertyGroup>
-    <PropertyGroup Condition="'$(UmpireCheckMode)' == '' and '$(UmpireConfigFile)' != '' and Exists('$(UmpireConfigFile)')">
-      <_UmpireConfigText>$([System.IO.File]::ReadAllText('$(UmpireConfigFile)'))</_UmpireConfigText>
-      <_UmpireErrorMode>$([System.Text.RegularExpressions.Regex]::IsMatch('$(_UmpireConfigText)', '(?im)^[ \t]*(umpire[.]check[.]mode|[[][ \t]*umpire[.]check[ \t]*[]](?:(?!^[ \t]*[[])[^$])*?^[ \t]*mode|[[][ \t]*umpire[ \t]*[]](?:(?!^[ \t]*[[])[^$])*?^[ \t]*check[.]mode)[ \t]*=[ \t]*.error.'))</_UmpireErrorMode>
-      <_UmpireHookMode Condition="'$(_UmpireErrorMode)' == 'True'">Error</_UmpireHookMode>
+    <PropertyGroup>
+      <_UmpireHookWarns Condition="'$(UmpireCheckMode)' == 'Warn'">true</_UmpireHookWarns>
     </PropertyGroup>
     <PropertyGroup>
       <_UmpireEngineFound Condition="Exists('$(UmpireEngineFile)')">true</_UmpireEngineFound>
@@ -187,16 +177,16 @@
       <_UmpireNoEngine Condition="'$(UmpireFrameworkSourceDir)' == '' and '$(UmpireEngineFile)' != ''">$(_UmpireNoEngine) Restore the project again, so the package Umpire.Engine is complete.</_UmpireNoEngine>
       <_UmpireNoEngine Condition="'$(UmpireFrameworkSourceDir)' != ''">$(_UmpireNoEngine) Build src/engine/Entries/Console/Engine.Console.csproj with the same configuration, or give UmpireEngineFile.</_UmpireNoEngine>
     </PropertyGroup>
-    <Error Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookMode)' == 'Error'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
-    <Warning Condition="'$(_UmpireEngineFound)' != 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
+    <Error Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookWarns)' != 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
+    <Warning Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
     <!-- Exec reads each canonical error line and warning line, so an error line fails the build and a warning line does not.
          The exit code 1 with a finding line (": error <CODE>: " or ": warning <CODE>: ") is a run with findings. Each other
-         exit code that is not 0 is an engine crash, for example an exception or a missing runtime: UMP030004, an error in
-         the mode Error, else a warning. The engine targets net8.0 and loads the definition of the
+         exit code that is not 0 is an engine crash, for example an exception or a missing runtime: UMP030004, an error, and a
+         warning with -p:UmpireCheckMode=Warn. The engine targets net8.0 and loads the definition of the
          app, so it runs on the newest installed runtime (LatestMajor): RollForward Major alone selects .NET 8 when it is
          installed, and a net10.0 app does not load there. -->
     <Exec Condition="'$(_UmpireEngineFound)' == 'true'" IgnoreExitCode="true" StandardOutputImportance="high" StandardErrorImportance="high" ConsoleToMSBuild="true"
-          Command="&quot;$(_UmpireDotnet)&quot; exec --roll-forward $(UmpireEngineRollForward) &quot;$(UmpireEngineFile)&quot; jobs build --project &quot;$(MSBuildProjectDirectory.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireBlockArgument) --bin &quot;$(TargetDir.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireStateArgument)$(_UmpireModeArgument)">
+          Command="&quot;$(_UmpireDotnet)&quot; exec --roll-forward $(UmpireEngineRollForward) &quot;$(UmpireEngineFile)&quot; jobs build --project &quot;$(MSBuildProjectDirectory.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireBlockArgument) --bin &quot;$(TargetDir.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireDefinitionsArgument)$(_UmpireStateArgument)$(_UmpireLibraryArgument)$(_UmpireModeArgument)">
       <Output TaskParameter="ExitCode" PropertyName="_UmpireCheckExit" />
       <Output TaskParameter="ConsoleOutput" ItemName="_UmpireCheckLine" />
     </Exec>
@@ -207,8 +197,15 @@
     <PropertyGroup Condition="'$(_UmpireEngineFound)' == 'true' and '$(_UmpireCheckExit)' != '0' and ('$(_UmpireCheckExit)' != '1' or '$(_UmpireCheckFound)' != 'True')">
       <_UmpireCrash>The rule engine stopped with exit code $(_UmpireCheckExit), so the architecture check did not run to its end. Read the engine output above.</_UmpireCrash>
     </PropertyGroup>
-    <Error Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookMode)' == 'Error'" Code="UMP030004" Text="$(_UmpireCrash)" />
-    <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookMode)' != 'Error'" Code="UMP030004" Text="$(_UmpireCrash)" />
+    <Error Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' != 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
+    <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
+  </Target>
+
+  <!-- umpire check gives its project in UmpireCheckProject. If that project does not run UmpireCheck, the build fails, so
+       umpire check does not pass with no check. -->
+  <Target Name="_UmpireCheckProjectRuns" AfterTargets="Build"
+          Condition="'$(UmpireCheckProject)' != '' and '$([MSBuild]::NormalizePath($(UmpireCheckProject)).ToUpperInvariant())' == '$(MSBuildProjectFullPath.ToUpperInvariant())' and '$(UmpireEngine)' != 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Code="UMP030003" Text="The project $(MSBuildProjectFullPath) does not run the architecture check, so umpire check did not check the app. Only the executable project in the folder of .umpireconfig runs it: OutputType Exe, not a test project, and UmpireEngine not false." />
   </Target>
 
   <!-- The rule values of the block are in the .umpireconfig file in the block root (UmpireConfigFile, Umpire.props).
@@ -235,20 +232,17 @@
 
   <!-- EF Core writes the files in Infrastructure/Migrations/, so they are generated code: the style rules do not check them.
        EF does not mark each file as generated, so a global config in obj/ marks each one (generated_code = true). -->
-  <Target Name="_UmpireGeneratedMigrations" BeforeTargets="CoreCompile" DependsOnTargets="_UmpireMigrationConfig">
-    <ItemGroup>
-      <EditorConfigFiles Include="$(_UmpireMigrationConfig)" />
-    </ItemGroup>
-  </Target>
-  <Target Name="_UmpireMigrationConfig">
+  <Target Name="_UmpireGeneratedMigrations" BeforeTargets="CoreCompile">
     <PropertyGroup>
       <_UmpireMigrationConfig>$(IntermediateOutputPath)Umpire.Migrations.globalconfig</_UmpireMigrationConfig>
     </PropertyGroup>
     <ItemGroup>
       <_UmpireMigration Include="@(Compile->'%(FullPath)')" Condition="$([System.String]::Copy('%(Compile.FullPath)').Replace('\', '/').Contains('/Infrastructure/Migrations/'))" />
-      <_UmpireMigrationLine Include="is_global = true" />
+      <_UmpireMigrationLine Include="is_global = true" Condition="'@(_UmpireMigration)' != ''" />
       <_UmpireMigrationLine Include="@(_UmpireMigration->'[%(FullPath)]%0Agenerated_code = true'->Replace('\', '/'))" />
+      <EditorConfigFiles Include="$(_UmpireMigrationConfig)" Condition="'@(_UmpireMigration)' != ''" />
     </ItemGroup>
-    <WriteLinesToFile File="$(_UmpireMigrationConfig)" Lines="@(_UmpireMigrationLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_UmpireMigrationConfig)" Lines="@(_UmpireMigrationLine)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Condition="'@(_UmpireMigration)' != ''" />
   </Target>
 </Project>

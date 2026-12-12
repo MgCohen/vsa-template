@@ -22,7 +22,7 @@ public static class LocalFeed {
     static string[] PackArguments(string root) =>
         ["pack", System.IO.Path.Combine(root, "pack.slnx"), "-c", "Release", "-o", System.IO.Path.Combine(root, "feed"),
             $"-p:Version={Version}", "-p:UseArtifactsOutput=true",
-            $"-p:ArtifactsPath={System.IO.Path.Combine(root, "a")}", "-nodeReuse:false"];
+            $"-p:ArtifactsPath={System.IO.Path.Combine(root, "a")}"];
 
     static string Prepare() {
         var hash = Hash();
@@ -49,10 +49,9 @@ public static class LocalFeed {
     static void Pack(string root) {
         TempFolder.Delete(root);
         Directory.CreateDirectory(root);
-        var projects = PackRoots
-            .SelectMany(pack => Directory.EnumerateFiles(Repo.Path(pack), "*.csproj", SearchOption.AllDirectories))
-            .Select(p => $"  <Project Path=\"{System.IO.Path.GetRelativePath(root, p).Replace('\\', '/')}\" />");
-        File.WriteAllLines(System.IO.Path.Combine(root, "pack.slnx"), ["<Solution>", .. projects, "</Solution>"]);
+        var solution = System.IO.Path.Combine(root, "pack.slnx");
+        Dotnet.Run(Repo.Root, null, ["run", Repo.Path("solution.cs"), "--", "pack", solution, .. PackRoots])
+            .EnsureSuccess();
         Dotnet.Run(root, null, PackArguments(root)).EnsureSuccess();
         TempFolder.Delete(System.IO.Path.Combine(root, "a"));
     }

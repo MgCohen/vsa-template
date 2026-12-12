@@ -34,10 +34,10 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 
 | Part | Project | Job |
 |---|---|---|
-| `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa.Handlers.Events` | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
-| `Presenter` | `Umpire.Vsa.Presenters` | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
-| `AddPresenters` | `Umpire.Vsa.Presenters` | Adds the presenter pipeline: `HandlersOf(typeof(Presenter))` with `AcrossScopes()`. Raises `Changed` after each handled event of a presenter in each pipeline (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
-| `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa.Handlers.Events` | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
+| `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa` (`Events/`) | The one handler shape for an event: `IHandler<TEvent, Unit>`, with `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
+| `Presenter` | `Umpire.Vsa` (`Presenters/`) | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
+| `AddPresenters` | `Umpire.Vsa` (`Presenters/`) | Adds the presenter pipeline: `Where<IBehaviour, Presenter>()` with `AcrossScopes()`, so it takes only presenters, and no hook or validator that is not a presenter. A presenter handler ends with `return Show();` (or `return Show(error);`), which raises `Changed`. A presenter with a lifetime other than `Scoped` stops the start |
+| `AddEventHandlers()` | `Umpire.Vsa` (`Events/`) | Adds the event pipeline: a catch pipeline of `IntegrationEvent` with no filter. It takes each event handler that is not a presenter, and the event validators and hooks. A presenter goes to the presenter pipeline, because a match wins over a catch |
 | `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` listens to `Changed` of each presenter and renders |
 | `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
 
@@ -68,14 +68,18 @@ The router obeys these rules:
 - A presenter constructor takes only services that each scope has. The type scan subscribes each presenter app-wide, so a scope with no client (an `/api` call, a console run) also makes the presenters of the events that it publishes, and drops them at its end. That cost is accepted for now (MgCohen/vsa-template#436).
 - A presenter constructor does not publish.
 - The module handlers of an event run first, in the event pipeline. The presenters run after them, in the presenter pipeline. The handlers in one pipeline have no order.
-- A rejection or an `EndRun` in the event pipeline (a validator, a before step or a `BeforeEventHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
-- `Changed` is raised after each handler that completes, also with an error result. It is not raised after a handler that throws, so a view does not render a state that a throw left half changed.
+- The event pipeline runs only if the event has a module event handler. An event with only presenters does not reach the event pipeline, so its event validators and event hooks do not run. The presenter pipeline refuses each behaviour that is not a presenter.
+- If the event pipeline runs, a rejection there (a validator or a `BeforeHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
+- An event with a module event handler and a presenter runs its event hooks one time, in the event pipeline.
+- A presenter handler raises `Changed` with `return Show();` after it changes its state. A handler that throws does not reach `Show()`, so a view does not render a state that a throw left half changed.
+- A presenter handler that does not return `Show()` or `Show(error)` gives no update and no error. No check finds this yet.
+- `Show()` raises `Changed` on the thread of the handler at that time. After `ConfigureAwait(false)`, that is a pool thread.
 - If a presenter handler throws or returns an error, the next handler runs, and the error is the result of the publish.
 - The event comes before the response: the handler publishes the event inside the run of the request (`InlineRunner`), so the presenter has the change when `Run` ends. Make `HandleAsync` safe for a change that the presenter already applied, for example replace by ID.
 - Do not block on `Publish` (`.Result`, `.Wait()`) on the thread of the circuit or the main thread.
 - Publish an event after the change is saved, so that a view does not show a change that a rollback removes.
-- A presenter shows the events of its own module only. The definition lets `Presenters` use the `Contracts.Events` of its own module only. No check examines this use rule.
-- The definition lets `Presenters` use `Handlers.Events` of the kernel, for `IIntegrationEventHandler<TEvent>`.
+- A presenter shows the events of its own module only. The definition lets `Presenters` use the `Events.Contracts` of its own module only. No check examines this use rule.
+- The definition lets `Presenters` use the kernel part `Events`, for `IIntegrationEventHandler<TEvent>`.
 - A presenter does not publish events: it publishes requests, and the request handler publishes the event. With one bus, the type rule on the publisher is gone. The rule comes back as a rule on the creation of event types, later.
 - One presenter can show many events: it implements `IIntegrationEventHandler<T>` one time for each event.
 - An open presenter, for example `GaugePresenter<T> where T : struct, IGauge`, is closed for each `[AutoClose]` type that meets its constraints, the same as an open handler (`docs/composition.md`). If its event type does not use each type parameter (here `GaugeRead`), the presenter needs one `[AutoClose]` type that fits, else the start stops with a message (MgCohen/vsa-template#214).
@@ -87,9 +91,9 @@ The router obeys these rules:
 public sealed class BellPresenter(IBus bus) : Presenter(bus), IIntegrationEventHandler<Rang> {
     public string? Last { get; private set; }
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<Rang> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<Rang> envelope) {
         Last = envelope.Message.Bell;
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Show();
     }
 }
 ```

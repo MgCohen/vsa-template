@@ -3,6 +3,7 @@ namespace Umpire.Messages.Contracts;
 public abstract class Envelope : IEnvelope {
     static long lastId;
     readonly List<Exception> handlerExceptions = [];
+    int localRunStart;
 
     private protected Envelope(Envelope? parent, IServiceProvider services, CancellationToken cancellation) {
         Id = Interlocked.Increment(ref lastId);
@@ -22,9 +23,9 @@ public abstract class Envelope : IEnvelope {
     public IDictionary<string, object?> Items { get; } = new Dictionary<string, object?>();
     public Error? Error { get; private set; }
     public IMessageResult? Result { get; private set; }
-    public bool EndedRun { get; private set; }
     public Exception? Exception { get; private set; }
-    public IReadOnlyList<Exception> HandlerExceptions => handlerExceptions;
+    public IReadOnlyList<Exception> HandlerExceptions =>
+        localRunStart == 0 ? handlerExceptions : handlerExceptions.GetRange(localRunStart, handlerExceptions.Count - localRunStart);
     public object Message => UntypedMessage;
     protected abstract object UntypedMessage { get; }
 
@@ -36,26 +37,37 @@ public abstract class Envelope : IEnvelope {
     public void Reject(Error error) {
         if (Stage > EnvelopeStage.BeforeHooks) {
             throw new InvalidOperationException(
-                $"Envelope {Id} is in stage {Stage}. Reject it in a validator, a before step or a Before hook.");
+                $"Envelope {Id} is in stage {Stage}. Reject it in a validator or a Before hook.");
         }
         Error = error ?? throw new ArgumentNullException(nameof(error));
         State = EnvelopeState.Rejected;
     }
 
-    public void EndRun() {
-        if (Stage > EnvelopeStage.BeforeHooks) {
-            throw new InvalidOperationException(
-                $"Envelope {Id} is in stage {Stage}. End the run in a validator, a before step or a Before hook.");
-        }
-        Accept((Result<Unit>)Unit.Value);
-        EndedRun = true;
-    }
+    internal bool OutcomeOfResponder { get; private set; }
 
     internal void Accept(IMessageResult result) {
         Result = result;
         Error = result.Error;
         State = EnvelopeState.Accepted;
+        OutcomeOfResponder = false;
     }
+
+    internal void AcceptResponse(IMessageResult result) {
+        Accept(result);
+        OutcomeOfResponder = true;
+    }
+
+    internal void Restart() {
+        State = EnvelopeState.Listed;
+        Stage = EnvelopeStage.Waiting;
+        Result = null;
+        Error = null;
+        Exception = null;
+        OutcomeOfResponder = false;
+        localRunStart = handlerExceptions.Count;
+    }
+
+    internal void EndLocalRuns() => localRunStart = 0;
 
     internal void AddHandlerException(Exception exception) => handlerExceptions.Add(exception);
 
@@ -67,6 +79,10 @@ public abstract class Envelope : IEnvelope {
     public abstract Envelope InScope(IServiceProvider services);
 
     internal abstract void Replace(object message);
+
+    internal abstract void RestoreOriginal();
+
+    internal abstract object OriginalMessage { get; }
 }
 
 public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMessage : class {
@@ -85,9 +101,13 @@ public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMe
         new Envelope<TMessage>(
             Message, Parent, services ?? throw new ArgumentNullException(nameof(services)), Cancellation);
 
+    internal override void RestoreOriginal() => Message = Original;
+
+    internal override object OriginalMessage => Original;
+
     internal override void Replace(object message) =>
         Message = message as TMessage ?? throw new InvalidOperationException(
-            $"A before step or a Before hook returned {message?.GetType().Name ?? "null"} "
+            $"A Before hook returned {message?.GetType().Name ?? "null"} "
             + $"for {typeof(TMessage).Name}. "
             + $"Return a {typeof(TMessage).Name}: the same message, or a copy made with 'with'.");
 }

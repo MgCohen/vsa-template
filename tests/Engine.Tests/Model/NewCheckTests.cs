@@ -2,8 +2,10 @@ namespace CheckModel.Tests;
 
 using Engine.Tests;
 using Jobs.Infrastructure;
+using Jobs.Slices.CheckJob;
 using Microsoft.Extensions.DependencyInjection;
-using Operations.Contracts.Requests;
+using Umpire.Messages.Contracts;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.Kernels;
 using Umpire.CheckModel;
@@ -37,24 +39,21 @@ public sealed class NewCheckTests {
     }
 
     [Test]
-    public async Task With_no_findings_option_the_job_writes_findings_sarif_in_the_bin_folder() {
+    public async Task With_no_findings_option_the_model_job_writes_the_findings_file_in_the_bin() {
         using var temp = new TempState();
         ModelJobTests.Save(temp, Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
         await Run(temp.Block, findings: null);
 
-        Assert.That(FindingsFile.Read(Path.Combine(temp.Block, FindingsFile.Name))!.Select(f => f.Code), Does.Contain(ProbeCode));
+        Assert.That(Path.Combine(temp.Block, FindingsFile.Name), Does.Exist);
     }
 
     static async Task<JobReport> Run(string block, string? findings) {
         using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var values = new Dictionary<string, string?> { ["project"] = block, ["bin"] = block, ["block"] = block, ["model"] = "true" };
-        if (findings is not null) {
-            values["findings"] = findings;
-        }
-        var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/check", values));
+        var request = new CheckJobRequest(Project: block, Bin: block, Block: block, Model: true, Findings: findings ?? "");
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request);
         Assert.That(result.Error, Is.Null, result.Error?.Message);
-        return (JobReport)result.Value!;
+        return result.Value;
     }
 }

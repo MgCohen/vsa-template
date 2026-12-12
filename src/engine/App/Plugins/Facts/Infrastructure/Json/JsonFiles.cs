@@ -1,17 +1,17 @@
 namespace Facts.Infrastructure.Json;
 
 using System.Reflection;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Umpire.Architecture;
+using Umpire.Kernels;
+using Umpire.Serialization;
 using Umpire.Vsa.Domain;
+using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFiles {
-    const string CarriageReturn = "\r\n";
-    const string LineFeed = "\n";
     const string VersionKey = "version";
     const string NullableName = "System.Runtime.CompilerServices.NullableAttribute";
     const string NullableContextName = "System.Runtime.CompilerServices.NullableContextAttribute";
@@ -20,20 +20,18 @@ public sealed class JsonFiles {
     static readonly Lazy<JsonFiles> shared = new(() => new JsonFiles(ConvertersOf(TagTypes.Scan(TagAssemblies))));
 
     readonly JsonSerializerOptions options;
+    readonly Serializer serializer;
 
     public JsonFiles(IEnumerable<JsonConverter> converters) {
-        options = new JsonSerializerOptions {
-            WriteIndented = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        options = new JsonSerializerOptions(SerializerJson.WriteOptions) {
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
             TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { OnlyRecordFields } },
         };
         foreach (var converter in converters) {
             options.Converters.Add(converter);
         }
-        options.Converters.Add(new JsonStringEnumConverter());
+        serializer = new Serializer(new AppTypes(), [new NodeConverter()], [new JsonFormat(options, options)]);
+        options.Converters.Add(new ConverterBridge(serializer));
     }
 
     public static JsonFiles Default => shared.Value;
@@ -43,7 +41,7 @@ public sealed class JsonFiles {
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
         [
             new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
-            new TraitConverter(tags), new DataNodeConverter(),
+            new TraitConverter(tags), new DefinitionDataConverter(tags),
         ];
 
     public static JsonNode Parse(string text) {
@@ -62,22 +60,36 @@ public sealed class JsonFiles {
         }
     }
 
-    public JsonFileRepository<T, TId> In<T, TId>(string folder, string extension, Func<TId, string> nameOf)
+    public JsonFileRepository<T, TId> In<T, TId>(
+        string folder, string extension, Func<TId, string> nameOf, JsonLines? lines = null)
         where T : Entity<TId>
-        where TId : notnull => new(folder, extension, nameOf, this);
+        where TId : notnull => new(folder, extension, nameOf, value => Write(value, lines), ReadOrNull<T>);
 
-    public string Write<T>(T value) =>
-        JsonSerializer.Serialize(value, options).Replace(CarriageReturn, LineFeed) + LineFeed;
+    public string Write<T>(T value) => serializer.ToJson(value);
 
-    public T? Read<T>(string text) => JsonSerializer.Deserialize<T>(text, options);
+    public string Write<T>(T value, JsonLines? lines) =>
+        lines is null ? Write(value) : lines.Write(JsonNode.Parse(Write(value)));
 
-    public T Read<T>(JsonNode node) {
+    public T? Read<T>(string text) {
+        var read = serializer.FromJson<T>(text);
+        return read.Error is { } error ? throw new JsonException(error.Message) : read.Value;
+    }
+
+    T? ReadOrNull<T>(string text) where T : class {
         try {
-            return node.Deserialize<T>(options) ?? throw new FormatException($"The file has no {typeof(T).Name}.");
-        } catch (Exception e) when (e is JsonException or ArgumentException) {
-            throw new FormatException(e.Message, e);
+            return Read<T>(text);
+        } catch (JsonException) {
+            return null;
         }
     }
+
+    public T Read<T>(JsonNode node) {
+        var read = serializer.FromJson<T>(node);
+        return read.Error is { } error ? throw new FormatException(error.Message) : read.Value;
+    }
+
+    internal static ConstructorInfo? WidestConstructorOf(Type type) =>
+        type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
 
     static void OnlyRecordFields(JsonTypeInfo info) {
         if (info.Kind != JsonTypeInfoKind.Object || WidestConstructorOf(info.Type) is not { } constructor) {
@@ -103,9 +115,6 @@ public sealed class JsonFiles {
             };
         }
     }
-
-    static ConstructorInfo? WidestConstructorOf(Type type) =>
-        type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
 
     static bool IsNullable(ParameterInfo parameter) {
         if (parameter.ParameterType.IsValueType) {

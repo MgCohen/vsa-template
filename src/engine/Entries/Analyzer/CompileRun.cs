@@ -14,13 +14,12 @@ using Umpire.Config;
 sealed class CompileRun {
     const string FolderProperty = "build_property.ProjectDir";
     const string ModeProperty = "build_property.UmpireCheckMode";
-    const string FrameworkProperty = "build_property.UmpireFrameworkCode";
     const string TargetProperty = "build_property.TargetFramework";
     const string TargetsProperty = "build_property.TargetFrameworks";
     const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
-    const string RequestType = "Umpire.Vsa.Contracts.Requests.IRequest`1";
+    const string RequestType = "Umpire.Messages.Contracts.IRequest`1";
     const string LibrariesFolder = "libraries";
     const string CheckProperty = "build_property.UmpireCheck";
 
@@ -48,12 +47,12 @@ sealed class CompileRun {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
         _ = TreePaths.BaseOf(compilation, options);
         var config = ConfigFileOf(options);
-        var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
+        var searched = ConfigSearchFolders(compilation, Value(global, FolderProperty));
+        var found = config is null ? RootConfig.NearestFile(searched) : null;
         var project = new CompileProject(
             compilation.AssemblyName ?? "",
             config?.Path ?? found ?? "",
             config?.GetText(cancellation)?.ToString() ?? (found is null ? "" : TextOf(found)),
-            string.Equals(Value(global, FrameworkProperty), "true", StringComparison.OrdinalIgnoreCase),
             [.. Descriptors.CodeRules.Where(id => RuleSuppression.IsOff(id, compilation, cancellation))],
             [.. compilation.ReferencedAssemblyNames.Select(assembly => assembly.Name)],
             new ModelSettings(
@@ -104,6 +103,11 @@ sealed class CompileRun {
         }
     }
 
+    internal static List<string> ConfigSearchFolders(Compilation compilation, string? projectFolder) {
+        var own = SourceFolders(compilation).Where(IsOwnFolder).ToList();
+        return own.Count == 0 && projectFolder is not null && IsOwnFolder(projectFolder) ? [projectFolder] : own;
+    }
+
     static bool HasErrors(Compilation compiled, bool inModel, bool savesOwn, CancellationToken cancellation) {
         if (inModel) {
             return compiled.GetDiagnostics(cancellation).Any(IsError);
@@ -124,7 +128,7 @@ sealed class CompileRun {
 
     // A folder of the compilation that is not build output and not a shared build folder (a name that ends with ~).
     static bool IsOwnFolder(string folder) => !folder.Split('/', '\\').Any(part =>
-        part.EndsWith("~", StringComparison.Ordinal) || part is "obj" or "bin");
+        part.EndsWith("~", StringComparison.Ordinal) || Umpire.IO.IgnoredFolders.IsBuildOutput(part));
 
     static string TextOf(string file) {
         try {

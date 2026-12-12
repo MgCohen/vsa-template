@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Bare;
 using Umpire.Config;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class SettingsTests {
     [Test]
@@ -46,15 +46,6 @@ public sealed class SettingsTests {
     }
 
     [Test]
-    public void A_plugin_gets_its_settings_from_the_table_of_its_name() {
-        var plugin = new SamplePlugin();
-
-        Compose([Toml("[Settings]\nName = \"tools\"")], plugin);
-
-        Assert.That(plugin.Settings?.Name, Is.EqualTo("tools"));
-    }
-
-    [Test]
     public void A_settings_dictionary_binds() {
         var module = new SampleModule();
 
@@ -85,12 +76,6 @@ public sealed class SettingsTests {
 
     sealed class NoAnswer : ISettingsProvider {
         public TSettings? Get<TSettings>(Module module) where TSettings : class, new() => null;
-    }
-
-    sealed class SamplePlugin : Plugin<SampleSettings> {
-        public SampleSettings? Settings { get; private set; }
-
-        protected override void Configure(IServiceCollection services, SampleSettings settings) => Settings = settings;
     }
 
     public sealed class SampleSettings {

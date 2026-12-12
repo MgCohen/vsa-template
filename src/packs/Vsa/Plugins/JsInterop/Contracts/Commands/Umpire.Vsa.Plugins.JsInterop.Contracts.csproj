@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- The portable commands of the JsInterop plugin. They ship in Umpire.Vsa.dll, so a portable module can name them. -->
-  <ItemGroup>
-    <ProjectReference Include="../../../../Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-  </ItemGroup>
-</Project>

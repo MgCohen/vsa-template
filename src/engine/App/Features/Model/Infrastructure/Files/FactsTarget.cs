@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using Facts.Domain.Shared.Compile;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
 public sealed record FactsTarget(
@@ -20,9 +20,9 @@ public sealed record FactsTarget(
             return null;
         }
         return new FactsTarget(
-            new StateLayout(root.StateFolder, root.Paths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
+            new StateLayout(root.StateFolder, root.StatePaths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
             new FactsId(project.Name, StateLayout.FactsTargetOf(model.TargetFrameworks, model.Target)),
-            model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
+            model.ProjectFile is { Length: > 0 } file ? PathText.SlashOf(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
             folder,
             root.StateFolder,
@@ -42,14 +42,14 @@ public sealed record FactsTarget(
         try {
             var read = FactsFile.Read(File);
             if (read.ProjectFile is { } project && ProjectFile is not null) {
-                return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
+                return !PathText.Equal(project, ProjectFile) && System.IO.File.Exists(Path.Combine(RootFolder, project))
                     ? project
                     : null;
             }
             var saved = Written(read);
             var own = new HashSet<string>(Written(current), StringComparer.OrdinalIgnoreCase);
             return saved.Count > 0 && !saved.Any(own.Contains) && saved.Any(path => System.IO.File.Exists(Path.Combine(RootFolder, path)))
-                ? FactsPaths.FolderOf(saved)
+                ? FactsPaths.FolderOf(RootConfig.IgnoredIn(RootFolder), saved)
                 : null;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
@@ -57,8 +57,6 @@ public sealed record FactsTarget(
     }
 
     static List<string> Written(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
-
-    static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
 }
 
 // P-6: the analyzer writes a facts file only for a compilation that is or references an Umpire assembly, and only if a source
@@ -67,9 +65,6 @@ public sealed record FactsTarget(
 // ignored folder does not skip it. The notCompiled list of a facts file also leaves out the files in the ignored folders.
 public static class FactsScope {
     const string UmpireAssembly = "Umpire";
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
-    static readonly string[] Defaults = ["Library", "Packages"];
-    static readonly char[] Separators = [',', ';'];
 
     public static bool UsesUmpire(CompileProject project) => IsUmpire(project.Name) || project.References.Any(IsUmpire);
 
@@ -80,23 +75,14 @@ public static class FactsScope {
         }
         var ignored = IgnoredFolders(block);
         var folders = project.Model.SourceFolders;
-        return folders.Count > 0 && folders.All(folder => IsIgnored(ignored, folder))
-            ? $"all source folders of {project.Name} are in the ignored folders ({string.Join(", ", ignored.Where(i => Any([i], folders)))})"
+        return folders.Count > 0 && folders.All(ignored.ContainsFolder)
+            ? $"all source folders of {project.Name} are in the ignored folders "
+                + $"({string.Join(", ", folders.Select(folder => PathText.SlashOf(block, folder)))})"
             : null;
     }
 
-    // The full paths of the ignored folders of a block, relative to the block folder.
-    public static IReadOnlyList<string> IgnoredFolders(string block) {
-        var configured = UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "";
-        return [.. configured.Split(Separators).Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0)
-            .Concat(Defaults).Select(item => BlockPath.Full(Path.Combine(block, item))).Distinct(StringComparer.OrdinalIgnoreCase)];
-    }
-
-    public static bool Any(IReadOnlyList<string> ignored, IEnumerable<string> paths) => paths.Any(path => IsIgnored(ignored, path));
-
-    public static bool IsIgnored(IReadOnlyList<string> ignored, string path) {
-        var full = BlockPath.Full(path);
-        return ignored.Any(folder => string.Equals(full, folder, RelativePath.Comparison) || BlockPath.IsUnder(folder, full));
+    internal static Umpire.IO.IgnoredFolders IgnoredFolders(string block) {
+        return RootConfig.IgnoredIn(block, [.. CheckOptions.In(block).IgnoredFolderList, .. Umpire.IO.IgnoredFolders.DefaultList]);
     }
 
     static bool IsUmpire(string name) =>

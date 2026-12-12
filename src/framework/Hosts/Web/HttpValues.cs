@@ -5,15 +5,12 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
 
 static class HttpValues {
-    internal static async Task<IReadOnlyDictionary<string, string?>> Read(HttpRequest request, CancellationToken ct) {
-        var values = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
-        if (await Body(request, ct) is { } body) {
-            foreach (var (key, node) in body) {
-                values[key] = node is null ? null : node is JsonValue value && value.TryGetValue<string>(out var text) ? text : node.ToJsonString();
-            }
-        }
+    internal static async Task<JsonObject> Read(HttpRequest request, CancellationToken ct) {
+        var values = await Body(request, ct) ?? new JsonObject();
         foreach (var (key, query) in request.Query) {
-            values.TryAdd(key, query.ToString());
+            if (!values.Any(pair => string.Equals(pair.Key, key, StringComparison.OrdinalIgnoreCase))) {
+                values[key] = query.ToString();
+            }
         }
         return values;
     }
@@ -21,7 +18,7 @@ static class HttpValues {
     internal static bool IsReadError(Exception e) => e is JsonException;
 
     static async Task<JsonObject?> Body(HttpRequest request, CancellationToken ct) {
-        if (!HttpMethods.IsPost(request.Method) && !HttpMethods.IsPut(request.Method) && !HttpMethods.IsPatch(request.Method)) {
+        if (!HttpMethods.IsPost(request.Method)) {
             return null;
         }
         using var reader = new StreamReader(request.Body);

@@ -1,0 +1,230 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Hosts.Web"},
+  "projectFile": "Hosts/Web/Umpire.Hosts.Web.csproj",
+  "references": [
+    "Microsoft.AspNetCore",
+    "Microsoft.AspNetCore.Antiforgery",
+    "Microsoft.AspNetCore.Components.Endpoints",
+    "Microsoft.AspNetCore.Http.Abstractions",
+    "Microsoft.AspNetCore.Http.Features",
+    "Microsoft.AspNetCore.Http.Results",
+    "Microsoft.AspNetCore.Routing",
+    "Microsoft.AspNetCore.StaticAssets",
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Extensions.Hosting.Abstractions",
+    "Microsoft.Extensions.Primitives",
+    "System.ComponentModel",
+    "System.Linq",
+    "System.Runtime",
+    "System.Runtime.InteropServices",
+    "System.Text.Json",
+    "System.Threading",
+    "Umpire.Messages.Contracts"
+  ],
+  "types": [
+    {
+      "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.AppLifetime",
+      "paths": ["Hosts/Web/AppLifetime.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Microsoft.Extensions.Hosting.IHostLifetime@Microsoft.Extensions.Hosting.Abstractions",
+        "use System.Threading.CancellationToken@System.Runtime",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.CircuitContext",
+      "paths": ["Hosts/Web/CircuitContext.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
+        "expose:public:'OnCircuitOpenedAsync(Circuit,CancellationToken)' Microsoft.AspNetCore.Components.Server.Circuits.Circuit@Microsoft.AspNetCore.Components.Server System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'.ctor(ScopeContext,IServiceProvider)' System.IServiceProvider@System.ComponentModel Umpire.Messages.Handlers.ScopeContext@Umpire.Kernels",
+        "use System.Threading.SynchronizationContext@System.Threading",
+        "use Umpire.Messages.Handlers.ScopeRouting@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpApi",
+      "paths": ["Hosts/Web/HttpApi.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'Map(WebApplication,String)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.String@System.Runtime System.Void@System.Runtime",
+        "expose:internal:'Admit(HttpContext,Type)' Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Handle(HttpContext)' Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions System.Threading.Tasks.Task`1@System.Runtime",
+        "expose:internal:'Problem(Error)' Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Methods' System.String@System.Runtime",
+        "expose:internal:'NameKey' System.String@System.Runtime",
+        "use Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions@Microsoft.AspNetCore.Routing",
+        "use Microsoft.AspNetCore.Http.HttpMethods@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Http.HttpRequest@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Http.HttpResponse@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Http.IHeaderDictionary@Microsoft.AspNetCore.Http.Features",
+        "use Microsoft.AspNetCore.Http.Results@Microsoft.AspNetCore.Http.Results",
+        "use Microsoft.AspNetCore.Http.StatusCodes@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Routing.RouteValueDictionary@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Primitives.StringValues@Microsoft.Extensions.Primitives",
+        "use System.Exception@System.Runtime",
+        "use System.Func`2@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.StringComparison@System.Runtime",
+        "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
+        "use Umpire.Hosts.Web.HttpEffect",
+        "use Umpire.Hosts.Web.HttpValues",
+        "use Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Bus@Umpire.Kernels",
+        "use Umpire.Serialization.ISerializer@Umpire.Kernels",
+        "use Umpire.Serialization.Serialized@Umpire.Kernels",
+        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpEffect",
+      "paths": ["Hosts/Web/HttpEffect.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'Statics' System.Reflection.BindingFlags@System.Runtime",
+        "expose:internal:'Admit(String,Type)' System.String@System.Runtime System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'EffectMember' System.String@System.Runtime",
+        "expose:internal:'MethodOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'WrongMethodCode' System.String@System.Runtime",
+        "use Microsoft.AspNetCore.Http.HttpMethods@Microsoft.AspNetCore.Http.Abstractions",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Reflection.PropertyInfo@System.Runtime",
+        "use Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpValues",
+      "paths": ["Hosts/Web/HttpValues.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'Body(HttpRequest,CancellationToken)' Microsoft.AspNetCore.Http.HttpRequest@Microsoft.AspNetCore.Http.Abstractions System.Text.Json.Nodes.JsonObject@System.Text.Json System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime",
+        "expose:internal:'Read(HttpRequest,CancellationToken)' Microsoft.AspNetCore.Http.HttpRequest@Microsoft.AspNetCore.Http.Abstractions System.Text.Json.Nodes.JsonObject@System.Text.Json System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime",
+        "expose:internal:'IsReadError(Exception)' System.Boolean@System.Runtime System.Exception@System.Runtime",
+        "use Microsoft.AspNetCore.Http.HttpMethods@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.Extensions.Primitives.StringValues@Microsoft.Extensions.Primitives",
+        "use System.Collections.Generic.KeyValuePair`2@System.Runtime",
+        "use System.IO.StreamReader@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.String@System.Runtime",
+        "use System.StringComparison@System.Runtime",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.Nodes.JsonNode@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.Views",
+      "paths": ["Hosts/Web/Views.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'Map(WebApplication,Type)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.Type@System.Runtime System.Void@System.Runtime",
+        "expose:internal:'MapRoot(WebApplication)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.Void@System.Runtime",
+        "expose:internal:'FindRoot(IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'RootOf(AppTypes)' System.Type@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "use Microsoft.AspNetCore.Builder.AntiforgeryApplicationBuilderExtensions@Microsoft.AspNetCore.Antiforgery",
+        "use Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions@Microsoft.AspNetCore.Components.Endpoints",
+        "use Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions@Microsoft.AspNetCore.Components.Server",
+        "use Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions@Microsoft.AspNetCore.StaticAssets",
+        "use System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Reflection.BindingFlags@System.Runtime",
+        "use System.Reflection.MethodBase@System.Runtime",
+        "use System.Reflection.MethodInfo@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Hosts.Web.ViewsRoot"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.ViewsRoot",
+      "paths": ["Hosts/Web/ViewsRoot.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components"
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.WebHost",
+      "paths": ["Hosts/Web/WebHost.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "mutable:members:'builder':'web':'signals':'terminate':'stopping':'root'"
+      ],
+      "relations": [
+        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:internal:'web' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore",
+        "expose:internal:'builder' Microsoft.AspNetCore.Builder.WebApplicationBuilder@Microsoft.AspNetCore",
+        "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@System.ComponentModel",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
+        "expose:internal:'terminate' System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices",
+        "expose:public:'.ctor(String[])' System.String@System.Runtime",
+        "expose:public:'RoutePattern' System.String@System.Runtime",
+        "expose:internal:'stopping' System.Threading.CancellationTokenRegistration@System.Runtime",
+        "expose:internal:'root' System.Type@System.Runtime",
+        "expose:public:'Dispose()' System.Void@System.Runtime",
+        "expose:internal:'signals' Umpire.Kernels.AppSignals@Umpire.Kernels",
+        "use Microsoft.AspNetCore.Builder.UseExtensions@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
+        "use Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.AspNetCore.Http.RequestDelegate@Microsoft.AspNetCore.Http.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions@Microsoft.AspNetCore.Components.Endpoints",
+        "use Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions@Microsoft.AspNetCore.Components.Server",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Hosting.IHostApplicationLifetime@Microsoft.Extensions.Hosting.Abstractions",
+        "use Microsoft.Extensions.Hosting.IHostLifetime@Microsoft.Extensions.Hosting.Abstractions",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Object@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.TaskAwaiter@System.Runtime",
+        "use System.Runtime.InteropServices.PosixSignal@System.Runtime.InteropServices",
+        "use System.Runtime.InteropServices.PosixSignalContext@System.Runtime.InteropServices",
+        "use System.Threading.CancellationToken@System.Runtime",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use System.Threading.Tasks.ValueTask@System.Runtime",
+        "use Umpire.Hosts.Web.AppLifetime",
+        "use Umpire.Hosts.Web.CircuitContext",
+        "use Umpire.Hosts.Web.HttpApi",
+        "use Umpire.Hosts.Web.Views",
+        "use Umpire.Kernels.HostWork@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    }
+  ]
+}

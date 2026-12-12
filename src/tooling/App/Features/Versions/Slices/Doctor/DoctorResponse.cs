@@ -1,5 +1,5 @@
 namespace Umpire.Cli.Features.Versions.Slices.Doctor;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 sealed record DoctorResponse(int ExitCode) : ToolResponse(ExitCode);

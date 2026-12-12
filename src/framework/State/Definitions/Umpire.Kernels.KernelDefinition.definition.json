@@ -1,0 +1,98 @@
+{
+  "data": {
+    "version": 10,
+    "name": "KernelDefinition",
+    "tags": ["permission:allow"],
+    "types": [
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Hosts@Umpire.Architecture",
+      "Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Analyzers@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+App@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Kernels@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Markers@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Modules@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Operations@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Scan@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Services@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Utility@Umpire.Kernels.Definition"
+    ],
+    "parts": [
+      {
+        "concept": "Blocks.App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "Core",
+        "id": "App:Core",
+        "tags": ["block"]
+      },
+      {
+        "concept": "KernelParts.App",
+        "id": "App:Core:KernelParts.App",
+        "folder": "App"
+      },
+      {
+        "concept": "Kernels",
+        "id": "App:Core:KernelParts.Kernels",
+        "folder": "Kernels"
+      },
+      {
+        "concept": "Hosts",
+        "id": "App:Core:Hosts",
+        "folder": "Hosts"
+      },
+      {
+        "concept": "Operations",
+        "id": "App:Core:KernelParts.Operations",
+        "folder": "Operations"
+      },
+      {
+        "concept": "Messages",
+        "id": "App:Core:KernelParts.Messages",
+        "folder": "Messages"
+      },
+      {
+        "concept": "Modules",
+        "id": "App:Core:KernelParts.Modules",
+        "folder": "Modules"
+      },
+      {
+        "concept": "Scan",
+        "id": "App:Core:KernelParts.Scan",
+        "folder": "Scan"
+      },
+      {
+        "concept": "Services",
+        "id": "App:Core:KernelParts.Services",
+        "folder": "Services"
+      },
+      {
+        "concept": "Utility",
+        "id": "App:Core:KernelParts.Utility",
+        "folder": "Utility"
+      },
+      {
+        "concept": "Analyzers",
+        "id": "App:Core:KernelParts.Analyzers",
+        "folder": "Analyzers"
+      },
+      {
+        "concept": "Markers",
+        "id": "App:Core:KernelParts.Markers",
+        "folder": "Markers"
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.KernelDefinition"
+}

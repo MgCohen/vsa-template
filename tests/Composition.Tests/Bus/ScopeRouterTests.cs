@@ -140,7 +140,7 @@ public sealed class ScopeRouterTests {
     }
 
     static ServiceProvider Services(bool acrossScopes) {
-        var pipeline = new PipelineBuilder<Tick>().CallsTestHandlers().Handlers(typeof(TickHandler));
+        var pipeline = new PipelineBuilder<Tick>().Handlers(typeof(TickHandler));
         if (acrossScopes) {
             pipeline.AcrossScopes();
         }
@@ -200,12 +200,12 @@ public sealed class ScopeRouterTests {
         }
     }
 
-    public sealed class TickHandler(ScopeName scope, Arrived arrived, Gate gate) : ITestHandler<Tick> {
-        public Task<IMessageResult> RunAsync(IEnvelope<Tick> envelope) {
+    public sealed class TickHandler(ScopeName scope, Arrived arrived, Gate gate) : ITestHandler<Tick, Unit> {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<Tick> envelope) {
             if (scope.Value == "ordered") {
                 Thread.Sleep(envelope.Message.Number == 1 ? 200 : 0);
                 arrived.Add($"ordered:{envelope.Message.Number}");
-                return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+                return Task.FromResult<Result<Unit>>(Unit.Value);
             }
             arrived.Add(scope.Value);
             if (scope.Value == "throws") {
@@ -214,7 +214,7 @@ public sealed class ScopeRouterTests {
             if (scope.Value == "blocks") {
                 gate.Release.Wait(wait);
             }
-            return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+            return Task.FromResult<Result<Unit>>(Unit.Value);
         }
     }
 

@@ -4,11 +4,13 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Runtime.InteropServices;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
+using Umpire.Serialization;
 
 public class ConsoleHost : AppHost {
     readonly CancellationTokenSource stopping = new();
     readonly CancellationTokenSource signalled = new();
-    Operation? operation;
+    Result<object> request;
     AppSignals? signals;
     PosixSignalRegistration? terminate;
     Task? work;
@@ -36,17 +38,13 @@ public class ConsoleHost : AppHost {
 
     protected override IServiceProvider BuildProvider(IServiceCollection services) {
         var provider = base.BuildProvider(services);
-        if (OperationSends.NoConverterWarning(provider) is { } warning) {
-            System.Console.Error.WriteLine($"warning: {warning}");
-        }
-        var names = provider.GetService<IOperationConverter>()?.Names ?? [];
-        operation = OperationOf(names, Args, provider.GetRequiredService<HostArguments>());
+        request = RequestOf(provider);
         return provider;
     }
 
     protected override void Start(IServiceProvider services, AppStop stop) {
-        var selected = operation!;
-        Action onSignal = CancelsOnSignal(selected) ? CancelOperation : () => stop.Request();
+        var selected = request;
+        Action onSignal = CancelsOnSignal(selected.Value) ? CancelOperation : () => stop.Request();
         signals = AppSignals.Listen(onSignal);
         terminate = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
             context.Cancel = true;
@@ -55,10 +53,24 @@ public class ConsoleHost : AppHost {
         work = HostWork.Run(() => Run(services, selected, stop));
     }
 
-    protected virtual Operation OperationOf(IReadOnlyCollection<string> names, string[] args, HostArguments arguments) =>
-        CommandLine.OperationOf(names, args, arguments);
+    protected virtual Result<object> RequestOf(IServiceProvider provider) {
+        var key = CommandLine.KeyOf(Args);
+        var serializer = provider.GetRequiredService<ISerializer>();
+        var type = serializer.Find<IRequest>(key, Exposes);
+        if (type.Error is { } error) {
+            throw new InvalidOperationException($"Name one request on the command line: {error.Message}");
+        }
+        var values = CommandLine.ValuesOf(provider.GetRequiredService<HostArguments>());
+        var read = serializer.FromJson<IRequest>(new Serialized(key, values), Exposes);
+        if (read.Error is { } notValid) {
+            return notValid;
+        }
+        return (object)read.Value;
+    }
 
-    protected virtual bool CancelsOnSignal(Operation operation) => false;
+    protected virtual bool Exposes(Type request) => true;
+
+    protected virtual bool CancelsOnSignal(object request) => false;
 
     protected virtual int ExitCodeOf(IMessageResult result) =>
         result.Error is not null ? 1 : result.Value is IExitCode code ? code.ExitCode : 0;
@@ -73,11 +85,15 @@ public class ConsoleHost : AppHost {
         }
     }
 
-    async Task Run(IServiceProvider services, Operation selected, AppStop stop) {
+    async Task Run(IServiceProvider services, Result<object> selected, AppStop stop) {
         using var cancel = CancellationTokenSource.CreateLinkedTokenSource(stopping.Token, signalled.Token);
         try {
             using var scope = services.CreateScope();
-            var result = await scope.ServiceProvider.SendAsync(selected, cancel.Token).ConfigureAwait(false);
+            var result = selected.Error is { } notValid
+                ? (Result<Unit>)notValid
+                : await scope.ServiceProvider.GetRequiredService<Bus>()
+                    .PublishObject(selected.Value, cancel.Token)
+                    .ConfigureAwait(false);
             if (result.Error is { } error) {
                 await System.Console.Error.WriteLineAsync($"{error.Code}: {error.Message}").ConfigureAwait(false);
             }
@@ -85,7 +101,8 @@ public class ConsoleHost : AppHost {
         } catch (OperationCanceledException) when (signalled.IsCancellationRequested && !stopping.IsCancellationRequested) {
             stop.Request();
         } catch (Exception e) when (e is not OperationCanceledException || !cancel.IsCancellationRequested) {
-            await System.Console.Error.WriteLineAsync($"{selected.Name.Replace('/', ' ')} failed: {e.Message}").ConfigureAwait(false);
+            var name = selected.Value?.GetType().Name;
+            await System.Console.Error.WriteLineAsync($"{name} failed: {e.Message}").ConfigureAwait(false);
             stop.Request(1);
         }
     }

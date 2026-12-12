@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- An app in the VSA layout, with one case for each check of VsaDefinition. VsaAppTests lists the findings that it expects. -->
+  <!-- SellRequest and SellResponse are classes on purpose: the engine check gives UMP020303 for them. The code rule
+       UMP010201 gives the same fault at compile time, so this fixture turns it off. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);UMP010201</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../src/framework/Kernel/Umpire.Kernels.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
+    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
 </Project>

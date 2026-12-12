@@ -1,5 +1,5 @@
 namespace SampleApp.Packs.SamplePack.Kernel;
 
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class SamplePackKernel : VsaKernel;

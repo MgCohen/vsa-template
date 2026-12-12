@@ -17,14 +17,14 @@ Block                    core meaning                                   example
  ├─ Definition           the root of the definition class             Definition/
  ├─ Pack                 an architecture with its kernel                src/packs/Vsa (VsaDefinition, VsaKernel)
  ├─ Kernel               installs an architecture; owns the hosts       Core (src/framework/Kernel), the kernel root (src/packs/Vsa/Kernel)
- ├─ Component            code that travels together, no entry point     MessagesComponent (src/framework/Components/Messages), src/engine/Versions/
+ ├─ Component            code that travels together, no entry point     MessagesComponent (src/framework/Components/Messages), src/engine/Versions/, the platform hosts (src/framework/Hosts/)
  │   └─ Module           a component that the host installs             Feature, Plugin
  └─ Slice                an owned block of a feature                    App/Features/<Feature>/Slices/<Slice>
 ```
 
 | Namespace | Records |
 |---|---|
-| `Umpire.Architecture.Blocks` | `Block`, `App`, `Definition`, `Kernel`, `Component` |
+| `Umpire.Architecture.Blocks` (`src/architecture/Concepts/Blocks/`) | `Block`, `App`, `Definition`, `Kernel`, `Component` |
 | `Umpire.Kernels.Blocks` (`src/framework/Kernel/Definition/`) | `Core`, `Module`, `Pack` |
 | `Umpire.Kernels` (`src/framework/Kernel/Definition/`) | `MessagesComponent` |
 | `Umpire.Vsa.Definition` | `Feature`, `Plugin`, `Slice` |
@@ -33,7 +33,7 @@ Block                    core meaning                                   example
 
 - An **independent block** has its own definition and its own check entry, for example an app or a pack.
 - An **owned block** gets its shape from the definition of the block around it, for example each feature module of an app (`AddGroup<Feature>()`).
-- A block is not a project. A project of types that only one block uses is a part of that block, for example `src/framework/Kernel/Markers/` or the fixture `Kit`.
+- A block is not a project. A project of types that only one block uses is a part of that block, for example the fixture `Kit`.
 - A module is consumer code and ships with its app. A component is free code that a kernel installs by name. A module is found by the host. That is the difference.
 - There are two kernels. The core (the record `Core`, `src/framework/Kernel/`) has no layer, and it owns the platform hosts (`Hosts/`). `Definition<TKernel>` adds it as a root. The kernel root of a pack (`src/packs/Vsa/Kernel/`) adds the layers of its architecture. `VsaDefinition` writes the layers into the kernel root and places `MessagesComponent`.
 - A block has three forms: source (folders), a DLL with structure (bound by the source path in its library facts; today only the Umpire DLLs have them) and an opaque DLL (`External`, bound by name).
@@ -58,7 +58,7 @@ For an app, the app class is the check entry: a closed class that implements `IA
 | Core | `AssemblyMetadata` | `Core.Install` (the class `Umpire.Kernels.Core`) | Checked: folders only (`KernelDefinition`) |
 | Kernel root of a pack | None: the `kernel` part of `Define`. `PackDefinition` gets the kernel body of the packed architecture | `VsaKernel.Configure` | Checked with the pack: the kernel body and rules |
 | Component | `AssemblyMetadata`, optional | An `Add<Name>` extension, or none | Checked: folders only (`MessagesDefinition`, `ComponentDefinition`, `ApiDefinition`) |
-| Module | None: the app owns it | A `Module` class at the top of the module folder. Each module kind derives from it, for example `Plugin` | Two module classes stop the host startup |
+| Module | None: the app owns it | A `Module` class at the top of the module folder, for each module kind. A plugin module has no other base class | Two module classes stop the host startup |
 
 The check entry has five forms. The kinds above give the default form. Each form is possible for each independent block.
 
@@ -74,7 +74,7 @@ The check entry has five forms. The kinds above give the default form. Each form
 - A check entry names a type that loads and that is a `Definition`. **Checked** (`UMP030302`).
 - An entry in code wins over the key `umpire.architecture` in the same folder. **Checked** (`UMP030304`, a warning).
 - A typed base counts only for a type that is not abstract. **Checked** (`FindBlocks`).
-- The framework definitions (`KernelDefinition`, `MessagesDefinition`, `ApiDefinition`, `ComponentDefinition`, in `src/framework/Kernel/Definition/`) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelDefinition` and `MessagesDefinition` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
+- The framework definitions (`KernelDefinition`, `MessagesDefinition` and `ComponentDefinition` in `src/framework/Kernel/Definition/`, and `ApiDefinition` in `src/architecture/Definition/`, next to the code that it defines) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelDefinition` and `MessagesDefinition` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
 
 A component installs with a public extension that the kernel calls by name. `VsaKernel.Configure` calls each handler kind, and each kind calls `AddPipeline` of the bus of the kernel:
 

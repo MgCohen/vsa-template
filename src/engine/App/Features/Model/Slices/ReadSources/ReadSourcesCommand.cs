@@ -1,6 +1,6 @@
 namespace Model.Slices.ReadSources;
 
 using Facts.Domain.Shared;
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Messages.Contracts;
 
 public sealed record ReadSourcesCommand(string Folder) : ICommand<SourceIndex>;

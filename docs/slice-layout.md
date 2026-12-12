@@ -26,6 +26,9 @@ App/Features/Cards/
    └─ PayCost/          PayCostCommand.cs, PayCostResult.cs, CostPaid.cs, PayCostHandler.cs
 ```
 
+- Organize the code by slice, not by layer. Each slice is one folder, `Slices/<Slice>/`, with its request, response, events, handler and helpers.
+- A slice uses only its own types and `Slices/Shared/`.
+- Keep shared code small. Move code to a shared location only when two or more slices need it.
 - A module has only the layer folders that it needs. Ping has only `Slices/`.
 - All files of one slice have one namespace, for example `Notes.Features.Notebook.Slices.CreateNote`. Each namespace starts with the app name (the name of the root project in the block folder) and follows the folders under `App/`. This is a guideline: no check reads the namespace.
 - An event is in the slice that publishes it. A slice has one kind of handler: a request handler, an event handler or a command handler.
@@ -33,20 +36,22 @@ App/Features/Cards/
 
 ## Plugin module layout
 
-A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Plugin` or `Plugin<TSettings>`, and the module class of a feature module inherits `Module` or `Module<TSettings>`. `umpire add plugin <Name>` writes a new one.
+A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each message kind (`Requests/`, `Events/`, `Commands/`), one folder for each other layer, and no `Slices/`. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The folder `Plugins/` makes it a plugin module. `umpire add plugin <Name>` writes a new one.
 
 ```
 App/Plugins/Pipeline/
-├─ PipelinePlugin.cs                                  module class: PipelinePlugin : Plugin
-├─ Contracts/
-│  ├─ Requests/         Message.cs                     abstract record Message, MessageId : IResponse
-│  ├─ Events/           MessageHandled.cs
-│  └─ Commands/         Step.cs                        abstract record Step<T> : ICommand<T>
-└─ Handlers/
-   ├─ Requests/         MessageHandler.cs              abstract MessageHandler<T> : RequestHandler<T, MessageId>
-   ├─ Events/Audit/     MessageAudit.cs, AuditConfig.cs
-   └─ Commands/Steps/   StepHandler.cs                 abstract StepHandler<TStep, TResult> : CommandHandler<TStep, TResult>
+├─ PipelinePlugin.cs                                  module class: PipelinePlugin : Module
+├─ Requests/           Message.cs                     abstract record Message, MessageId : IResponse
+│                       MessageHandler.cs              abstract MessageHandler<T> : RequestHandler<T, MessageId>
+├─ Events/              MessageHandled.cs
+│  └─ Audit/            MessageAudit.cs, AuditConfig.cs
+└─ Commands/            Step.cs                        abstract record Step<T> : ICommand<T>
+   └─ Steps/            StepHandler.cs                 abstract StepHandler<TStep, TResult> : CommandHandler<TStep, TResult>
 ```
+
+The kernel (`src/packs/Vsa/Kernel/`) has the same kind folders: `Requests/`, `Events/` and `Commands/`, with the namespaces `Umpire.Vsa.Requests`, `Umpire.Vsa.Events` and `Umpire.Vsa.Commands`. Each kind folder holds the contract base and the handler bases of its kind.
+
+In the definition, the kind folder of a plugin module is the part of its kind, for example `Commands`. Each type in it binds by its base type to a role part: `Commands.Contracts` or `Commands.Handlers`. A slice has the same role parts in its folder. A hook binds to the part `Hooks`, which has no message kind: its own folder `Hooks/` in a plugin module, the slice folder in a slice. In the kernel, each kind folder is one part with no role parts.
 
 The other layers (`Domain/`, `Domain/Shared/`, `Infrastructure/`, `Presenters/`) have the same folders as in a module. A module slice derives from a plugin base, for example `Heal : Step<HealResult>` and `HealHandler : StepHandler<Heal, HealResult>`.
 
@@ -64,6 +69,16 @@ Shop/
 ```
 
 ## Projects
+
+A VSA app has three roots in its block folder:
+
+| Root | Folder | Contains |
+|---|---|---|
+| `App` | `App/` | `<Name>App.cs`, `Program.cs`, `Host/` (custom host code only), `Features/`, `Plugins/`, `Packs/`, `Tests/` |
+| `Definition` | `Definition/` | Optional: the definition project with the definition class, its records and externals, optional `Tests/` |
+| `Views` | `Views/` | The views of a web app |
+
+The project files and `.umpireconfig` stay at the top of the block folder. A pack has the same `Definition/` root, for example `src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj`.
 
 An app has one root project in the block folder. It compiles each file in its folder tree, so a module, a slice or a plugin needs no project of its own. All other projects are optional, for example a test project or a separate assembly.
 
@@ -102,7 +117,7 @@ Each `Umpire.*` package, for example `Umpire.Console`, gives its version: `Versi
 
 A module in its own assembly (for example the fixture modules in `tests/Fixtures/Modules/`) has its own project in the module folder. It then references the other modules that it uses.
 
-The host finds each class that inherits `Module` or `Plugin` in the loaded assemblies. The name of a module is the last part of the namespace of its module class, for example `Notebook`. One assembly can have many modules.
+The host finds each class that inherits `Module` in the loaded assemblies. The name of a module is the last part of the namespace of its module class, for example `Notebook`. One assembly can have many modules.
 
 `IResponse` is a marker interface. `IRequest<TResponse>`, `RequestHandler` and `VsaUnitTest.Handle` require it on the response, so the compiler rejects a response without it.
 
@@ -144,7 +159,7 @@ A command goes from one module to another in the same process. It has one handle
 | Command (`ICommand<T>`) | A handler of a module | One `CommandHandler` | Any type of the slice | In process, `IBus.Publish` |
 | Event (`IntegrationEvent`) | A handler, after a change | Zero or more | `Unit` | `IBus.Publish` |
 
-Each handler takes the envelope of its message and returns `Result<T>`, and each send returns `Result<T>`. A slice can also have validators for its messages: each `Validator<T>` is the part `Slice.Validators`, in the slice folder. A type in a slice that no type uses, for example a subclass that code finds by reflection, follows its base class in the same folder. A Before or After hook is in its own slice: it is the part `Handlers.Commands.Hooks` or `Handlers.Events.Hooks`, and a slice has one kind of handler. See `docs/handler-pipeline.md`.
+Each handler takes the envelope of its message and returns `Result<T>`, and each send returns `Result<T>`. A slice can also have validators for its messages: each `Validator<T>` is the part `Slice.Validators`, in the slice folder. A type in a slice that no type uses, for example a subclass that code finds by reflection, follows its base class in the same folder. A Before or After hook is in its own slice: it is the part `Hooks`, and a slice has one kind of handler. See `docs/handler-pipeline.md`.
 
 A request and a command are messages (`IMessage`). An event is not a message. Name the types `<Name>Command`, `<Name>Result` and `<Name>Handler`:
 
@@ -177,9 +192,9 @@ sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostRe
 }
 ```
 
-- The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
+- The definition lets each handler use the `Commands.Contracts` of each module, so each handler can send each command.
 - A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
-- `AddCommandHandlers` (`Umpire.Vsa.Handlers.Commands`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
+- `AddCommandHandlers` (`Umpire.Vsa`, `Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).
 
 VSA has no direction check for commands. See L-04 in "Open questions".

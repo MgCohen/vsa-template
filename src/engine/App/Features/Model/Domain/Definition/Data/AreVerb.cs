@@ -1,6 +1,8 @@
 namespace Umpire.CheckModel;
 
-public sealed record AreVerb(string Type, Trait Trait) : IVerb {
+using Umpire.Architecture;
+
+public sealed record AreVerb(string Type, TraitTerm Trait) : IVerb {
     public const string Are = "are";
 
     public static readonly IReadOnlyList<string> Words = [Are];

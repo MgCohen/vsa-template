@@ -20,22 +20,22 @@ public sealed class PackDefinitionTests {
     public void A_file_outside_the_three_folders_is_unmapped() {
         var bindings = Place(Definition(), Fact("Other/Stray.cs", "Stray"));
 
-        Assert.That(bindings.Unmapped.Select(u => u.Type.Name), Is.EqualTo(new[] { "Stray" }));
+        Assert.That(bindings.Unmapped.Select(u => u.Type.Ref.Name), Is.EqualTo(new[] { "Stray" }));
     }
 
     [Test]
     public void A_pack_with_its_architecture_has_the_kernel_of_that_architecture_as_folder_parts() {
         var kernel = WithKernel().Parts.Where(p => p.Path.StartsWith("Kernel/", StringComparison.Ordinal)).ToList();
 
-        Assert.That(kernel.Select(p => p.Path), Does.Contain("Kernel/Domain").And.Contain("Kernel/Handlers/Commands"));
+        Assert.That(kernel.Select(p => p.Path), Does.Contain("Kernel/Domain").And.Contain("Kernel/Commands"));
         Assert.That(kernel, Has.All.Matches<Part>(p => !p.IsExternal && p.Types.Count == 0));
     }
 
     [Test]
     public void A_type_in_a_kernel_layer_folder_binds_to_that_layer() {
-        var bindings = WithKernel().Place([Fact("Kernel/Handlers/Commands/CommandHandler.cs", "CommandHandler")], PackFolder);
+        var bindings = WithKernel().Place([Fact("Kernel/Commands/CommandHandler.cs", "CommandHandler")], PackFolder);
 
-        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Handlers.Commands"));
+        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Commands"));
     }
 
     [Test]
@@ -49,18 +49,17 @@ public sealed class PackDefinitionTests {
                 .Select(to => $"{from.Path} -> {to.Path}"))
             .ToList();
 
-        Assert.That(layers, Has.Count.EqualTo(13));
+        Assert.That(layers, Has.Count.EqualTo(7));
         Assert.That(denied, Is.Empty);
     }
 
     static ResolvedDefinition WithKernel() => new(new PackDefinition(new VsaDefinition()));
 
-    static Bindings Place(params TypeFacts[] types) => new ResolvedDefinition(new PackDefinition()).Place(types, PackFolder);
+    static Bindings Place(params SourceType[] types) => new ResolvedDefinition(new PackDefinition()).Place(types, PackFolder);
 
-    static TypeFacts Definition() =>
-        new("Sample.Definition.SampleDefinition", "SampleDefinition", "Sample.Definition",
-            new Source($"{PackFolder}/Definition/SampleDefinition.cs", 1), [typeof(Definition).FullName!], [], [], []);
+    static SourceType Definition() =>
+        TestTypes.Of("Sample.Definition.SampleDefinition", "Sample.Definition", $"{PackFolder}/Definition/SampleDefinition.cs")
+            .Linked(RelationKind.Base, typeof(Definition).FullName!);
 
-    static TypeFacts Fact(string file, string name) =>
-        new($"Sample.{name}", name, "Sample", new Source($"{PackFolder}/{file}", 1), [], [], [], []);
+    static SourceType Fact(string file, string name) => TestTypes.Of($"Sample.{name}", "Sample", $"{PackFolder}/{file}");
 }

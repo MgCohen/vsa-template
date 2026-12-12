@@ -1,48 +1,36 @@
 # The handler pipeline
 
-Each message (a command, a request or an event) goes through the bus to its handlers. App code has one way in: `IBus.Publish(message)`. The bus finds the pipelines of the type of the message, and each pipeline decides how many handlers it runs, what runs before and after them, and whether the run goes on to the next pipeline. An app that defines nothing gets the default pipelines: they run each message at once, with no steps.
+The bus is a router: it owns each pipeline and each behaviour, and it runs each published message through the pipelines of its handlers. A message has one response and one responder at most, and any number of reactions. Validators and hooks run by their trigger scope in each pipeline that the message reaches.
+
+App code has one way in: `IBus.Publish(message)`. An app that defines no pipeline gets the default pipeline of the bus, which takes each behaviour.
 
 ## The bus
 
 ```csharp
 public interface IBus {
     Task<Result<TResponse>> Publish<TResponse>(IMessage<TResponse> message, CancellationToken ct = default);
-    IDisposable Subscribe<THandler>() where THandler : class;
-    IDisposable Subscribe(object handler);
+    Task<Result> Publish(IMessage message, CancellationToken ct = default);
 }
 ```
 
 | Type | Project | Use |
 |---|---|---|
-| `IMessage<TResponse>` | Umpire.Messages.Contracts | Each message. `TResponse` is the value of `Publish` |
-| `IEvent` | Umpire.Messages.Contracts | `IMessage<Unit>`: a message with no value |
-| `IRequest<TResponse>`, `ICommand<TResult>` | Umpire.Vsa.Contracts.Requests, .Commands | The VSA kinds. Both derive from `IMessage<T>` |
-| `IntegrationEvent` | Umpire.Vsa.Contracts.Events | The VSA event: an abstract record that is an `IEvent` |
-
-There is no message type without a response type: a message with nothing to give returns `Unit`. A base of messages is generic too, for example `JobRequest<TReport> : IRequest<TReport>`.
+| `IMessage` | Umpire.Messages.Contracts | A message with no response. `Publish` returns `Result` |
+| `IMessage<TResponse>` | Umpire.Messages.Contracts | A message with one response. `Publish` returns `Result<TResponse>` |
+| `ICommand`, `ICommand<TResult>` | Umpire.Messages.Contracts | A command: `ICommand` is the marker, `ICommand<TResult>` is an `IMessage<TResult>` |
+| `IRequest`, `IRequest<TResponse>`, `IResponse` | Umpire.Messages.Contracts | A request. `TResponse` is an `IResponse` |
+| `IEvent` | Umpire.Messages.Contracts | An event: an `IMessage` |
+| `IntegrationEvent` | Umpire.Vsa (`Events/`) | The VSA event: an abstract record that is an `IEvent` |
 
 | Rule | Detail |
 |---|---|
-| One bus for each scope | `IBus` is scoped. A publish runs in the scope of its bus, and each handler, step and hook comes from that scope. Inject `IBus` in a handler, a presenter or a view |
-| The root bus | One singleton of the core (`RootBus`, internal), not the scoped `IBus`. A subscription on it is app-wide. The type scan uses it. It works also when the provider validates scopes (`ValidateScopes`, the default of ASP.NET Core in Development) |
-| Hosts | A host converts its input to an `Operation`, and sends the message by its type (`OperationSends`, `LocalHostApps`). That untyped way in is internal to the hosts |
+| One bus for each scope | `IBus` is scoped. A publish runs in the scope of its bus, and each behaviour comes from that scope. Inject `IBus` in a handler, a presenter or a view |
+| Hosts | A host reads its input with the serializer (`ISerializer`) and publishes the message by its type (`Bus.PublishObject`). That untyped way in is internal to the hosts |
 | Blocking | `Publish` returns a task. Do not block on it (`.Result`, `.Wait()`) on the thread of a client, for example a Blazor circuit or the Unity main thread |
-
-### Subscriptions
-
-The type scan subscribes each handler class of the app at start: each concrete class that implements `IHandler<T>`, directly or through a handler base. That is the same as `Subscribe` on the root bus, done for you. Resolve `IBus` only in a scope: with `ValidateScopes`, `IBus` from the root provider fails.
-
-| Call | Effect |
-|---|---|
-| `bus.Subscribe<THandler>()` | `THandler` handles the publishes of this bus. Each publish resolves it in its own scope |
-| `bus.Subscribe(handler)` | This instance handles the publishes of this bus |
-| `subscription.Dispose()` | The subscription ends |
-
-A subscription belongs to the bus that made it. On the root bus it gets the publishes of each scope. On the bus of a scope it gets only the publishes of that scope, and it ends with the scope. A type that is not a handler, an abstract type or an open generic type fails.
 
 ### The context of a scope
 
-Each scope has a `ScopeContext` with an optional `SynchronizationContext`. When it has one and a publish starts on another thread, the bus posts the whole publish to that context, and the task of `Publish` completes when the run ends. Thus a publish from a timer, a background loop or a library that uses `ConfigureAwait(false)` runs on the thread of its client.
+Each scope has a `ScopeContext` with an optional `SynchronizationContext`. If a scope has one and a publish starts on another thread, the bus posts the whole publish to that context. The task of `Publish` completes when the run ends. Thus a publish from a timer, a background loop or a library with `ConfigureAwait(false)` runs on the thread of its client.
 
 | Host | Context of a scope |
 |---|---|
@@ -52,31 +40,185 @@ Each scope has a `ScopeContext` with an optional `SynchronizationContext`. When 
 
 An app or a test can set or replace it: `scope.ServiceProvider.GetRequiredService<ScopeContext>().Context = context`.
 
-## The chain of pipelines
+## Behaviours
 
-A message joins each pipeline whose type it has: each class, interface and open generic base on its type graph. The pipelines run most specific first, then the default pipeline of the core at the root.
+A behaviour is a class that the bus runs for a message. Each kind implements `IBehaviour`, which has `Scope` and `Priority`.
 
-```text
-NoteCreated : IntegrationEvent          the IntegrationEvent pipeline ─▶ default
-CreateNoteRequest : IRequest<R>         the IRequest<> pipeline (ends the run)
-StrikeCommand : ArenaCommand<int>       the ArenaCommand<> pipeline (ends the run)
-Tick : IEvent, with no pipeline of its kind     default only
+| Kind | Base | It does |
+|---|---|---|
+| Handler | `IHandler<TMessage>`, `IHandler<TMessage, TResponse>`, a handler base | Handles the message and returns `Result` or `Result<TResponse>` |
+| Validator | `Validator<TMessage>` | Returns `Error?`. An error rejects the message |
+| Before hook | `BeforeHook<TMessage>` | Returns the message: the same one, or a copy made with `with` |
+| After hook | `AfterHook<TMessage>`, `AfterHook<TMessage, TResponse>` | Gets the message and its outcome. Returns nothing |
+
+- A handler with a response is a responder. A handler with no response is a reaction.
+- A behaviour of a type runs for each message that is that type: `AfterHook<ArenaCommand<int>, int>` sees each move, and `AfterHook<StrikeCommand, int>` sees only strikes.
+- The type scan finds each concrete behaviour of the app: the bases have `[AutoRegister]`. Open generic behaviours close for each message, with a check of their constraints.
+- The name of a hook ends with `Hook`. A hook binds to the part `Hooks` of the definition. Module code uses only the bases, not `IBeforeCall` or `IAfterCall`.
+- `Scope` and `Priority` of a behaviour are constant. The bus reads them one time for each pipeline and message type, from the first instance.
+
+```csharp
+sealed class ArmorHook : BeforeHook<StrikeCommand> {
+    public override Task<StrikeCommand> BeforeAsync(IEnvelope<StrikeCommand> envelope) =>
+        Task.FromResult(envelope.Message with { Damage = Math.Max(0, envelope.Message.Damage - 1) });
+}
+```
+
+### Trigger scope
+
+| `TriggerScope` | A validator or a hook runs |
+|---|---|
+| `EachHandler` | Around each handler of a pipeline. The default |
+| `EachPipeline` | One time in each pipeline that the message reaches |
+| `EachPublish` | One time for each publish: before the first pipeline, after the last |
+
+- The value comes from the behaviour (`Scope`), then from the pipeline (`.Scope(...)`), then from the default `EachHandler`.
+- Each handler base sets `Scope` to `EachPublish`. A handler has no other scope.
+- A validator of a wide scope runs before the before hooks of the same scope.
+- An after hook gets the outcome of its scope: of its handler, of its pipeline, or of the publish.
+
+### Priority
+
+`Priority` is an `int`, default 0. The highest priority runs first. At the same priority, a behaviour of a narrower message type runs first, then the order of registration.
+
+### Handlers
+
+| Handler base | Project | Contract |
+|---|---|---|
+| `CommandHandler<TCommand, TResult>` | Umpire.Vsa | `IHandler<TCommand, TResult>` |
+| `RequestHandler<TRequest, TResponse>` | Umpire.Vsa | `IHandler<TRequest, TResponse>` |
+| `IntegrationEventHandler<TEvent>`, `IIntegrationEventHandler<TEvent>` | Umpire.Vsa | `IHandler<TEvent>` |
+
+```csharp
+sealed class StrikeHandler : CommandHandler<StrikeCommand, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<StrikeCommand> envelope) =>
+        Task.FromResult<Result<int>>(envelope.Message.Damage);
+}
+
+sealed class RangHandler(RingLog log) : IntegrationEventHandler<Rang> {
+    public override Task<Result> HandleAsync(IEnvelope<Rang> envelope) {
+        log.Add(envelope.Message.Bell);
+        return Done;
+    }
+}
+```
+
+- The bus calls the handler through the contract of its message type, not the run-time type of the message. Thus one class can handle many message types, for example a presenter.
+- A handler of a base message type also handles each derived message.
+- `IHandler` declares no member of its own: it has only `Scope` and `Priority` from `IBehaviour`. A class that implements only `IHandler` is not a handler. The type scan ignores it, and `.Handlers(...)` stops with an error.
+
+#### Open handlers
+
+The message closes an open handler. For `AskConfirm : JsCommand<bool>`, the bus reads `bool` from the base chain and closes `JsCommandHandler<bool>`, with a check of the constraints. Open validators and open hooks close the same way.
+
+- The open class can have more than one type parameter, and its message type can nest them, for example `PutHandler<T> : CommandHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters.
+- If a type parameter of the handler is not in its message type, the start stops.
+- A message can implement one generic interface two times, for example `IWrap<int>` and `IWrap<string>`. Then an open handler of `IWrap<T>` closes for each one.
+- If a message does not meet a constraint of the open handler, the error names the handler, the message and the constraint.
+- In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`). The JS commands are in `docs/js-interop.md`.
+
+## Pipelines
+
+A pipeline is a `PipelineBuilder<TMessage>`, or a `PipelineBuilder(typeof(TBase<>))` for an open generic base. It takes the behaviours that its filters accept, for each message that is its type.
+
+| Filter | Use |
+|---|---|
+| `.Where<TKind, TBase>()` | Behaviours of the kind `TKind` must derive from `TBase` or implement it |
+| `.Filter<TKind>(test)` | Behaviours of the kind `TKind` must pass the test |
+| `.Where<IMessage, TBase>()` | Only messages that are `TBase` use the pipeline |
+
+`TKind` is `IHandler`, `IValidation`, `IBeforeCall`, `IAfterCall`, `IBehaviour` (each kind) or `IMessage`. A pipeline with no filter for a kind is a catch for that kind. A match wins over a catch. Two pipelines of one type need different filters.
+
+`Where<TKind>(type)` refuses a type that is not a filter of that kind, with an `ArgumentException` that names the fix. A filter type is one of these:
+
+- A type that implements `TKind`, a marker interface or a base class that is not sealed.
+- An open generic base of `TKind` with the message as its first type parameter. A handler base can have one more type parameter, the response.
+
+An open generic marker type, for example `IMarker<>` that does not implement `TKind`, is refused.
+
+### Which pipeline takes a handler
+
+Each handler goes to one pipeline, the owner. The bus selects it in this order:
+
+1. The candidates: each pipeline whose type the message has and whose filters accept the handler.
+2. The nearest type: a candidate stays if no other candidate has a narrower type.
+3. A pipeline of a class type wins over a pipeline of an interface.
+4. A match wins over a catch.
+5. If more than one candidate stays, the start stops with an error that names them. Two unrelated types of the same sort (two classes, or two interfaces) are a tie.
+
+If no candidate is left, the handler goes to the default pipeline. Validators and hooks have no owner: each one runs in each reached pipeline whose filters accept it.
+
+### The default pipeline
+
+The bus makes a default pipeline of `IMessage` with no filter. It takes each handler that no other pipeline takes, and it always runs last.
+
+| Setting | Effect |
+|---|---|
+| None | The default pipeline of `PipelineDefinition.Default()` |
+| `services.AddDefaultPipeline(new PipelineBuilder<IMessage>()...)` | Replaces the default pipeline. Its type is `IMessage` |
+| `services.WithoutDefaultPipeline()` | No default pipeline. A behaviour that no pipeline accepts stops the start, and the error names each fix |
+
+### The pipelines of VSA
+
+| Pipeline | Type | Filter | Settings |
+|---|---|---|---|
+| Requests | `IRequest<>` | None | None |
+| Commands | `ICommand<>` | None | None |
+| Events | `IntegrationEvent` | None: a catch | None |
+| Presenters | `IntegrationEvent` | `Where<IBehaviour, Presenter>()` | `.AcrossScopes()` |
+
+The presenter pipeline is a match for a presenter, so a presenter goes there and not to the event pipeline. It refuses each validator and hook that is not a presenter. See `docs/presenter-events.md`.
+
+## The publish flow
+
+```mermaid
+flowchart TD
+    A[Find each handler of the message] --> B{Two nearest responders?}
+    B -->|yes| X[Throw: tie]
+    B -->|no| C[Take the nearest responder and the reactions]
+    C --> D[Order the reached pipelines]
+    D --> E[EachPublish validators and before hooks]
+    E --> F[Run each pipeline: EachPipeline, then EachHandler around each handler]
+    F --> G[EachPublish after hooks]
+    G --> H[Return the response, or Result]
 ```
 
 | Rule | Detail |
 |---|---|
-| Order | A pipeline of a narrower type runs before a pipeline of a wider type. Unrelated pipelines (siblings) run in the order of the full names of their types. That order is not part of the contract |
-| Once | Each pipeline runs at most one time in a publish. A base that two branches reach runs one time |
-| Ends the run | A pipeline with `.EndsRun()`, a rejection and a fault stop only their own branch. A wider pipeline runs if at least one branch that reaches it went on |
-| Default | The core adds the default pipeline on `IMessage<>`. It takes the handlers that no other pipeline takes, runs them, and ends the run. With no handler, it does not run |
-| Two pipelines on one type | A type can have more than one pipeline if their handler bases differ, for example the event pipeline and the presenter pipeline on `IntegrationEvent`. They run in the order of `AddPipeline`, and each one runs only if the one before it went on. The steps of `AddPipelineStep` and the default validators run only in the first pipeline of the type, so they run one time for each publish. A second `AddPipeline` for the same type fails if one of the two has no handler base or both share a handler base. A handler that two pipelines of one type take stops the start: exclude it from one with `.Except(typeof(TBase))` |
-| The result | The first error of the run (a rejection, or an error result of a handler). Else the value of the first pipeline with one handler that ran a handler. Else `Unit`. A message with a value that no pipeline with one handler ran gives the error `message.no_value` |
+| Nearest responder | A responder stays if no other handled type of the message is narrower. Two responders of unrelated types are a tie, also a class and an interface: the start stops, and a publish of a type that the start did not see throws. For two pipelines, a class wins over an interface (step 3 of "Which pipeline takes a handler") |
+| One response type | A message type has one response type. Two response types through two bases stop the start |
+| Reactions | All of them run. A message with a response and only reactions does not run: the publish gives `message.no_handler` |
+| No handler | The publish gives the error `message.no_handler`, for each kind of message |
+| Order of pipelines | The default pipeline always runs last, also with a higher priority. The other pipelines: highest priority, then the narrower type, then the order of `AddPipeline` |
+| Default pipeline | If the message reaches another pipeline, the default pipeline runs only the responder, if the responder is there. The reactions of the default pipeline do not run |
+| Validators and hooks | Each reached pipeline runs the validators and hooks of the message that its filters accept. The default pipeline runs them too, also around a responder that is only there |
+| Order of handlers | In a pipeline, highest priority first |
+| Order in a scope | The validators of a scope run first. No behaviour of a scope runs before its validators |
+| No run | A publish with no handler or with a tie runs no behaviour. An `EachPublish` hook does not run for it |
 
-### Which pipeline takes a handler
+### The envelope and the message
 
-A handler of a message type `M` joins the nearest pipelines whose type `M` has, if the pipeline takes it (`HandlersOf`, a filter by handler base or interface). If no pipeline takes it, it joins the default pipeline. Each handler instance runs at most one time in a publish: the first pipeline that reaches it runs it.
+The bus makes one envelope at the entry. It holds the original message and the current message. A before hook replaces the current message, and each later pipeline gets that message. A pipeline with `.FromOriginal()` gets the original message.
 
-A pipeline with `.SingleHandler()` runs one handler: the handler of the nearest type wins. If that pipeline has no handler for the message and another pipeline with one handler of the chain has one, the pipeline passes the message on. If no pipeline with one handler has a handler, the nearest one runs its stages and gives the error `message.no_handler`.
+A handler that publishes starts a full inner run inside its own run. The inner envelope gets the running envelope as its `Parent`.
+
+### A reject
+
+A validator or a before hook rejects the message with an error (`envelope.Reject(error)` in a hook). The reject ends the publish, and the publish returns the error. The after hooks of each scope that started still run.
+
+A reject is the only way to stop a message before its handler. No behaviour ends a run with success before the handler. To skip a handler, use a filter of the pipeline or a condition in the handler.
+
+### A throw
+
+| `ThrowStop` | A throw of a reaction | A throw of the responder |
+|---|---|---|
+| `Handler` (default) | An error in the result. The next handler runs | Goes to the caller |
+| `LocalRun` | Stops the run of this pipeline. The next pipelines run. The publish gives the error, unless a responder in another pipeline gives the value | Stops the run of this pipeline. The publish gives the error |
+| `Publish` | Stops the publish and goes to the caller | The same |
+
+- `services.StopOnThrow(...)` sets the default of the bus. `.StopOnThrow(...)` on a builder sets it for one pipeline.
+- A cancellation stops the run.
+- Each after hook runs, also when an earlier after hook throws. An after hook that throws ends the run: the first exception goes to the caller.
 
 ### Start checks
 
@@ -84,10 +226,12 @@ The start checks each message and handler of the modules (the namespaces of the 
 
 | Check | Default | Key in `.umpireconfig` |
 |---|---|---|
-| Two handlers of the same message type in a pipeline with one handler | Error, the start stops | none |
-| A handler of a message with a value, and no pipeline with one handler on its type | Error, the start stops | none |
-| A message with no handler in its pipeline with one handler | Warning | `umpire.messages.no_handler` |
-| A message whose handlers run only in the default pipeline | Info | `umpire.messages.only_default` |
+| A tie of two nearest responders | Error | None |
+| Two response types | Error | None |
+| A tie of two pipelines for one handler | Error | None |
+| A behaviour that no pipeline accepts, with no default pipeline | Error | None |
+| A message with no handler | Warning | `umpire.messages.no_handler` |
+| A message whose handlers are only in the default pipeline | Info | `umpire.messages.only_default` |
 
 A level is `off`, `info`, `warning` or `error`, for example:
 
@@ -96,304 +240,72 @@ A level is `off`, `info`, `warning` or `error`, for example:
 no_handler = "error"
 ```
 
-Two handlers at the same distance through two base types or two interfaces are found at the publish, with an error that names both.
-
-## One run
-
-```text
-Publish ──▶ for each pipeline of the chain: Envelope (id, parent, depth) ──▶ Runner: run now, or keep the envelope
-                                                 │
-   early steps ─▶ Validate ─▶ before steps ─▶ Before hooks ─▶ Handle ─▶ After hooks ─▶ after steps ─▶ Outcome
-                                                 │
-Publish ◀── Result<T> (the value or the Error, with its envelope)
-```
-
-| Stage | Who gives it | Rule |
-|---|---|---|
-| Early steps | `.BeforeStep<T>(priority)` with a priority below 0 | Lowest priority first, then the order of the builder. Same rules as a before step |
-| Validate | Each validator of the validator bases of the pipeline (default `Validator<TMessage>`) | It checks the message as it is at this stage. The first `Error` rejects the message: the handler does not run |
-| Before steps | `.BeforeStep<T>()` in the builder of the pipeline, priority 0 or more | Lowest priority first, then the order of the builder. It returns the message: the same one, or a copy made with `with` |
-| Before hooks | Each Before hook of the modules, if the pipeline names its base | By full type name. It returns the message, or rejects it with `envelope.Reject(error)` |
-| Handle | The handlers that the pipeline takes | One handler with `.SingleHandler()`, else zero or more. If one of many handlers throws, its error goes in the result, and the next handler runs. A cancellation stops the run |
-| After hooks | Each After hook of the modules, if the pipeline names its base | By full type name. Each outcome, also a fault |
-| After steps | `.AfterStep<T>(priority)` in the builder | Highest priority first, then the order of the builder. Each outcome, also a fault |
-
-Validation has the priority 0 (`Pipeline.ValidationPriority`). The default priority of a step is 0, so a step runs after validation unless its priority is lower. The validators run by full type name. A validator, a hook or a typed step for a message type also applies to each type that derives from it. `AfterCommandHook<ArenaCommand<int>, int>` sees each move, and `AfterCommandHook<StrikeCommand, int>` sees only strikes.
-
-## Each after call runs
-
-The After hooks and the after steps run in each run: after an accept, a reject and a fault. Each one runs also when an earlier After hook or after step throws. The first exception of the run faults the envelope and goes to the caller. The later exceptions do not.
-
-## A step that holds a lock
-
-A lock or a serial queue for each match scope is a pair of steps with the same low priority. The before step takes the lock before validation. The after step with the same priority runs after the other after steps, and it releases the lock.
-
-```csharp
-.BeforeStep<EnterLock>(-10)
-.AfterStep<ExitLock>(-10)
-```
-
-```text
-EnterLock ─▶ Validate ─▶ before steps ─▶ Before hooks ─▶ Handle ─▶ After hooks ─▶ after steps ─▶ ExitLock
-```
-
-```csharp
-public sealed class EnterLock : BeforeStep {
-    public override async Task<object> BeforeAsync(Envelope envelope) {
-        await envelope.Services.GetRequiredService<MatchQueue>().EnterAsync();
-        envelope.Items["match.lock"] = true;
-        return envelope.Message;
-    }
-}
-
-public sealed class ExitLock : AfterStep {
-    public override Task AfterAsync(Envelope envelope) {
-        if (envelope.Items.Remove("match.lock")) {
-            envelope.Services.GetRequiredService<MatchQueue>().Exit();
-        }
-        return Task.CompletedTask;
-    }
-}
-```
-
-- The after step runs also when an early step threw before the lock, so it releases only a lock that the run holds (`envelope.Items`).
-- A send from a handler inside the lock runs the same steps. If it goes to the same queue, the step must let the child run, for example with `envelope.Parent`.
-- The pipeline gets each step from `envelope.Services` (`ActivatorUtilities.GetServiceOrCreateInstance`). Register the step type with a factory or an instance to give its values.
-
-## Validator bases
-
-Each pipeline runs the validators of its validator bases. With no `ValidatorsOf`, the base is `Validator<>`. A validator for an interface or a base type of the message also runs, for example `Validator<IScoreEvent>`.
-
-| Pipeline | Validator base |
-|---|---|
-| Commands, events, requests, presenters, a module pipeline | `Validator<>` |
-| A module pipeline with `.ValidatorsOf(typeof(MyCheck<>))` | `MyCheck<>` only |
-
-If a type has two pipelines, the default validators (`Validator<>`) run only in the first one. A later pipeline of that type runs validators only if it names its validator bases with `ValidatorsOf`.
-
-A validator base is an open generic type with one type parameter, the message, and it implements `IValidation`. Give it `[AutoRegister]`, so the scan finds its validators.
-
-## Hub steps: each message of the app
-
-The hub is the central point of the messages. Each publish of a bus goes through it before it goes to the chain of its message, also a publish from inside a handler. A pipeline that a caller builds and calls directly (`PipelineBuilder.Build`, then `Pipeline.SendAsync`, for example in the unit test of one command handler) does not run the hub steps. A hub step runs one time for each publish, whatever pipelines run it. A pipeline step runs only in its own pipeline.
-
-```text
-Publish ──▶ hub steps (before, in registration order) ──▶ the chain of the message ──▶ hub steps (after, in reverse order)
-```
-
-```csharp
-sealed class MaintenanceStep(MaintenanceMode mode) : HubStep {
-    public override Task<Error?> BeforeAsync(object message, IServiceProvider services, CancellationToken ct) =>
-        Task.FromResult(mode.IsOn ? new Error("app.maintenance", "The app is in maintenance.") : null);
-}
-
-services.AddHubStep<MaintenanceStep>();
-```
-
-| Rule | Detail |
-|---|---|
-| Who adds one | Only the kernel and plugin modules. A feature module adds steps to its own pipeline. The rule `Feature` has at most 0 types of `HubStep` states it. No check examines it |
-| Order | `AddHubStep<T>(priority)`: the lowest priority first, then the order of registration. Each step is added one time |
-| Before | It returns `null` to go on, or an `Error`: then the message does not run, the sender gets the error, and the later hub steps do not run |
-| After | It runs for each hub step whose before part ran, in reverse order, also after a reject or a throw. The result is `null` after a throw. A throw in one after part does not stop the others: the first exception goes to the sender |
-| Cancellation | Each part gets the token of the send. The hub does not stop a cancelled send by itself: the pipeline and its runner decide, as before |
-| A chain | The hub steps run one time for each publish, also when more than one pipeline runs the message |
-| Services | The step comes from the scope of the bus, so it can use scoped services |
-
-## Steps and hooks
-
-A step belongs to one pipeline: the builder names it. `services.AddPipelineStep<TStep>(priority)` adds one step to each pipeline of the app, the default pipeline too; a typed step (`BeforeStep<T>`) still runs only for messages of `T`. The step runs one time in each pipeline of the chain. The unit test base records each event with a hub step (one time for each publish), and it uses `AddPipelineStep` to stop the event handlers (`docs/architecture-rules.md`). A hook belongs to a module: the pipeline finds it by its base. The name of a hook ends with `Hook`, so that a reader knows that it runs before or after the handlers of each command or event of its type.
-
-A before step, a validator or a Before hook can reject the message (`envelope.Reject(error)`) or end the run of its pipeline with no handler (`envelope.EndRun()`). After `EndRun`, the envelope is accepted with `Unit`, and its branch of the chain ends. A message with a value (for example a request) that ends in a pipeline with one handler gives the error `message.no_value`: to stop it, use `Reject(error)`.
-
-| Base | Project | Sees |
-|---|---|---|
-| `BeforeStep`, `AfterStep` | Umpire.Messages.Handlers | Each message of the pipeline, as `Envelope`. The step casts |
-| `BeforeStep<T>`, `AfterStep<T>` | Umpire.Messages.Handlers | Each `T` of the pipeline, as `IEnvelope<T>` |
-| `BeforeCommandHook<TCommand>` | Umpire.Vsa.Handlers.Commands | The command. It returns the command, or rejects it |
-| `AfterCommandHook<TCommand, TResult>` | Umpire.Vsa.Handlers.Commands | The command and its outcome, `Result<TResult>` |
-| `BeforeEventHook<TEvent>` | Umpire.Vsa.Handlers.Events | The event. It returns the event, or rejects it |
-| `AfterEventHook<TEvent>` | Umpire.Vsa.Handlers.Events | The event. No outcome |
-
-```csharp
-sealed class ArmorHook : BeforeCommandHook<StrikeCommand> {
-    public override Task<StrikeCommand> BeforeAsync(IEnvelope<StrikeCommand> envelope) =>
-        Task.FromResult(envelope.Message with { Damage = Math.Max(0, envelope.Message.Damage - 1) });
-}
-```
-
-- Put each hook in its own slice, in a module of the app. Its name ends with `Hook`.
-- A hook binds to the handlers part of its target kind: `Handlers.Commands` or `Handlers.Events`.
-- The constraint of each hook base takes only a command or an event, so no hook runs for a request.
-- Module code uses only the four hook bases. `IBeforeCall` and `IAfterCall` are public for the hook bases. No pipeline runs a class of a module that implements them for a request.
-- Two hooks have no order between them, except the type name. If the order is important, write one hook that does both parts.
-
 ## Envelope and result
 
-The envelope is what is sent. The pipeline makes it, and each stage of the run gets it. The result is what comes back. The handler makes it, and the pipeline adds the envelope.
+The envelope is what is sent. The bus makes it, and each behaviour of the run gets it. The result is what comes back. The handler makes it, and the bus adds the envelope.
 
 | Type | Project | Members |
 |---|---|---|
-| `Envelope`, `Envelope<TMessage>` | Umpire.Messages.Contracts | `Id`, `Parent` and `Depth` (the call chain), `State`, `Stage`, `Cancellation`, `Services`, `Items`, `Error`, `Result`, `Message`, `Original` |
-| `Result<T>` | Umpire.Messages.Contracts | `IsSuccess`, `Value`, `Error`, `Envelope`. It converts from a `T` and from an `Error` |
-| `Unit` | Umpire.Messages.Contracts | The value of a message with no value, for example an event |
+| `Envelope`, `IEnvelope<TMessage>` | Umpire.Messages.Contracts | `Id`, `Parent` and `Depth` (the call chain), `State`, `Stage`, `Cancellation`, `Services`, `Items`, `Error`, `Result`, `Message`, `Original` |
+| `Result`, `Result<T>` | Umpire.Messages.Contracts | `IsSuccess`, `Error`, `Envelope`, and `Value` for `Result<T>`. It converts from a `T` and from an `Error` |
+| `Unit` | Umpire.Messages.Contracts | A value with no data |
 
 | State | When |
 |---|---|
 | `Listed` | The runner keeps the envelope. It has not run yet |
 | `Running` | The run started |
-| `Accepted` | The handler ran. Its result can still have an `Error` |
-| `Rejected` | A validator, a before step or a Before hook rejected the message. The handler did not run |
-| `Faulted` | An exception. The After hooks and the after steps run, then the exception goes to the caller |
+| `Accepted` | The handlers ran. The result can still have an `Error` |
+| `Rejected` | A validator or a before hook rejected the message |
+| `Faulted` | An exception. The after hooks run, then the exception goes to the caller |
 
-Each envelope gets the next `Id` of one counter of the process. A send in a handler, a hook or a step gets the running envelope as its `Parent`, also when it goes to another pipeline. Domain code does not see results or envelopes.
-
-## Handlers
-
-Each handler takes the envelope and returns `Result<T>`:
-
-```csharp
-sealed class StrikeHandler(ArenaLog log) : CommandHandler<StrikeCommand, int> {
-    public override Task<Result<int>> HandleAsync(IEnvelope<StrikeCommand> envelope) =>
-        Task.FromResult<Result<int>>(envelope.Message.Damage);
-}
-
-sealed class RangHandler(RingLog log) : IntegrationEventHandler<Rang> {
-    public override Task<Result<Unit>> HandleAsync(IEnvelope<Rang> envelope) {
-        log.Add(envelope.Message.Bell);
-        return Done;
-    }
-}
-```
-
-### How the pipeline calls a handler
-
-`IHandler<TMessage>` (Umpire.Messages.Contracts) is a marker with no members. The pipeline finds the handlers by it. The pipeline calls each handler with a handler call. No handler type has a method for the pipeline, and no handler interface has a default method.
-
-| Handler kind | Call | Short form |
-|---|---|---|
-| `CommandHandler<,>` | `CommandHandlerCall<,>` | `.CallsCommandHandlers()` |
-| `RequestHandler<,>` | `RequestHandlerCall<,>` | `.CallsRequestHandlers()` |
-| `IIntegrationEventHandler<>` | `EventHandlerCall<>` | `.CallsEventHandlers()` |
-
-```csharp
-public sealed class CommandHandlerCall<TCommand, TResult> : HandlerCall<CommandHandler<TCommand, TResult>, TCommand>
-    where TCommand : class, ICommand<TResult> {
-    public override async Task<IMessageResult> CallAsync(
-        CommandHandler<TCommand, TResult> handler, IEnvelope<TCommand> envelope) =>
-        await handler.HandleAsync(envelope);
-}
-```
-
-- A handler call is a concrete open generic type with a public constructor with no parameters. Its base is `HandlerCall<THandler, TMessage>`, and each of its type parameters is in that base.
-- For each handler of a route, the pipeline closes each call from the handler type and the message type, one time (`OpenGenerics.Solve`). `CommandHandlerCall<,>` gets `TResult` from the `CommandHandler<,>` base of the handler. The first call that closes wins.
-- A call that does not close for a handler is not used, for example `EventHandlerCall<>` for a command handler.
-- The default pipeline of each kind adds its call. A module pipeline names its call, as it names its hook bases and its validator bases: `.CallsCommandHandlers()`, or `.Calls(typeof(MyCall<>))` for its own kind of handler.
-- If no call fits a handler, the call of that handler fails in the run, with an error that names the handler. In an event run, the next handlers run.
-- `.AfterHandled<THandler>(action)` runs the action on each handler instance of type `THandler` after its call returns a result, also an error result. A throw skips the action. The same action two times runs one time. `services.AddAfterHandled<THandler>(action)` adds it to each pipeline: the presenters raise `Changed` with it.
-- `.HandlersOf(base)` is the filter of the pipeline: it takes only the handlers that derive from the base or implement the interface, for example `.HandlersOf(typeof(IIntegrationEventHandler<>))`.
-- The default pipeline has the calls of each pipeline of the app.
-
-The call casts the handler to the closed handler type of its message type. Thus one class can handle many message types, for example a presenter:
-
-```csharp
-public sealed class CardPresenter(IBus bus) : Presenter(bus),
-    IIntegrationEventHandler<CardAdded>, IIntegrationEventHandler<CardRemoved> { ... }   // one HandleAsync for each event
-```
-
-### Which handler runs
-
-A handler of a base message type also handles each derived message. The pipeline uses one match for all stages: a part for `B` applies to each message that is a `B` (`MessageTypes.Applies`).
-
-| Pipeline | Handlers that run |
-|---|---|
-| `.SingleHandler()` (commands, requests) | The handler of the nearest type: the exact type first, then the nearest base type or interface. If two handlers have the same distance, the publish fails, and the error names both |
-| Zero or more (events) | Each handler of the event type, of each base type and of each interface, one time each. The nearest type comes first. Types at the same distance run in the order of their full names |
-
-Two handlers of the same message type stop the start. Two handlers at the same distance through different types are found at the first publish of that message type, because a derived message type can come from any module.
-
-```csharp
-public abstract record JsCommand<TResult> : ICommand<TResult> { ... }
-public sealed record AskConfirm(string Text) : JsCommand<bool> { ... }
-public sealed record CopyText(string Text) : JsCommand<Unit> { ... }
-
-public sealed class JsCommandHandler<TResult>(IServiceProvider services) : CommandHandler<JsCommand<TResult>, TResult> {
-    public override async Task<Result<TResult>> HandleAsync(IEnvelope<JsCommand<TResult>> envelope) { ... }
-}
-```
-
-The message also closes an open handler. For `AskConfirm`, the pipeline reads `bool` from the base chain and closes `JsCommandHandler<bool>`, with a check of the constraints. Open validators and open hooks are closed the same way. The route of each message type is made one time. The open class can have more than one generic parameter, and its message type can nest them, for example `PutHandler<T> : CommandHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters and checks the constraints. If a type parameter of the handler is not in its message type, the start stops. An open handler in `Handlers(typeof(...))` gets the same check when its pipeline is made. A message can implement one generic interface two times, for example `IWrap<int>` and `IWrap<string>`. Then an open handler of `IWrap<T>` closes for each one: an event runs each closure, and a command fails with the error of two handlers at the same distance. If a sent message does not meet a constraint of the open handler, the error names the handler, the message and the constraint. In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`). The JS commands are in `docs/js-interop.md`.
-
-## Runners
-
-| Runner | Behavior |
-|---|---|
-| `InlineRunner` | The default. Each send runs at once. A send from a hook or a step runs inside the run of its parent |
-| A custom `IRunner` | `RunAsync(envelope, run)` decides when `run` starts, for example in a `try` block that records a fault (the `OperationRunner` of the engine) |
-
-The runner of each pipeline decides when its run starts. A publish inside a handler runs inside the run of its parent with `InlineRunner`: the inner publish ends before the outer handler goes on. A `Publish` task completes when its own message has run. Runners that keep a message in a queue or a stack until a later start (for example one time in each frame of a game loop) belong to the `vsa-unity` package.
+Each envelope gets the next `Id` of one counter of the process. Domain code does not see results or envelopes.
 
 ## Define a pipeline
 
-A pipeline names types: the message base, the handlers, the handler calls, the hook bases, the validator bases, the runner and the steps. The one exception is the `AfterHandled` action, which is a delegate.
-
 ```csharp
 public sealed class ArenaModule : Module {
-    protected override void Configure(IServiceCollection services) {
-        services.AddSingleton<ArenaLog>();
-        services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>))
-            .HandlersOf(typeof(CommandHandler<,>))
-            .SingleHandler()
-            .EndsRun()
-            .CallsCommandHandlers()
-            .HooksOf(typeof(BeforeCommandHook<>), typeof(AfterCommandHook<,>))
-            .BeforeStep<TagStep>()
-            .AfterStep<AuditStep>());
-    }
+    protected override void Configure(IServiceCollection services) =>
+        services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
 }
 ```
 
 | Member | Use |
 |---|---|
-| `new PipelineBuilder<TMessage>()` | A pipeline for `TMessage` and each type that has it |
-| `new PipelineBuilder(typeof(IRequest<>))` | The same for an open generic base, for example each request. A type that is not a message (`IMessage<T>` or an open generic type that derives from it) stops the start in `AddPipeline` |
-| `.SingleHandler()` | One handler: the nearest one. Default: zero or more |
-| `.EndsRun()` | The run does not go on to the wider pipelines. Default: it goes on |
-| `.Except(typeof(TBase))` | The pipeline does not take a handler that derives from `TBase`. Default: it takes each handler of its handler bases |
-| `.AcrossScopes()` | After the run in the scope of the publish, the router runs this pipeline in each other joined scope, on the context of that scope, with no wait (`docs/presenter-events.md`, "Scopes"). Default: off. Only the VSA presenter pipeline sets it. An event needs no mark: it goes to the other scopes if a pipeline with the setting has a handler for it |
-| `.Handlers<TBase>()`, `.HandlersOf(typeof(TBase<,>))` | The filter: only the handlers that derive from the base or implement the interface |
-| `.Handlers(typeof(A), typeof(B))` | Subscribes these handlers app-wide. On a pipeline that `Build` makes, only these handlers run |
-| `.HooksOf(typeof(A<>), typeof(B<,>))` | Each hook of the modules that derives from these bases. A step base is not a hook base. With no `HooksOf`, no hook runs |
-| `.Calls(typeof(A<>))` | The handler calls of this pipeline. Each kind has a short form, for example `.CallsCommandHandlers()` |
-| `.AfterHandled<THandler>(action)` | An action on each `THandler` instance after its call returns a result. Add each action one time |
+| `new PipelineBuilder<TMessage>()`, `new PipelineBuilder(typeof(TBase<>))` | A pipeline for each message that is this type. A type that is not a message stops `AddPipeline` |
+| `.Where<TKind, TBase>()`, `.Where<TKind>(type)`, `.Filter<TKind>(test)` | The filters. See "Pipelines" |
+| `.Scope(TriggerScope)` | The trigger scope of the validators and hooks of this pipeline that set none |
+| `.SetPriority(int)` | The priority of the pipeline. Default 0 |
+| `.StopOnThrow(ThrowStop)` | What a throw stops in this pipeline. Default: the setting of the bus |
+| `.FromOriginal()` | The run gets the original message, not the message that a before hook of an earlier pipeline replaced. Default: the current message |
+| `.AcrossScopes()` | After the run in the scope of the publish, the router runs this pipeline in each other joined scope, with no wait (`docs/presenter-events.md`, "Scopes"). Not a filter |
 | `.Runner<TRunner>()` | The runner. Default: `InlineRunner` |
-| `.ValidatorsOf(typeof(A<>))` | The validator bases of this pipeline. Default: `Validator<>` |
-| `.BeforeStep<T>(priority)`, `.AfterStep<T>(priority)` | A step of this pipeline. `T` derives from `BeforeStep` or `AfterStep`. Default priority 0. Add each step one time |
-| `.Build(services)` | A new `Pipeline` with its own runner, out of the bus. `pipeline.SendAsync<TResult>(message)` runs a message of `TMessage` on it, and a message of another type fails. Use `.SingleHandler()` for a message with a value |
-| `services.AddPipeline(builder)` | The pipeline of the bus for its type |
+| `.Handlers(typeof(A), typeof(B))` | These handlers join the pipeline. On a pipeline of `Build`, only they run |
+| `.Build(services)` | A `Pipeline` out of the bus. `pipeline.SendAsync<TResult>(message)` runs a message of its type |
+| `services.AddPipeline(builder)` | Adds the pipeline to the bus |
 
-Each kind adds its default pipeline with `AddPipeline`, as a module does:
+| Bus setting | Use |
+|---|---|
+| `services.StopOnThrow(ThrowStop)` | The throw setting of each pipeline that sets none. Default: `ThrowStop.Handler` |
+| `services.AddDefaultPipeline(builder)` | Replaces the default pipeline. Its type must be `IMessage`, else `ArgumentException`. It still runs last |
+| `services.WithoutDefaultPipeline()` | No default pipeline. A behaviour that no pipeline accepts stops the start |
 
-| Pipeline | Type | Settings | Filter | Hook bases |
-|---|---|---|---|---|
-| Default (core) | `IMessage<>` | Zero or more, ends the run | None | None |
-| Requests (VSA) | `IRequest<>` | `.SingleHandler().EndsRun()` | `RequestHandler<,>` | None |
-| Commands (VSA) | `ICommand<>` | `.SingleHandler().EndsRun()` | `CommandHandler<,>` | `BeforeCommandHook<>`, `AfterCommandHook<,>` |
-| Events (VSA) | `IntegrationEvent` | Zero or more, goes on | `IIntegrationEventHandler<>`, except `Presenter` | `BeforeEventHook<>`, `AfterEventHook<>` |
-| Presenters (VSA) | `IntegrationEvent` | Zero or more, goes on, `.AcrossScopes()`. Runs after the events pipeline, if it went on | `Presenter` | None |
+### Runners
 
-A module pipeline on a narrower type runs before the default of its kind, for example `ArenaCommand<>` before `ICommand<>`. Give it `.EndsRun()` if the wider pipeline must not run after it.
+| Runner | Behavior |
+|---|---|
+| `InlineRunner` | The default. Each publish runs at once. A publish from a behaviour runs inside the run of its parent |
+| A custom `IRunner` | `RunAsync(envelope, run)` decides when `run` starts, for example in a `try` block that records a fault (the `OperationRunner` of the engine) |
+
+A `Publish` task completes when its own message has run. Runners that keep a message in a queue until a later start, for example one time in each frame of a game loop, belong to the `vsa-unity` package.
 
 ## Projects
 
 | Project | Types |
 |---|---|
-| Umpire.Messages.Contracts | `IMessage<T>`, `IEvent`, `IBus`, `IHandler<T>`, `IEnvelope`, `IEnvelope<T>`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
-| Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `PipelineBuilder<T>`, `Pipeline`, `Pipelines` (the hub), `ScopeContext`, `MessageChecks`, `HandlerCall<THandler, TMessage>`, `IRunner`, `InlineRunner`, `Validator<T>`, `IValidation`, `BeforeStep`, `AfterStep` and their typed forms, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddPipelineStep`, `AddAfterHandled`, `AddHubStep`, `AddBus` |
-| Umpire.Vsa.Handlers.Commands, .Events, .Requests | The handler bases, the handler calls and their short forms, the hook bases, and the default pipeline of each kind |
+| Umpire.Messages.Contracts | `IMessage`, `IMessage<T>`, `ICommand`, `IRequest`, `IEvent`, `IBus`, `IBehaviour`, `IHandler`, `TriggerScope`, `IEnvelope`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
+| Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `Pipeline`, `Pipelines`, `ScopeContext`, `MessageChecks`, `ThrowStop`, `IRunner`, `InlineRunner`, `Validator<T>`, `BeforeHook<T>`, `AfterHook<T>`, `AfterHook<TMessage, TResponse>`, `IValidation`, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddBus` |
+| Umpire.Vsa (`Commands/`, `Requests/`, `Events/`, `Presenters/`) | The handler bases, `IntegrationEvent`, and the pipelines of each kind |
 
-The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Hub/`, `Runners/`, `Stages/` and `Envelopes/`. The namespace of each file is `Umpire.Messages.Handlers`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`.
+The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Runners/`, `Stages/` and `Envelopes/`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`. The core registers the bus (`AddBus`): `Pipelines` (one for the app), the scoped `IBus` and the scoped `ScopeContext`. The bus reads `AppTypes` from the services to find the behaviours. All these projects target `netstandard2.0`, for Unity and for the compiler.
 
-The core registers the bus (`AddBus`): `Pipelines` (one for the app: the pipelines, the subscriptions and the chain of each message type), the scoped `IBus` and the scoped `ScopeContext`. Each pipeline reads `AppTypes` from the services: it finds the validators of its validator bases and the hooks of its hook bases, and the hub finds the handlers. A pipeline built from services with no `AppTypes` takes only listed handlers, and `HandlersOf` fails. All these projects target `netstandard2.0`, for Unity and for the compiler.
-
-Later: a publish that reaches the subscriptions of other scopes (layer 2), results of many handlers with a value, the override of the default pipeline, pipelines made of components (MgCohen/vsa-template#432), and the architecture checks of a handler with no publish and a publish with no handler.
+The tests of the bus are in `tests/Bus.Tests` (`docs/test-projects.md`).

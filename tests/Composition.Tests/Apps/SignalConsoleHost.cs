@@ -18,5 +18,5 @@ public sealed class SignalConsoleHost : ConsoleHost, ITestHost {
         }
     }
 
-    protected override bool CancelsOnSignal(Operation operation) => true;
+    protected override bool CancelsOnSignal(object request) => true;
 }

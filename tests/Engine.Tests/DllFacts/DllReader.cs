@@ -2,7 +2,7 @@ namespace Facts.Infrastructure;
 
 using System.Reflection;
 using Facts.Domain.Shared.Dll;
-using Umpire.Utility;
+using Umpire.IO;
 
 sealed class DllReader : IDisposable {
     const string EmbeddedAttribute = "Microsoft.CodeAnalysis.EmbeddedAttribute";
@@ -49,17 +49,18 @@ sealed class DllReader : IDisposable {
         var types = new List<DllType>();
         foreach (var type in Types(assembly)) {
             var fullName = ReflectionShapes.FullName(type);
-            if (IsUserType(type, fullName) && sources.TryGetValue(fullName, out var source) && Read(type, dllContext, source) is { } read) {
+            if (IsUserType(type, fullName) && sources.TryGetValue(fullName, out var source) && Read(type, dllContext, source.File) is { } read) {
                 types.Add(read);
             }
         }
-        var files = symbols.SourceDocuments().Where(d => !BuildOutput.Contains(d.File)).Select(d => new DllSourceFile(d.File, d.Hash));
+        var files = symbols.SourceDocuments().Where(d => !IgnoredFolders.IsInBuildOutput(d.File))
+            .Select(d => new DllSourceFile(d.File, d.Hash));
         return new DllFacts(name, dll, [.. files], types);
     }
 
-    static DllType? Read(Type type, DllContext context, Umpire.Architecture.Source source) {
+    static DllType? Read(Type type, DllContext context, string file) {
         try {
-            return new DllTypeReader(type, context, source).Read();
+            return new DllTypeReader(type, context, file).Read();
         } catch (Exception e) when (IsLoadProblem(e)) {
             return null;
         }

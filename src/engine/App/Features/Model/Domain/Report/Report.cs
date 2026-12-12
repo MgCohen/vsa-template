@@ -5,7 +5,7 @@ using Operations.Domain.Shared;
 public sealed class Report {
     readonly List<Finding> findings = [];
     readonly Dictionary<string, string> metadata = new(StringComparer.Ordinal);
-    CheckConfig config = CheckConfig.Of(CheckMode.Error);
+    CheckConfig config = CheckConfig.Of(ReportMode.Error);
     bool isBlockCurrent = true;
 
     internal Report() {

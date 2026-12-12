@@ -1,17 +1,30 @@
-# Runs the same build and tests as Publish on each push to main, and by hand (workflow_dispatch). It does not run on a pull request (issue #134).
+# Runs the full test set on each push to the trunk (integration/stop-1), and by hand (workflow_dispatch).
+# A pull request runs no CI: the worker runs the full set locally before the push, and this run is the net after
+# the merge (docs/workflow.md). A push to main runs no CI: Publish runs the same test step on main before it packs (issue #455).
+# A run of the trunk is never cancelled: each merge keeps its own result.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [integration/stop-1]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The .NET 8 tests (Net8EngineTests, AnalyzerLoadTests, ArchiveTests) need a dotnet folder with only .NET 8.
+      UMPIRE_NET8_DOTNET_ROOT: ${{ github.workspace }}/../dotnet8
+      # The NuGet packages and the repository share only the root, as in a cloud session (issue 732).
+      NUGET_PACKAGES: /tmp/nuget/packages
     steps:
       - uses: actions/checkout@v4
 
@@ -23,17 +36,34 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            ~/.nuget/packages
+            /tmp/nuget/packages
             ~/.cache/ms-playwright
-          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
+          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props') }}
           restore-keys: test-${{ runner.os }}-
 
-      # The same test step as Publish. It is the full set of docs/testing.md, in Debug, because the fixture tests
-      # expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.
+      # A separate dotnet folder with only the .NET 8 SDK, as in a Unity 6000.6 editor. The global dotnet stays as it is.
+      - name: Install the .NET 8 folder
+        run: |
+          curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+          bash dotnet-install.sh --channel 8.0 --install-dir "$UMPIRE_NET8_DOTNET_ROOT" --no-path
+          rm dotnet-install.sh
+
+      # The same build and test commands as Publish. It is the full set of docs/testing.md, in Debug, because the fixture
+      # tests expect the facts of a Debug build. UmpireRunEngine=true runs the rule engine, so the State step sees its files.
+      - name: Build
+        run: |
+          dotnet run solution.cs
+          dotnet build Umpire.slnx -p:UmpireRunEngine=true
+
+      # The State/ files in git are the files that the build writes. A facts file that is older than its source fails here.
+      - name: State has no change after the build
+        run: |
+          changed="$(git status --porcelain -- ':(glob)**/State/**')"
+          if [ -n "$changed" ]; then echo "$changed"; exit 1; fi
+
+      # Browser.Tests needs the Chromium of its Playwright version.
       # The runner image has the system packages of Chromium, so the install needs no --with-deps (16 s, was up to 456 s).
       - name: Test
         run: |
-          dotnet run solution.cs
-          dotnet build Umpire.slnx
           pwsh artifacts/bin/Browser.Tests/debug/playwright.ps1 install chromium
           dotnet test Umpire.slnx --no-build

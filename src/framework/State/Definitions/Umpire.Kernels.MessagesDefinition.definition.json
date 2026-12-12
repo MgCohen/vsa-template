@@ -1,0 +1,38 @@
+{
+  "data": {
+    "version": 10,
+    "name": "MessagesDefinition",
+    "tags": ["permission:allow"],
+    "types": [
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "MessagesComponent",
+        "id": "App:MessagesComponent",
+        "tags": ["block"]
+      },
+      {
+        "concept": "Contracts",
+        "id": "App:MessagesComponent:MessagesParts.Contracts",
+        "folder": "Contracts"
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.MessagesDefinition"
+}

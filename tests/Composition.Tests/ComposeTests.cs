@@ -11,8 +11,8 @@ using Signals;
 using Signals.Presenters;
 using Signals.Slices.Ring;
 using Umpire.Kernels;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 using Umpire.Messages.Contracts;
 

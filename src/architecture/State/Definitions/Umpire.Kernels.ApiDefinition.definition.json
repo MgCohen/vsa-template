@@ -1,0 +1,58 @@
+{
+  "data": {
+    "version": 10,
+    "name": "ApiDefinition",
+    "tags": ["permission:allow"],
+    "types": [
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.ApiDefinition@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Concepts@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Options@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Parts@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Rules@Umpire.Architecture"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "Component",
+        "id": "App:Component",
+        "tags": ["block"],
+        "types": ["Object"]
+      },
+      {
+        "concept": "Concepts",
+        "id": "App:ApiParts.Concepts",
+        "folder": "Concepts"
+      },
+      {
+        "concept": "Options",
+        "id": "App:ApiParts.Options",
+        "folder": "Options"
+      },
+      {
+        "concept": "Parts",
+        "id": "App:ApiParts.Parts",
+        "folder": "Parts"
+      },
+      {
+        "concept": "Rules",
+        "id": "App:ApiParts.Rules",
+        "folder": "Rules"
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.ApiDefinition"
+}

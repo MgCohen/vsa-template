@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Notebook.Slices.Archive;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class ArchiveHandler : CommandHandler<ArchiveCommand, ArchiveResult> {
     public override Task<Result<ArchiveResult>> HandleAsync(IEnvelope<ArchiveCommand> envelope) =>

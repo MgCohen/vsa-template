@@ -1,14 +1,12 @@
 namespace UmpireEngine;
 
 using Facts.Infrastructure;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Umpire.Hosts.Console;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Composition;
 
 public sealed class EngineConsoleHost : ConsoleHost {
     static readonly string[] JobWords = ["jobs", "build"];
@@ -36,11 +34,9 @@ public sealed class EngineConsoleHost : ConsoleHost {
     protected override void Configure(IServiceCollection services, AppTypes types) {
         base.Configure(services, types);
         services.AddSingleton<IFactSource<DefinitionQuery, IDefinitionLoader>, DefinitionSource>();
-        services.Replace(ServiceDescriptor.Singleton<IOperationConverter>(
-            RequestConverter.Of(types, IsJobRequest)));
     }
 
-    static bool IsJobRequest(Type request) {
+    protected override bool Exposes(Type request) {
         for (var type = request; type is not null; type = type.BaseType) {
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(JobRequest<>)) {
                 return true;

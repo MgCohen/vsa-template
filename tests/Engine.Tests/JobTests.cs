@@ -1,13 +1,17 @@
+using System.Text.Json.Nodes;
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
-using Operations.Contracts.Requests;
+using Umpire.Messages.Contracts;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Tests.Shared;
 using Umpire.Kernels;
+using Umpire.Serialization;
 using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class JobTests {
     static readonly string Notes = Repo.Path("tests", "Fixtures", "Notes");
     string root = "";
@@ -47,7 +51,7 @@ public sealed class JobTests {
 
     [Test]
     public async Task The_build_job_finds_no_errors_in_Notes() {
-        var report = await RunEngineTests.Report();
+        var report = await RunEngineTests.ReportOfACheck();
 
         Assert.That(report, Is.InstanceOf<BuildJobReport>());
         Assert.That(report.Findings, Has.None.Matches<Finding>(f => f.Severity == FindingSeverity.Error),
@@ -56,7 +60,7 @@ public sealed class JobTests {
 
     [Test]
     public async Task The_check_job_gives_the_findings_of_the_build_job_in_Notes() {
-        using var notes = FixtureLock.Take("Notes");
+        using var notes = EngineFixture.Take("Notes");
         var checkOnly = await RunEngineTests.Run(project: Notes);
 
         var withBuild = await RunEngineTests.Run(project: Notes, build: true);
@@ -75,12 +79,11 @@ public sealed class JobTests {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
             using var scope = services.CreateScope();
 
-            var result = await scope.ServiceProvider.SendAsync(
-                new Operation("jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() }));
+            var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+                .Publish(new BuildJobRequest(Project: root, Bin: root, Mode: mode));
 
-            Assert.That(result.Value, Is.InstanceOf<BuildJobReport>());
-            Assert.That(ConsoleReport.Of((JobReport)result.Value!).ExitCode, Is.EqualTo(exitCode));
-            Assert.That(ConsoleReport.Of((JobReport)result.Value!).Lines, Has.One.Contains("UMP030303"));
+            Assert.That(ConsoleReport.Of(result.Value).ExitCode, Is.EqualTo(exitCode));
+            Assert.That(ConsoleReport.Of(result.Value).Lines, Has.One.Contains("UMP030303"));
         } finally {
             host.Dispose();
         }
@@ -110,9 +113,9 @@ public sealed class JobTests {
 
     [Test]
     public void The_engine_reports_UMP030401_for_a_call_of_the_old_hook_and_runs_no_job() {
-        var configuration = Path.GetFileName(
-            AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-        var engine = Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration, "umpire-engine.dll");
+        var engine = Path.Combine(
+            EngineConsole.Built(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration)),
+            "umpire-engine.dll");
 
         var run = Dotnet.Run(root, null, "exec", engine, "--stage", "Check", "--project", root, "--bin", root,
             "--mode", "Error");
@@ -123,14 +126,30 @@ public sealed class JobTests {
     }
 
     [Test]
-    public void The_console_entry_names_its_jobs() {
-        var host = new EngineConsoleHost(["jobs", "check"]);
+    public void The_console_binds_a_build_job_from_its_options() {
+        var host = new EngineConsoleHost(["jobs", "build", "--bin", root, "--block", root]);
         try {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
+            var values = new JsonObject { ["Bin"] = root, ["Block"] = root };
 
-            var names = services.GetRequiredService<IOperationConverter>().Names;
+            var serializer = services.GetRequiredService<ISerializer>();
 
-            Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/bundle", "jobs/check" }));
+            var request = serializer.FromJson<IRequest>(new Serialized("jobs/build", values));
+
+            Assert.That(request.Value, Is.EqualTo(new BuildJobRequest(Bin: root, Block: root)));
+        } finally {
+            host.Dispose();
+        }
+    }
+
+    [Test]
+    public void The_console_entry_runs_only_its_jobs() {
+        var host = new EngineConsoleHost(["jobs", "compile"]);
+        try {
+            var build = () => HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
+
+            Assert.That(
+                build, Throws.InvalidOperationException.With.Message.Contains("No Request has the key 'jobs/compile'"));
         } finally {
             host.Dispose();
         }

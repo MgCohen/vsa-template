@@ -1,2 +1,2 @@
-# The rule values of this block. A value here wins over the value of the analyzer package.
+# The rule values of this block. A value here wins over the default on the rule class.
 umpire.UMP010101.max = 60

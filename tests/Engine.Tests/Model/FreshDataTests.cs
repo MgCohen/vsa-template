@@ -63,7 +63,7 @@ public sealed class FreshDataTests {
     }
 
     static SampleBuild Built() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         build.Save(Samples.Layers with {
             Traits = [Samples.Static(Samples.Data)],
         });

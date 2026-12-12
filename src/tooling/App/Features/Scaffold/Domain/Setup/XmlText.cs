@@ -1,75 +1,51 @@
 namespace Umpire.Cli.Features.Scaffold.Domain.Setup;
 
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml;
 using System.Xml.Linq;
 
 static class XmlText {
-    const string DefaultIndent = "  ";
-    static readonly Regex childIndent = new(@"\G\s*?\n([ \t]+)<");
+    const string DefaultUnit = "  ";
 
-    public static XDocument? Parse(string text) {
-        try {
-            return XDocument.Parse(text, LoadOptions.PreserveWhitespace);
-        } catch (XmlException) {
-            return null;
+    public static string Unit(XElement root) =>
+        root.FirstNode is XText { NextNode: not null } first && LineIndent(first.Value) is { Length: > 0 } indent
+            ? indent
+            : DefaultUnit;
+
+    public static void AddAtStart(XElement parent, XElement child, string unit) {
+        var indent = OwnIndent(parent);
+        Indented(child, indent + unit, unit);
+        if (parent.IsEmpty) {
+            parent.Add(new XText("\n" + indent + unit), child, new XText("\n" + indent));
+        } else {
+            parent.AddFirst(new XText("\n" + indent + unit), child);
         }
     }
 
-    public static string Indent(string text, string element) {
-        var open = OpenTag(element).Match(text);
-        if (!open.Success) {
-            return DefaultIndent;
+    public static void AddAtEnd(XElement parent, XElement child, string unit) {
+        var indent = OwnIndent(parent);
+        Indented(child, indent + unit, unit);
+        if (parent.LastNode is XText last && LineIndent(last.Value) is string closing) {
+            last.Value = last.Value[..(last.Value.Length - closing.Length)] + indent + unit;
+            last.AddAfterSelf(child, new XText("\n" + closing));
+        } else {
+            parent.Add(new XText("\n" + indent + unit), child, new XText("\n" + indent));
         }
-        var child = childIndent.Match(text, open.Index + open.Length);
-        return child.Success ? child.Groups[1].Value : DefaultIndent;
     }
 
-    public static string Lines(XElement element, string indent, string unit) {
-        var settings = new XmlWriterSettings {
-            OmitXmlDeclaration = true,
-            Indent = true,
-            IndentChars = unit,
-            NewLineChars = "\n",
-            ConformanceLevel = ConformanceLevel.Fragment,
-        };
-        var builder = new StringBuilder();
-        using (var writer = XmlWriter.Create(builder, settings)) {
-            element.WriteTo(writer);
+    static string OwnIndent(XElement element) =>
+        element.PreviousNode is XText before && LineIndent(before.Value) is string indent ? indent : "";
+
+    static string? LineIndent(string text) =>
+        string.IsNullOrWhiteSpace(text) && text.LastIndexOf('\n') is var end and >= 0 ? text[(end + 1)..] : null;
+
+    static void Indented(XElement element, string indent, string unit) {
+        var children = element.Elements().ToList();
+        if (children is []) {
+            return;
         }
-        return indent + builder.ToString().Replace("\n", "\n" + indent) + "\n";
-    }
-
-    public static string? AddAtStart(string text, string element, string lines) {
-        text = Opened(text, element);
-        var open = OpenTag(element).Match(text);
-        return open.Success ? text.Insert(open.Index + open.Length, "\n" + lines.TrimEnd('\n')) : null;
-    }
-
-    public static string? AddAtEnd(string text, string element, string lines) {
-        text = Opened(text, element);
-        var end = text.LastIndexOf($"</{element}>", StringComparison.Ordinal);
-        if (end < 0) {
-            return null;
+        foreach (var child in children) {
+            child.AddBeforeSelf(new XText("\n" + indent + unit));
+            Indented(child, indent + unit, unit);
         }
-        var lineStart = end == 0 ? 0 : text.LastIndexOf('\n', end - 1) + 1;
-        return string.IsNullOrWhiteSpace(text[lineStart..end])
-            ? text.Insert(lineStart, lines)
-            : text.Insert(end, "\n" + lines);
-    }
-
-    static Regex OpenTag(string element) => new($@"<{element}\b[^>]*(?<!/)>");
-
-    static string Opened(string text, string element) {
-        var closed = new Regex($@"<{element}(\b[^>]*?)\s*/>").Match(text);
-        if (!closed.Success) {
-            return text;
-        }
-        var lineStart = closed.Index == 0 ? 0 : text.LastIndexOf('\n', closed.Index - 1) + 1;
-        var before = text[lineStart..closed.Index];
-        var indent = string.IsNullOrWhiteSpace(before) ? before : "";
-        var opened = $"<{element}{closed.Groups[1].Value}>\n{indent}</{element}>";
-        return text[..closed.Index] + opened + text[(closed.Index + closed.Length)..];
+        element.Add(new XText("\n" + indent));
     }
 }

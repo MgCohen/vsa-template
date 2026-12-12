@@ -8,7 +8,7 @@ public class LocalHost : AppHost {
     readonly object gate = new();
     readonly ManualResetEventSlim noSends = new(initialState: true);
     IServiceScope? scope;
-    IOperationConverter? converter;
+    HandledMessages? handled;
     int sends;
 
     // The provider of the one app scope: the scope that SendAsync and the events use. Null before Start and after
@@ -26,7 +26,6 @@ public class LocalHost : AppHost {
         lock (gate) {
             ended = scope;
             scope = null;
-            converter = null;
         }
         ended?.ServiceProvider.GetService<Bus>()?.CancelPosts();
         if (!HostWork.IsCurrent) {
@@ -36,24 +35,14 @@ public class LocalHost : AppHost {
         base.Dispose();
     }
 
-    internal async Task<IMessageResult> SendMessageAsync(object message, CancellationToken ct) {
+    public async Task<Result<TResponse>> SendAsync<TResponse>(IMessage<TResponse> message, CancellationToken ct = default) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
         var provider = Begin(message.GetType());
         try {
             HostWork.MarkCurrentFlow();
-            return await provider.GetRequiredService<Bus>().PublishObject(message, ct).ConfigureAwait(false);
-        } finally {
-            End();
-        }
-    }
-
-    internal async Task<IMessageResult> SendOperationAsync(Operation operation, CancellationToken ct) {
-        var provider = Begin(null);
-        try {
-            HostWork.MarkCurrentFlow();
-            return await provider.SendAsync(operation, ct).ConfigureAwait(false);
+            return await provider.GetRequiredService<Bus>().Publish(message, ct).ConfigureAwait(false);
         } finally {
             End();
         }
@@ -66,15 +55,15 @@ public class LocalHost : AppHost {
         }
         started.ServiceProvider.JoinRouter();
         lock (gate) {
-            converter = services.GetService<IOperationConverter>();
             scope = started;
+            handled = services.GetRequiredService<HandledMessages>();
         }
     }
 
-    IServiceProvider Begin(Type? message) {
+    IServiceProvider Begin(Type message) {
         lock (gate) {
-            var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
-            if (message is not null && converter?.Accepts(message) != true) {
+            var provider = scope?.ServiceProvider ?? throw NotRunning();
+            if (!typeof(IRequest).IsAssignableFrom(message) || !handled!.Contains(message)) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
                     + "send a request that has a request handler in a module of the app.");
@@ -84,6 +73,9 @@ public class LocalHost : AppHost {
             return provider;
         }
     }
+
+    InvalidOperationException NotRunning() =>
+        new($"{GetType().Name} does not run. Run the app with this host before Send.");
 
     void End() {
         lock (gate) {

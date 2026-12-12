@@ -4,7 +4,7 @@ using Build.Domain.Shared;
 using Build.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class BuildAppHandler : CommandHandler<BuildAppCommand, BuildAppResult> {
     const int ShownLines = 20;
@@ -20,7 +20,7 @@ sealed class BuildAppHandler : CommandHandler<BuildAppCommand, BuildAppResult> {
         var shown = findings.Any(f => f.Severity == FindingSeverity.Error)
             ? ""
             : "\n" + string.Join("\n", build.Lines.TakeLast(ShownLines));
-        var failed = new Finding(BuildCodes.Failed, FindingSeverity.Error,
+        var failed = new Finding(BuildAppCommand.Failed, FindingSeverity.Error,
             $"The build of {project} failed with exit code {build.ExitCode}.{shown}");
         return new BuildAppResult([.. findings, failed], Failed: true);
     }

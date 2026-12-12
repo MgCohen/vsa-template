@@ -1,5 +1,5 @@
 namespace Umpire.Vsa.Plugins.JsInterop;
 
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class JsInteropPlugin : Plugin;
+public sealed class JsInteropPlugin : Module;

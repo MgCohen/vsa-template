@@ -5,18 +5,31 @@ using Umpire.Messages.Contracts;
 using Umpire.Utility;
 
 static class MessageTypes {
-    internal static bool IsHandler(Type type) =>
-        type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<>));
+    internal static bool IsHandler(Type type) => HandlerContracts(type).Length > 0;
 
     internal static IReadOnlyList<Type> OfHandler(Type handler) {
-        Type[] messages = [.. handler.GetInterfaces()
-            .Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<>))
-            .Select(i => i.GetGenericArguments()[0])];
-        return messages.Length > 0
-            ? messages
-            : throw new InvalidOperationException(
-                $"{handler.FullName} is not a handler. "
-                + "A handler implements IHandler<TMessage>, directly or through a handler base.");
+        var contracts = HandlerContracts(handler);
+        if (contracts.Length == 0) {
+            throw NotAHandler(handler);
+        }
+        foreach (var reacted in contracts.Where(IsReaction).Select(i => i.GetGenericArguments()[0])) {
+            if (contracts.Any(i => IsResponder(i) && i.GetGenericArguments()[0] == reacted)) {
+                throw new InvalidOperationException(
+                    $"{handler.FullName} is a reaction and a responder of {reacted.Name}. "
+                    + $"Implement IHandler<{reacted.Name}> or IHandler<{reacted.Name}, TResponse>, not both.");
+            }
+        }
+        return [.. contracts.Select(i => i.GetGenericArguments()[0]).Distinct()];
+    }
+
+    internal static bool IsResponderOf(RouteHandler handler) =>
+        ResponseOfHandler(handler.Handler, handler.Message) is not null;
+
+    internal static Type? ResponseOfHandler(Type handler, Type message) {
+        var contracts = HandlerContracts(handler).Where(i => i.GetGenericArguments()[0] == message).ToList();
+        return contracts.Count > 0
+            ? contracts.Find(IsResponder)?.GetGenericArguments()[1]
+            : throw new InvalidOperationException($"{handler.FullName} does not implement IHandler<{message.Name}>.");
     }
 
     internal static bool Reaches(Type from, Type to) {
@@ -24,12 +37,12 @@ static class MessageTypes {
             return true;
         }
         if (!to.IsGenericTypeDefinition) {
-            return !from.ContainsGenericParameters && to.IsAssignableFrom(from);
+            return from.ContainsGenericParameters ? Lineage(from).Contains(to) : to.IsAssignableFrom(from);
         }
         return Lineage(from).Any(t => t.IsGenericType && t.GetGenericTypeDefinition() == to);
     }
 
-    internal static bool IsMessage(Type type) => Reaches(type, typeof(IMessage<>));
+    internal static bool IsMessage(Type type) => Reaches(type, typeof(IMessage<>)) || Reaches(type, typeof(IMessage));
 
     internal static Type? ResponseOf(Type message) {
         var responses = Lineage(message)
@@ -46,8 +59,6 @@ static class MessageTypes {
         };
     }
 
-    internal static Type OfStep(Type step, Type typedStepBase) => ArgumentOf(step, typedStepBase) ?? typeof(object);
-
     internal static bool DerivesFrom(Type type, Type baseType) =>
         baseType.IsAssignableFrom(type)
         || ClosedBase.OfSelfOrBase(type, baseType) is not null
@@ -63,8 +74,7 @@ static class MessageTypes {
     internal static List<T> NearestFirst<T>(IEnumerable<T> items, Func<T, Type> messageOf) {
         var list = items.ToList();
         return [.. list
-            .OrderByDescending(item => list.Count(other => IsNarrower(messageOf(item), messageOf(other))))
-            .ThenBy(item => messageOf(item).FullName, StringComparer.Ordinal)];
+            .OrderByDescending(item => list.Count(other => IsNarrower(messageOf(item), messageOf(other))))];
     }
 
     internal static IEnumerable<T> NearestPerDefinition<T>(
@@ -95,6 +105,17 @@ static class MessageTypes {
         }
     }
 
+    static Type[] HandlerContracts(Type type) =>
+        [.. type.GetInterfaces().Where(i => IsResponder(i) || IsReaction(i))];
+
+    static bool IsResponder(Type contract) => contract.IsGenericType && contract.GetGenericTypeDefinition() == typeof(IHandler<,>);
+
+    static bool IsReaction(Type contract) => contract.IsGenericType && contract.GetGenericTypeDefinition() == typeof(IHandler<>);
+
+    static InvalidOperationException NotAHandler(Type type) =>
+        new($"{type.FullName} is not a handler. "
+            + "A handler implements IHandler<TMessage> or IHandler<TMessage, TResponse>, directly or through a handler base.");
+
     static IEnumerable<Type> Lineage(Type type) {
         for (var current = type; current is not null; current = current.BaseType) {
             yield return current;
@@ -105,6 +126,4 @@ static class MessageTypes {
     }
 
     static Type DefinitionOf(Type type) => type.IsConstructedGenericType ? type.GetGenericTypeDefinition() : type;
-
-    static Type? ArgumentOf(Type type, Type genericBase) => ClosedBase.OfSelfOrBase(type, genericBase)?.GetGenericArguments()[0];
 }

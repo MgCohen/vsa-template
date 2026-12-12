@@ -1,7 +1,11 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 static class TypeMerge {
     const string DefinitionSource = "the definition data";
+
+    static readonly HashSet<string> SpecialBases = ["System.Object", "System.ValueType", "System.Enum", "System.Delegate", "System.MulticastDelegate"];
 
     public static MergedFacts Of(IEnumerable<LoadedFacts> facts, DefinitionData? definition, Func<LoadedFacts, string>? sourceOf = null) {
         var merged = new Dictionary<TypeName, MergedType>();
@@ -9,11 +13,12 @@ static class TypeMerge {
         var conflicts = new List<BaseConflict>();
         foreach (var loaded in facts) {
             var source = sourceOf?.Invoke(loaded) ?? loaded.ProjectFacts.Project;
-            foreach (var type in loaded.ProjectFacts.Files.SelectMany(f => f.Types)) {
-                Add(merged, order, conflicts, Entry(type, MergedData.Files, source));
+            var lineage = new Lineage(loaded.ProjectFacts.Types.Select(t => t.Type));
+            foreach (var type in loaded.ProjectFacts.Local) {
+                Add(merged, order, conflicts, Entry(type, lineage, MergedData.Files, source));
             }
-            foreach (var type in loaded.ProjectFacts.Externals ?? []) {
-                Add(merged, order, conflicts, Entry(type, MergedData.Relations, source));
+            foreach (var type in loaded.ProjectFacts.Externals) {
+                Add(merged, order, conflicts, Entry(type, lineage, MergedData.Relations, source));
             }
         }
         foreach (var type in definition?.Types ?? []) {
@@ -49,8 +54,15 @@ static class TypeMerge {
     static bool HasMoreData(MergedType one, MergedType other) =>
         one.Data > other.Data || one.Data == other.Data && one.Bases.Count > other.Bases.Count;
 
-    static MergedType Entry(TypeFacts type, MergedData data, string source) =>
-        new(type.Name, type.Content.Base is { Types.Count: > 0 } shape ? shape.Types[0] : null, type.Content.Bases, data, source);
+    static MergedType Entry(FactsEntry type, Lineage lineage, MergedData data, string source) =>
+        new(type.TypeName, BaseOf(type), [.. lineage.Of(type.Type).Select(NameOf)], data, source);
+
+    static TypeName? BaseOf(FactsEntry type) =>
+        type.Relations.FirstOrDefault(r => r.Kind == RelationKind.Base)?.Target is { } direct && !SpecialBases.Contains(direct.FullName)
+            ? NameOf(direct)
+            : null;
+
+    static TypeName NameOf(TypeRef type) => new(type.FullName, type.Assembly);
 
     static void Add(Dictionary<TypeName, MergedType> merged, List<TypeName> order, List<BaseConflict> conflicts, MergedType entry) {
         if (merged.TryGetValue(entry.Name, out var known)) {

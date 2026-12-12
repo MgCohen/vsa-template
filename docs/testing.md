@@ -1,43 +1,117 @@
 # Testing
 
-This guide tells you how to choose the kind of a new test, how to keep the test sets fast, and how to find a slow test. The commands, the test projects and the `tests/Shared` helpers are in `AGENTS.md`, section "Tests".
+This guide gives each gate of the repository and the inner loop: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `docs/workflow.md`. The check groups are in `docs/checks.md`.
 
-## The test sets
+## Gates
 
-| Set | When | Commands | Budget on 4 cores |
-|---|---|---|---|
-| None | During the edits of a plan step | | |
-| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | Local checks, before the draft PR, and one time on the top PR of a stack, after the rebase onto main (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
-| Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate") | 10 min, plus about 3 min if the main cache is new |
+A gate is a run that can stop a pull request or a merge: if it fails, the change does not go on.
 
-One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+| Gate | Purpose | Time |
+|---|---|---|
+| Full set | The change broke no logic, and the packages work in a consumer build | 2 min, local |
+| CI | The trunk commit passes from a clean Linux clone. The gate for the next merge and for `main` | 9 min, after the merge |
+| Review | The change agrees with the task | 2 to 10 min |
 
-## The done gate
+### Inner loop
 
-`scripts/done-gate.ps1` runs the done set. It writes one result line for each part, and its exit code is 1 if a part fails.
+The inner loop is not a gate. It is the fast part of the full set, for an answer during the work.
 
-| Part | Check |
+| Part | Content |
 |---|---|
-| a build | `dotnet run solution.cs`, then `dotnet build Umpire.slnx --no-incremental` |
-| b tests | `dotnet test --solution Umpire.slnx --no-build` |
-| c warnings | The warning count of each file is not higher than on main |
-| d state | After a second build, `git status` shows no change in a `State/` folder or in `src/packages/BundleFacts/*.facts.json` |
+| Runs | The compiler, the analyzers and each test class with no build category |
+| Needs | The .NET SDK of `global.json`, a build of the solution, Chromium for one class. No network |
+| Finds | A compile error, a rule finding, a wrong result of code. No test reads a document of `docs/` |
+| Cannot find | A fault of a package, of an MSBuild file or of a consumer build. A fault that only Linux or .NET 8 shows |
 
-Part c compares with a cache of the main warnings:
+```bash
+dotnet build Umpire.slnx
+dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8
+```
 
-- The cache file is `artifacts/done-gate/main-<sha>.warnings.json`. `<sha>` is the merge base of `HEAD` and `origin/main`. Git ignores the folder.
-- If no cache file exists for that SHA, the script builds main in a temporary worktree (`artifacts/done-gate/.main-wt`), writes the cache file and removes the worktree. It also deletes the cache files of other SHAs.
-- To build main again, run `pwsh scripts/done-gate.ps1 -RefreshMain`.
-- The build logs are in `artifacts/done-gate/`.
+With the filter, some test projects run no test. `--ignore-exit-code 8` accepts that result.
 
-## A test that fails
+### Full set
 
-1. Run the failed test alone one time, with `--filter "FullyQualifiedName~<Test>"`.
-2. If it fails again, it is a real failure. Fix it.
-3. If it passes, the test is flaky: it fails and passes on the same code. Open a GitHub issue for it, or add a comment to its open issue. Then continue.
+| Part | Content |
+|---|---|
+| Runs | The inner loop and the build tests: each class with the category `Package` or `Build` |
+| Needs | All that the inner loop needs, and the global packages folder that the restore of the repository fills. No network. No edit of a file at the repository root or below `src/` during the run |
+| Finds | A package with a wrong file, a build target that fails, a finding that does not show in a consumer build |
+| Cannot find | A fault that only Linux or .NET 8 shows, when the run is on Windows |
 
-The budget is a guideline, not a failing check. If a PR makes a set go over its budget, the PR text says why. If a workaround makes the build or the tests slower (for example a compiler server that is off), open an issue with its cost.
+```bash
+dotnet build Umpire.slnx -p:UmpireRunEngine=true
+dotnet test --solution Umpire.slnx --no-build
+```
+
+`-p:UmpireRunEngine=true` runs the rule engine after the build of each root project, so the build writes the `State/` files of the change. The build of the inner loop runs no engine (`docs/checks.md`).
+
+The first build test packs all packages one time into a feed in the temporary folder. The name of the feed is a hash of the files at the repository root and below `src/`, so an edit of one of them during the run makes each test process pack again.
+
+### CI
+
+| Part | Content |
+|---|---|
+| Runs | `ci.yml` on each push to the trunk: the build, the State step and the full set, on Linux with a .NET 8 folder |
+| Needs | A merge into the trunk. A pull request has no CI run, and nobody waits for the run of the trunk |
+| Finds | All that the full set finds, a `State/` file that is not current, a fault of path case, a fault on .NET 8 |
+| Cannot find | A fault that only Windows shows in a build test. A fault of design |
+
+```bash
+gh run list --workflow ci.yml --branch integration/stop-1 --limit 1
+gh run view <run> --log-failed
+```
+
+`publish.yml` runs the same full set on each push to `main`, then it packs and publishes.
+
+### Review
+
+| Part | Content |
+|---|---|
+| Runs | One agent reads the diff against the task, and searches the tree. No build and no test |
+| Needs | The pushed branch and the text of the task |
+| Finds | A behavior change that the pull request text does not name, a test that expects the old behavior, a missing test, a fault of design |
+| Cannot find | A fault that only a run shows |
+
+## Results of a gate
+
+A gate that did not pass found a fault of the change. A gate that failed to run did not do its work, so it says nothing about the change.
+
+| Result | Meaning | Next step |
+|---|---|---|
+| Passed | No finding | Go on |
+| Passed with warnings | No finding that stops | Go on |
+| Not passed | A fault of the change | Correct the change, run the failed part, then the gate |
+| Failed to run | A fault of the gate | Find the cause one time, as below |
+
+Read the output before you run again.
+
+| Signal | Not passed | Failed to run |
+|---|---|---|
+| The output names | A test, or a code and a line | A tool, a process or a setup |
+| The count of failures | Few, with different causes | Many, with one cause |
+| A second run of the failed part | Fails in the same way | Passes, or fails differently |
+| The same run on the base commit | Passes | Fails in the same way |
+
+| Cause of a failed run | Action | The gate counts as |
+|---|---|---|
+| The machine or the process | Correct it, run the gate again | Not run, until green |
+| A flaky test | Open an issue, name it in the pull request | Passed, if the test passes alone |
+| A fault of the base commit | Open an issue, name it in the pull request | Passed, for the other parts |
+
+- Do not run a full gate a second time before you read the output.
+- Do not correct a fault of the base commit in the same pull request.
+- Do not change a gate to make it pass.
+- For the limit of red runs, see "Rounds" in `docs/workflow.md`.
+- CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
+- Warnings and skipped tests do not stop a gate. No gate reads the warning count.
+
+To examine one failure, run one project or one class:
+
+```bash
+dotnet test --project tests/Rules.Tests --no-build
+dotnet test --project tests/Rules.Tests --no-build --filter "FullyQualifiedName~FormattingBuildTests"
+```
 
 ## Choose the kind of a test
 
@@ -46,16 +120,20 @@ Use the first kind in this list that can show the behavior.
 1. **In process.** The test calls the code directly: a query of the engine, a model rule, a host on a `LocalHost`, the analyzer entry through the Roslyn analyzer test library. Most tests are of this kind. Each one takes less than 0.1 s.
 2. **A referenced fixture.** The test project has a `ProjectReference` to a small module in `tests/Fixtures/`, and the test reads its types or its built DLL. The fixture builds with the solution, so the test itself runs in process.
 3. **A built fixture in the repository.** The test runs the engine or the compiler on a fixture folder in `tests/Fixtures/` that the solution builds. Mark the class `[Category("Package")]`.
-4. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
-5. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
+4. **An MSBuild evaluation or a target run with no compile.** The test writes a project in a temporary folder that imports the build files of `src/packages/Umpire/build/`. Then it reads a property or an item (`dotnet msbuild -getProperty`, `-getItem`), or it runs one target (`dotnet msbuild -restore -t:<target>`). It uses no local feed and takes 1 to 3 s. Use it for a behavior of a build file that shows with no compile: a condition of a target, the items of a project, an error of the check hook (`NestedProjectTests`, `CheckTargetTests`). Mark the class `[Category("Build")]`.
+5. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
+6. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
 
 A new workspace or a new pack needs a reason. Prefer one workspace for a class: build it one time in `[OneTimeSetUp]`, and give each test a fresh copy of the built folder (`BuiltCopy` in `tests/Rules.Tests/`). Do not make a workspace for each test case.
+
+Each promise of Umpire that a build test proves has one real build for its main case, and at most one more for its main opposite case. The builds for the other switch, config and app variants were removed on purpose on 2026-12-10: issue [#724](https://github.com/MgCohen/vsa-template/issues/724) lists each removed variant and the promise that has no test now.
 
 ## The categories
 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
+| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CheckTargetTests`, `CommitBuildTests`, `NestedProjectTests` and `SharedCompilerTests` | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
@@ -77,10 +155,6 @@ NUnit runs the classes of one test project one after the other, unless a class s
 - in a test that reads the files of a fixture while another test process can change them (for example the parity test and the copy of Notes).
 
 Hold the lock only for the time that the test uses the files.
-
-## KeptStamps
-
-A test that runs the engine in process on a block of the repository writes the `State/Stamps/` files of that block. `KeptStamps.Under(folder)` saves each `State/Stamps/` folder under `folder` and writes it back on `Dispose`. The root `[SetUpFixture]` of Engine.Tests (`KeptStampsFixture`) keeps all stamps of the repository for the whole run. If a new test project runs the engine on a block of the repository, give it the same fixture.
 
 ## Browser tests
 
@@ -127,17 +201,25 @@ dotnet test --project tests/Browser.Tests --no-build
    The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.
 3. Look first at the classes that build. A build takes 1 to 40 s, and a code test takes less than 0.1 s. To make a set faster, change the build tests, not the code tests.
 
-## Times on 2026-11-28
+## Times at stop-1
 
-Measured on a 4-core machine with a warm feed and the shared compiler on. The full set has 2,168 tests (11 skipped).
+The full set has 2,225 tests (4 skipped on CI). CI runs it on Linux with 4 vCPU and takes 7 to 9 min. The local times come from a full run on 2026-12-06 on a 4-core machine (2,247 tests).
 
-| Value | Before the test cleanup | After the test cleanup |
-|---|---|---|
-| Full set, wall time | 4 min 27 s | 3 min 34 s and 3 min 35 s (two runs) |
-| Full set, new feed | | 4 min 20 s |
-| Engine.Tests | 239 s (ParityTests 198 s, one case at a time) | 166 s (the Parity cases at the same time) |
-| Rules.Tests | 223 s (DefinitionBuildTests 135 s) | 153 s (the build classes at the same time) |
-| ParityTests alone | 2 min 48 s wall, 2 min 57 s CPU | 1 min 26 s wall, 2 min 17 s CPU |
-| Inner loop | | 53 s for 1,954 tests |
+| Project | Tests | Local wall (s) | CI run 1 | CI run 2 |
+|---|---|---|---|---|
+| Engine.Tests | 670 | 115 | 6 min 53 s | 8 min 40 s |
+| Cli.Tests | 174 | 101 | 4 min 20 s | 5 min 10 s |
+| Consumer.Tests | 47 | 45 | 3 min 31 s | 5 min 04 s |
+| Rules.Tests | 222 | 114 | 3 min 12 s | 3 min 40 s |
+| Release.Tests | 22 | 15 | 1 min 46 s | 2 min 00 s |
+| Architecture.Tests | 483 | 21 | 57 s | 1 min 23 s |
+| Composition.Tests | 287 | 5 | 5 s | 7 s |
+| Framework.Tests | 321 | 5 | 4 s | 6 s |
+| Notes.Tests, Ecs.Tests, App.Tests, Browser.Tests | 21 | 13 | 10 s | 15 s |
+| Full set | 2,247 | | 7 min 00 s | 8 min 41 s |
 
-The full set is limited by the CPU: three test projects (Engine.Tests, Rules.Tests and Cli.Tests) now take about the same time. More parallel classes did not make it faster (a test with the Cli cases at the same time took 3 min 54 s). To make it faster again, remove builds.
+- Engine.Tests sets the CI time: its 66 classes run one after the other.
+- 93 tests use 89% of the test time. Each one builds, packs or runs the engine.
+- The about 2,150 in-process tests take about 60 s in total.
+
+To make the full set faster, remove builds.

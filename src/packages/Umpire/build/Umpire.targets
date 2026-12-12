@@ -1,4 +1,0 @@
-<Project>
-  <!-- NuGet needs a targets file with the name of the package in build/ and buildTransitive/. The build files of the package are
-       Umpire.props and Umpire.After.targets, which Umpire.props imports after the targets of the .NET SDK. -->
-</Project>

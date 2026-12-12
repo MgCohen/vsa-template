@@ -2,8 +2,10 @@ namespace CheckModel.Tests;
 
 using Microsoft.CodeAnalysis;
 using StateHelpers;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactsSaveTests {
     [Test]
     public void A_compile_with_an_umpireconfig_saves_its_facts_file_in_the_state_folder_with_no_msbuild_property() {
@@ -19,8 +21,9 @@ public sealed class FactsSaveTests {
             Assert.That(saved.Format, Is.EqualTo(ProjectFacts.CurrentFormat));
             Assert.That(saved.ProjectFile, Is.Null);
             Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
-            var screen = saved.Externals!.Single(t => t.Name.FullName == "Sample.Screen");
-            Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
+            var screen = saved.Externals.Single(t => t.Ref.FullName == "Sample.Screen");
+            var lineage = new Lineage(saved.Types.Select(t => t.Type)).Of(screen.Type);
+            Assert.That(lineage.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
         });
     }
 
@@ -43,7 +46,7 @@ public sealed class FactsSaveTests {
 
     [Test]
     public void The_facts_give_the_kernel_chain_of_the_app_class() {
-        using var build = new SampleBuild("App");
+        using var build = new SampleBuild();
         build.Config("[umpire]\narchitecture = \"Sample.Other\"\n");
         build.Write("App/Kernels.cs", "namespace Umpire.Kernels;\npublic interface IAppEntry<TKernel>;\n"
             + "public abstract class Definition<TKernel>;\npublic abstract class Kernel;\n");
@@ -64,7 +67,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
+        StateText.Save(file, Samples.Rows("Data", [Samples.File("Other/Data.cs")]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -83,7 +86,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        StateText.Save(file, Samples.Rows("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -101,7 +104,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
+        StateText.Save(file, Samples.Rows("Data", [Samples.File("Moved/Data.cs")]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -109,6 +112,24 @@ public sealed class FactsSaveTests {
         Assert.Multiple(() => {
             Assert.That(diagnostics.Any(d => d.Id == DataCodes.SameAssembly), Is.False);
             Assert.That(Saved(build, "Data.facts.json").Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
+        });
+    }
+
+    [Test]
+    public void A_facts_file_of_another_version_is_written_over() {
+        using var build = Wrong();
+        build.Config("");
+        var file = FactsFileOf(build, "Data.facts.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, "{\"version\": 8, \"types\": [], \"id\": {\"project\": \"Data\"}}\n");
+        build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
+
+        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
+
+        Assert.Multiple(() => {
+            Assert.That(diagnostics.Select(d => d.Id), Has.None.EqualTo(DataCodes.NotSaved));
+            var saved = Saved(build, "Data.facts.json");
+            Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
         });
     }
 
@@ -165,7 +186,7 @@ public sealed class FactsSaveTests {
     static ProjectFacts Saved(SampleBuild build, string name) => SampleBuild.Read(FactsFileOf(build, name));
 
     static SampleBuild Wrong() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Data)] });
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");

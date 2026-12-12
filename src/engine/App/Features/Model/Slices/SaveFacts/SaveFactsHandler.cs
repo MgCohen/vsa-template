@@ -7,13 +7,11 @@ using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IModelFacts> source)
     : CommandHandler<SaveFactsCommand, SaveFactsResult> {
-    const string MappedRoot = "/_/";
-
     public override Task<Result<SaveFactsResult>> HandleAsync(IEnvelope<SaveFactsCommand> envelope) =>
         Task.FromResult<Result<SaveFactsResult>>(
             new SaveFactsResult(Save(envelope.Message.Project, envelope.Message.HasErrors)));
@@ -24,9 +22,9 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
             Kind = FindingKind.Data,
         }];
 
-    static void SaveLibrary(CompileProject project, ProjectFacts full) {
+    static void SaveLibrary(CompileProject project, IModelFacts facts, ProjectFacts full) {
         if (project.Model.Library is { Length: > 0 } library) {
-            var export = LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot));
+            var export = facts.Library(full.Root ?? "", path => LibraryPath(path, project.Model.LibraryRoot));
             FactsFile.SaveLibrary(library, export);
         }
     }
@@ -45,7 +43,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
     }
 
     static string LibraryPath(string path, string? root) => root is { Length: > 0 } && BlockPath.IsUnder(root, path)
-        ? MappedRoot + BlockPath.Of(root, path)
+        ? LibraryExport.MappedRoot + BlockPath.Of(root, path)
         : path.Replace('\\', '/');
 
     static string? FolderOf(CompileProject project) =>
@@ -76,7 +74,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
         }
         try {
             var full = Full(project, loaded.Facts, loaded.Block, loaded.NotCompiled);
-            SaveLibrary(project, full);
+            SaveLibrary(project, loaded.Facts, full);
             return SaveTo(project, load.Target!, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return NotSaved(project, e.Message);
@@ -94,7 +92,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
                 return NotSaved(project, "a folder of the project cannot be read.");
             }
             var full = Full(project, facts, folder, notCompiled);
-            SaveLibrary(project, full);
+            SaveLibrary(project, facts, full);
             return target is null ? [] : SaveTo(project, target, full);
         } catch (Exception e) when (ArchitectureLoader.IsLoadError(e)) {
             return NotSaved(project, e.Message);

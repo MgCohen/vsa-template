@@ -69,13 +69,15 @@ public class Part : IPartChain {
         return Attach(part);
     }
 
-    public PartGroup AddGroup<T>(string? folder = null) where T : Concept, new() => new([Group<T>(folder, null)]);
+    public IPartChain AddGroup<T>(string? folder = null) where T : Concept, new() =>
+        new PartGroup([Group<T>(folder, null)]);
 
     public PartFind For<T>() where T : Concept => new(this, typeof(T));
 
-    public PartGroup AddGroup<T>(Boundary boundary, string? folder = null) where T : Concept, new() => new([Group<T>(folder, boundary)]);
+    public IPartChain AddGroup<T>(Boundary boundary, string? folder = null) where T : Concept, new() =>
+        new PartGroup([Group<T>(folder, boundary)]);
 
-    public PartGroup And<T>() where T : Concept, new() => new PartGroup([this]).And<T>();
+    public IPartChain And<T>() where T : Concept, new() => new PartGroup([this]).And<T>();
 
     public Part AddBlock<T>(string? folder = null) where T : Concept, new() {
         var concept = new T();

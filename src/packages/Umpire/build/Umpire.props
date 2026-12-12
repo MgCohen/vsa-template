@@ -8,16 +8,9 @@
     <AfterMicrosoftNETSdkTargets>$(AfterMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Umpire.After.targets</AfterMicrosoftNETSdkTargets>
   </PropertyGroup>
 
-  <!-- No commit SHA in a DLL of a Debug build. A State/ stamp hashes the app DLLs. With the SHA, each commit changes
-       each DLL and each stamp, so the State/ files committed from a build are stale after their own commit (#530). The SHA
-       comes from two places: the informational version (in each configuration), and the SourceLink data of the PDB, whose
-       ID is in the DLL. A Release build keeps SourceLink. The SDK sets the default Debug only after this file, so the
-       condition is != Release. A value that the app sets in its Directory.Build.props wins. An explicit reference to a
-       SourceLink package can set EnableSourceControlManagerQueries before this file, and then its value wins. -->
-  <PropertyGroup>
-    <IncludeSourceRevisionInInformationalVersion Condition="'$(IncludeSourceRevisionInInformationalVersion)' == ''">false</IncludeSourceRevisionInInformationalVersion>
-    <EnableSourceControlManagerQueries Condition="'$(EnableSourceControlManagerQueries)' == '' and '$(Configuration)' != 'Release'">false</EnableSourceControlManagerQueries>
-  </PropertyGroup>
+  <!-- The settings that the framework projects of the repository also use: the no-SHA rule of a Debug build and the
+       global properties of an own build. The root Directory.Build.props of the repository imports the file first. -->
+  <Import Project="$(MSBuildThisFileDirectory)Umpire.Shared.props" Condition="'$(_UmpireSharedProps)' != 'true'" />
 
   <!-- The block root is the folder of the nearest .umpireconfig file at or above the project. With no .umpireconfig file,
        it is the project folder. -->

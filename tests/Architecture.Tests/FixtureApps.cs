@@ -2,7 +2,6 @@ using Tests.Shared;
 
 namespace EngineCore.Tests;
 
-using System.Runtime.CompilerServices;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Model.Infrastructure;
@@ -14,13 +13,14 @@ using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
+using Umpire.IO;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 using FolderAlias = Umpire.Architecture.FolderAlias;
 using Definition = Umpire.Architecture.Definition;
 
 static class FixtureApps {
-    public static readonly string Root = FixtureRoot();
+    public static readonly string Root = Repo.Path("tests", "Fixtures", "Architecture");
 
     static readonly Lazy<CheckedApp> GoodMap = new(() => Load(new GoodDefinition(), AppContext.BaseDirectory, Block("GoodApp")));
     static readonly Lazy<CheckedApp> BadMap = new(() => Load(new BadDefinition(), AppContext.BaseDirectory, Block("BadApp")));
@@ -48,17 +48,17 @@ static class FixtureApps {
             state.Save(projectFacts);
         }
         var libraries = source.Read(new DllQuery([.. named.Select(d => d.Path)], resolve))
-            .Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
+            .Select(dll => Library(dll, blockFolder)).ToList();
         DefinitionFile.Write(definition, state.Layout);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
-        var checkConfig = Model.CheckConfig.Of(Model.CheckMode.Error) with {
+        var checkConfig = Model.CheckConfig.Of(ReportMode.Error) with {
             Severities = Model.StateModel.Severities(config ?? file.Values()),
             FolderAliases = [.. configured.Aliases.Concat(aliases ?? []).Select(a => new Model.FolderAlias(a.Folder, a.As))],
             IgnoredFolders = options?.IgnoredFolders ?? [],
         };
         var input = new Model.StateInput(blockFolder) {
-            Mode = Model.CheckMode.Error,
+            Mode = ReportMode.Error,
             Projects = [.. app.Select(d => d.Name)],
             Libraries = libraries,
             Config = checkConfig,
@@ -69,10 +69,11 @@ static class FixtureApps {
     }
 
     public static string Line(Finding finding) {
-        var file = Path.GetRelativePath(Root, finding.File!).Replace('\\', '/');
+        var file = PathText.SlashOf(Root, finding.File!);
         return $"{file}({finding.Line}): error {finding.Code}: {finding.Message}";
     }
 
-    static string FixtureRoot([CallerFilePath] string path = "") =>
-        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(path)!, "..", "Fixtures", "Architecture"));
+    static ProjectFacts Library(Facts.Domain.Shared.Dll.DllFacts dll, string blockFolder) {
+        return DllProjectFacts.Library(dll, blockFolder) with { Source = DiskFiles.Mark(blockFolder, dll.Path) };
+    }
 }

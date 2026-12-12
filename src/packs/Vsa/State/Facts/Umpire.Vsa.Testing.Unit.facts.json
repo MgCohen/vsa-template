@@ -1,0 +1,350 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Testing.Unit"},
+  "projectFile": "Tests/Unit/Umpire.Vsa.Testing.Unit.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Extensions.Logging",
+    "NSubstitute",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Architecture",
+    "Umpire.Check",
+    "Umpire.Messages.Contracts",
+    "Umpire.Types",
+    "Umpire.Vsa.Definition"
+  ],
+  "types": [
+    {
+      "ref": "NUnit.Framework.NUnitAttribute@nunit.framework",
+      "relations": [
+        "base System.Attribute@System.Runtime"
+      ]
+    },
+    {
+      "ref": "NUnit.Framework.SetUpAttribute@nunit.framework",
+      "relations": [
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
+      ]
+    },
+    {
+      "ref": "NUnit.Framework.TearDownAttribute@nunit.framework",
+      "relations": [
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ArchTypeOf",
+      "paths": ["Tests/Unit/ArchTypeOf.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@System.Runtime System.Void@System.Runtime Umpire.Architecture.TagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'IsDelegate(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'IsRecord(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'IsSettable(PropertyInfo)' System.Boolean@System.Runtime System.Reflection.PropertyInfo@System.Runtime",
+        "expose:internal:'IsWritten(MemberInfo)' System.Boolean@System.Runtime System.Reflection.MemberInfo@System.Runtime",
+        "expose:internal:'AttributesOf(IEnumerable`1<CustomAttributeData>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.CustomAttributeData@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'BaseRelation(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check",
+        "expose:internal:'DirectBases(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Expand(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Inherited(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Mentions(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'MutableMembers(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Referenced(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Relations(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check",
+        "expose:internal:'Signature(MethodInfo)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.MethodInfo@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Targets(Type,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:public:'Chain(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.ArchType@Umpire.Check",
+        "expose:internal:'ArgumentsOf(Type)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Link(RelationKind,Type,IReadOnlyList`1<TypeRef>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check Umpire.Architecture.RelationKind@Umpire.Check Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Declared' System.Reflection.BindingFlags@System.Runtime",
+        "expose:internal:'NameOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'PlainAssembly' System.String@System.Runtime",
+        "expose:public:'InOwnFile(Type,String)' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.SourceType@Umpire.Check",
+        "expose:public:'Plain(String,String)' System.String@System.Runtime Umpire.Architecture.SourceType@Umpire.Check",
+        "expose:internal:'KindOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
+        "expose:internal:'Open(Type)' System.Type@System.Runtime",
+        "expose:internal:'RefOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Tags(Type)' System.Type@System.Runtime Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Linq.IGrouping`2@System.Linq",
+        "use System.MulticastDelegate@System.Runtime",
+        "use System.Reflection.Assembly@System.Runtime",
+        "use System.Reflection.AssemblyName@System.Runtime",
+        "use System.Reflection.ConstructorInfo@System.Runtime",
+        "use System.Reflection.FieldInfo@System.Runtime",
+        "use System.Reflection.IntrospectionExtensions@System.Runtime",
+        "use System.Reflection.MethodBase@System.Runtime",
+        "use System.Reflection.ParameterInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.CompilerGeneratedAttribute@System.Runtime",
+        "use System.Text.StringBuilder@System.Runtime",
+        "use Umpire.Architecture.TypeTag+Abstract@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag+Record@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag+Sealed@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag+Static@Umpire.Architecture",
+        "use Umpire.Utility.CompilerNames@Umpire.Check"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ArchitectureTest`1",
+      "paths": ["Tests/Unit/ArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'resolved'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:internal:'Covers(String[],String[])' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Fits(String,String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'InnerBlocks(String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Problems(Place)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Architecture.Place",
+        "expose:internal:'NotMapped(Place)' System.InvalidOperationException@System.Runtime Umpire.Architecture.Place",
+        "expose:internal:'BlockFolder' System.String@System.Runtime",
+        "expose:internal:'FileIn(String,String)' System.String@System.Runtime",
+        "expose:internal:'Segments(String)' System.String@System.Runtime",
+        "expose:public:'At(String)' System.String@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'At(String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'At(Type,String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'MayUse(Place,Place)' Umpire.Architecture.Decision@Umpire.Check Umpire.Architecture.Place",
+        "expose:internal:'Resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Check",
+        "expose:internal:'resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Check",
+        "use System.ArgumentException@System.Runtime",
+        "use System.Array@System.Runtime",
+        "use System.Char@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.IO.Path@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Linq.IGrouping`2@System.Linq",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.StringComparison@System.Runtime",
+        "use System.StringSplitOptions@System.Runtime",
+        "use Umpire.Architecture.ArchType@Umpire.Check",
+        "use Umpire.Architecture.ArchTypeOf",
+        "use Umpire.Architecture.Binding@Umpire.Check",
+        "use Umpire.Architecture.Bindings@Umpire.Check",
+        "use Umpire.Architecture.ContentResult@Umpire.Check",
+        "use Umpire.Architecture.Definition@Umpire.Architecture",
+        "use Umpire.Architecture.FolderAlias@Umpire.Architecture",
+        "use Umpire.Architecture.Lineage@Umpire.Check",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.SourceType@Umpire.Check",
+        "use Umpire.Architecture.TypeRef@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Place",
+      "paths": ["Tests/Unit/Place.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Place>",
+        "expose:public:'IsMapped' System.Boolean@System.Runtime",
+        "expose:public:'Values' System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(String,Binding)' System.String@System.Runtime Umpire.Architecture.Binding@Umpire.Check",
+        "expose:public:'Folder' System.String@System.Runtime",
+        "expose:public:'Part' System.String@System.Runtime",
+        "expose:public:'Path' System.String@System.Runtime",
+        "expose:public:'Binding' Umpire.Architecture.Binding@Umpire.Check",
+        "expose:internal:'Placed' Umpire.Architecture.Bindings@Umpire.Check",
+        "use System.Collections.Generic.Dictionary`2@System.Collections",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Place"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.LocalHost@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.AppHost@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+      "paths": ["Tests/Unit/InMemoryRepository.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'SaveCount'"],
+      "relations": [
+        "base Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
+        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
+        "expose:public:'SaveCount' System.Int32@System.Runtime",
+        "expose:public:'SaveChangesAsync(CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'With(T[])' Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+        "use System.Collections.IEnumerable@System.Runtime",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.InMemoryStore`2@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.RecordEvents",
+      "paths": ["Tests/Unit/RecordEvents.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "expose:public:'HandleAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents",
+      "paths": ["Tests/Unit/RecordedEvents.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'OfType()' System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:internal:'Add(IntegrationEvent)' System.Void@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "use System.Linq.Enumerable@System.Linq"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestApp`1",
+      "paths": ["Tests/Unit/UnitTestApp.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire.Kernels",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels",
+        "expose:internal:'Provider' System.IServiceProvider@System.ComponentModel",
+        "use System.InvalidOperationException@System.Runtime",
+        "use Umpire.Kernels.App@Umpire.Kernels",
+        "use Umpire.Kernels.Kernel@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestHost",
+      "paths": ["Tests/Unit/UnitTestHost.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.LocalHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'TestServices' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'Replaces(Type,Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.ICollection`1@System.Runtime",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Collections.Generic.IList`1@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use Umpire.Kernels.AppHost@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest",
+      "paths": ["Tests/Unit/VsaArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
+        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1",
+      "paths": ["Tests/Unit/VsaArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Architecture.ArchitectureTest`1",
+        "expose:public:'Feature(String)' System.String@System.Runtime",
+        "expose:public:'Plugin(String)' System.String@System.Runtime",
+        "expose:public:'Slice(String,String)' System.String@System.Runtime",
+        "use Umpire.Architecture.Definition@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest",
+      "paths": ["Tests/Unit/VsaUnitTest.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
+        "mutable:members:'services':'app':'host'"
+      ],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "expose:public:'Services' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'services' Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'Provider' System.IServiceProvider@System.ComponentModel",
+        "expose:public:'Handle(IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'HandledMessage(Type,Type)' System.Type@System.Runtime",
+        "expose:internal:'HandlerOf(Type,Type)' System.Type@System.Runtime",
+        "expose:public:'CreateServices()' System.Void@System.Runtime",
+        "expose:public:'DisposeServices()' System.Void@System.Runtime",
+        "expose:public:'Modules' Umpire.Kernels.IModuleProvider@Umpire.Kernels",
+        "expose:public:'Repository()' Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+        "expose:public:'Events' Umpire.Vsa.Testing.Unit.RecordedEvents",
+        "expose:internal:'Started()' Umpire.Vsa.Testing.Unit.UnitTestApp`1 Umpire.Vsa.VsaKernel@Umpire.Vsa",
+        "expose:internal:'app' Umpire.Vsa.Testing.Unit.UnitTestApp`1 Umpire.Vsa.VsaKernel@Umpire.Vsa",
+        "expose:internal:'host' Umpire.Vsa.Testing.Unit.UnitTestHost",
+        "memberAttribute:'CreateServices' NUnit.Framework.SetUpAttribute@nunit.framework",
+        "memberAttribute:'DisposeServices' NUnit.Framework.TearDownAttribute@nunit.framework",
+        "use Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.LoggingServiceCollectionExtensions@Microsoft.Extensions.Logging",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use NSubstitute.Substitute@NSubstitute",
+        "use System.ArgumentNullException@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Int32@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Reflection.Assembly@System.Runtime",
+        "use System.Reflection.AssemblyName@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Kernels.App@Umpire.Kernels",
+        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
+        "use Umpire.Kernels.LocalHost@Umpire.Kernels",
+        "use Umpire.Kernels.ScannedModules@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "use Umpire.Utility.ClosedBase@Umpire.Types",
+        "use Umpire.Utility.LoadedTypes@Umpire.Types",
+        "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa"
+      ]
+    }
+  ]
+}

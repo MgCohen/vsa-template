@@ -2,9 +2,9 @@ namespace CheckModel.Tests;
 
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
-using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
@@ -50,7 +50,8 @@ public sealed class RuleTests {
         var codes = StateHelpers.ModelChecks.All.SelectMany(check => check.Codes).ToList();
 
         Assert.Multiple(() => {
-            Assert.That(codes.Select(c => c.Id).Except([DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.SharedFolder]), Is.EquivalentTo(RuleCodes.All));
+            Assert.That(codes.Select(c => c.Id).Except([DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.SharedFolder, DataCodes.OtherVersion]),
+                Is.EquivalentTo(RuleCodes.All));
             Assert.That(codes.Select(c => c.Id), Is.Unique);
             Assert.That(codes.Select(c => c.Title), Is.Unique);
         });
@@ -62,7 +63,7 @@ public sealed class RuleTests {
         temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
-            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
+            Config = CheckConfig.Of(ReportMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
         });
 
         var report = Report.Of(app);
@@ -77,7 +78,7 @@ public sealed class RuleTests {
         temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
-            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
+            Config = CheckConfig.Of(ReportMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
         });
 
         var report = Report.Of(app);
@@ -89,7 +90,7 @@ public sealed class RuleTests {
     [Test]
     public void A_type_with_no_trait_of_its_part_is_a_finding() {
         using var temp = new TempState();
-        var isStatic = TagTrait.Of<Umpire.Architecture.TypeTag.Static>();
+        var isStatic = Api.TagTerm.Of<Umpire.Architecture.TypeTag.Static>();
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], isStatic)],
         };
@@ -120,7 +121,7 @@ public sealed class RuleTests {
     public void An_are_rule_reads_the_type_tags_of_a_sealed_class(string rule, string? miss) {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TraitExport.Of(TraitOf(rule)))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TraitOf(rule).Terms)],
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
@@ -136,13 +137,9 @@ public sealed class RuleTests {
     public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new NotTrait(TagTrait.Of<Api.TypeTag.Mutable>()))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new Api.NotTerm(Api.TagTerm.Of<Api.TypeTag.Mutable>()))],
         };
-        var plain = Samples.Type("Screen+Part");
-        var nested = plain with {
-            Location = plain.Location with { DeclaringType = "Sample.Screen" },
-            Content = plain.Content with { MutableMembers = ["first", "Second"] },
-        };
+        var nested = Samples.Type("Screen+Part") with { Mutable = ["first", "Second"] };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
         var report = Report.Of(app);

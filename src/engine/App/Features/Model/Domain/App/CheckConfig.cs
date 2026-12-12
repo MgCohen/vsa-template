@@ -3,13 +3,15 @@ namespace Umpire.CheckModel;
 using Operations.Domain.Shared;
 
 public sealed record CheckConfig(
-    CheckMode Mode,
+    ReportMode Mode,
     IReadOnlyDictionary<string, string> Severities,
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<string> IgnoredFolders,
     IReadOnlyList<string> InnerBlocks,
     IReadOnlyList<FileMark> Inputs) {
-    public static CheckConfig Of(CheckMode mode) => new(mode, new Dictionary<string, string>(), [], [], [], []);
+    public string Artifacts { get; internal init; } = Umpire.IO.IgnoredFolders.DefaultArtifacts;
+
+    public static CheckConfig Of(ReportMode mode) => new(mode, new Dictionary<string, string>(), [], [], [], []);
 
     public FindingSeverity? SeverityOf(string code, FindingSeverity usual) =>
         Apply(new Finding(code, usual, ""))?.Severity;
@@ -20,7 +22,7 @@ public sealed record CheckConfig(
             return null;
         }
         var set = finding with { Severity = severity };
-        return Mode == CheckMode.Warn ? set.Lower(FindingSeverity.Warning, LoweredReason.Mode) : set;
+        return Mode == ReportMode.Warn ? set.Lower(FindingSeverity.Warning, LoweredReason.Mode) : set;
     }
 
     FindingSeverity? Configured(string code, FindingSeverity usual) => !Severities.TryGetValue(code, out var text)

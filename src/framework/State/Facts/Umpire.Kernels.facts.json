@@ -1,0 +1,2575 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Kernels"},
+  "projectFile": "Kernel/Umpire.Kernels.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection",
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Extensions.Logging.Abstractions",
+    "System.Reflection.Metadata",
+    "System.Text.Encodings.Web",
+    "System.Threading.Tasks.Extensions",
+    "Umpire.Config",
+    "Umpire.Messages.Contracts",
+    "Umpire.Types"
+  ],
+  "types": [
+    {
+      "ref": "System.Attribute@netstandard",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "System.AttributeUsageAttribute@netstandard",
+      "relations": [
+        "base System.Attribute@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Enum@netstandard",
+      "relations": [
+        "base System.ValueType@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter@System.Text.Json",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverterFactory@System.Text.Json",
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverter@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverter@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.UmpireConfigReads",
+      "paths": ["Kernel/Modules/UmpireConfigReads.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Table(UmpireConfig,String,Serializer)' System.String@netstandard Umpire.Config.UmpireConfig@Umpire.Config Umpire.Serialization.Serializer",
+        "expose:public:'Get(UmpireConfig)' Umpire.Config.UmpireConfig@Umpire.Config",
+        "expose:internal:'Modules' Umpire.Serialization.Serializer",
+        "expose:internal:'sections' Umpire.Serialization.Serializer",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.ConfigTable@Umpire.Config",
+        "use Umpire.Config.IUmpireOptions@Umpire.Config",
+        "use Umpire.Kernels.AppTypes",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Serialization.Converter",
+        "use Umpire.Serialization.IFormat",
+        "use Umpire.Serialization.SerializerFormats",
+        "use Umpire.Serialization.TomlFormat"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App",
+      "paths": ["Kernel/App/App.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
+        "mutable:members:'host':'services':'log':'state':'started':'startThread':'stopThread':'appThread':'stopRequested':'exitCode':'stopError'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.IApp",
+        "expose:internal:'log' Microsoft.Extensions.Logging.ILogger@Microsoft.Extensions.Logging.Abstractions",
+        "expose:internal:'LogStopError(Exception,Boolean)' System.Boolean@netstandard System.Exception@netstandard System.Void@netstandard",
+        "expose:internal:'OnAppThread()' System.Boolean@netstandard",
+        "expose:internal:'RunStopSteps(AppHost,Boolean)' System.Boolean@netstandard System.Exception@netstandard Umpire.Kernels.AppHost",
+        "expose:internal:'Starting()' System.Boolean@netstandard",
+        "expose:internal:'StopNow(Boolean)' System.Boolean@netstandard System.Void@netstandard",
+        "expose:internal:'StopPosted(Boolean)' System.Boolean@netstandard System.Void@netstandard",
+        "expose:internal:'started' System.Boolean@netstandard",
+        "expose:internal:'stopRequested' System.Boolean@netstandard",
+        "expose:internal:'Complete(Exception,Int32)' System.Exception@netstandard System.Int32@netstandard System.Void@netstandard",
+        "expose:internal:'EndFailedStart(Exception)' System.Exception@netstandard System.Void@netstandard",
+        "expose:internal:'stopError' System.Exception@netstandard",
+        "expose:internal:'Launch(AppHost,IServiceProvider)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppHost",
+        "expose:internal:'Start(AppHost,IServiceProvider)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppHost",
+        "expose:internal:'services' System.IServiceProvider@netstandard",
+        "expose:public:'Services' System.IServiceProvider@netstandard",
+        "expose:internal:'NoThread' System.Int32@netstandard",
+        "expose:internal:'OnRequest(Int32)' System.Int32@netstandard System.Void@netstandard",
+        "expose:internal:'completion' System.Int32@netstandard System.Threading.Tasks.TaskCompletionSource`1@netstandard",
+        "expose:internal:'exitCode' System.Int32@netstandard",
+        "expose:internal:'startThread' System.Int32@netstandard",
+        "expose:internal:'stopThread' System.Int32@netstandard",
+        "expose:public:'Completion' System.Int32@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'GetAwaiter()' System.Int32@netstandard System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
+        "expose:public:'Stop(Int32)' System.Int32@netstandard System.Void@netstandard",
+        "expose:internal:'NotStarted()' System.InvalidOperationException@netstandard",
+        "expose:internal:'gate' System.Object@netstandard",
+        "expose:internal:'stopped' System.Threading.ManualResetEventSlim@netstandard",
+        "expose:internal:'appThread' System.Threading.SynchronizationContext@netstandard",
+        "expose:internal:'threadPoolWhenNoAppThread' System.Threading.SynchronizationContext@netstandard",
+        "expose:public:'DisposeAsync()' System.Threading.Tasks.ValueTask@System.Threading.Tasks.Extensions",
+        "expose:internal:'Dispatch()' System.Void@netstandard",
+        "expose:internal:'EndRun()' System.Void@netstandard",
+        "expose:public:'OnStart()' System.Void@netstandard",
+        "expose:public:'OnStop()' System.Void@netstandard",
+        "expose:internal:'host' Umpire.Kernels.AppHost",
+        "expose:internal:'state' Umpire.Kernels.AppState",
+        "expose:public:'State' Umpire.Kernels.AppState",
+        "expose:public:'Kernel' Umpire.Kernels.Kernel",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Logging.ILoggerFactory@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.LoggerExtensions@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.LoggerFactoryExtensions@Microsoft.Extensions.Logging.Abstractions",
+        "use System.Environment@netstandard",
+        "use System.ObjectDisposedException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
+        "use System.Runtime.ExceptionServices.ExceptionDispatchInfo@netstandard",
+        "use System.String@netstandard",
+        "use System.Threading.Tasks.Task@netstandard",
+        "use System.Threading.Tasks.TaskCreationOptions@netstandard",
+        "use Umpire.Kernels.AppStop",
+        "use Umpire.Kernels.HostWork",
+        "use Umpire.Messages.Handlers.MessageStart"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppAssemblies",
+      "paths": ["Kernel/Scan/AppAssemblies.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'DefinesModuleBase(Assembly)' System.Boolean@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'IsTestAssembly(Assembly)' System.Boolean@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'referencing' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'types' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
+        "expose:internal:'Files()' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
+        "expose:internal:'OfModules()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'Scan(Assembly)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'ThatReference(Assembly)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard",
+        "expose:internal:'TypesOf(Assembly)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
+        "expose:internal:'Add(List`1<Assembly>,Assembly)' System.Collections.Generic.List`1@netstandard System.Reflection.Assembly@netstandard System.Void@netstandard",
+        "expose:internal:'LoadOrNull(String)' System.Reflection.Assembly@netstandard System.String@netstandard",
+        "expose:internal:'Read(String,String)' System.String@netstandard Umpire.Kernels.AppAssemblies+AssemblyFile",
+        "expose:internal:'TestFramework' System.String@netstandard",
+        "use System.AppContext@netstandard",
+        "use System.AppDomain@netstandard",
+        "use System.BadImageFormatException@netstandard",
+        "use System.Collections.Generic.HashSet`1@netstandard",
+        "use System.Collections.Generic.Queue`1@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Exception@netstandard",
+        "use System.IO.Directory@netstandard",
+        "use System.IO.File@netstandard",
+        "use System.IO.FileNotFoundException@netstandard",
+        "use System.IO.FileStream@netstandard",
+        "use System.IO.IOException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.AssemblyName@netstandard",
+        "use System.Reflection.Metadata.AssemblyDefinition@System.Reflection.Metadata",
+        "use System.Reflection.Metadata.AssemblyReference@System.Reflection.Metadata",
+        "use System.Reflection.Metadata.AssemblyReferenceHandle@System.Reflection.Metadata",
+        "use System.Reflection.Metadata.MetadataReader@System.Reflection.Metadata",
+        "use System.Reflection.Metadata.PEReaderExtensions@System.Reflection.Metadata",
+        "use System.Reflection.PortableExecutable.PEReader@System.Reflection.Metadata",
+        "use System.UnauthorizedAccessException@netstandard",
+        "use Umpire.Kernels.Module",
+        "use Umpire.Utility.LoadedTypes@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppAssemblies+AssemblyFile",
+      "paths": ["Kernel/Scan/AppAssemblies.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.AppAssemblies+AssemblyFile>",
+        "expose:public:'.ctor(String,Boolean)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'References' System.Boolean@netstandard",
+        "expose:public:'Name' System.String@netstandard",
+        "use Umpire.Kernels.AppAssemblies+AssemblyFile"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppBuilder`1",
+      "paths": ["Kernel/App/AppBuilder.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "mutable:members:'modules':'settings':'create':'ran'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'WithServices(Action`1<IServiceCollection>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Action`1@netstandard Umpire.Kernels.AppBuilder`1",
+        "expose:public:'WithServices(Action`2<IServiceCollection,AppTypes>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Action`2@netstandard Umpire.Kernels.AppBuilder`1 Umpire.Kernels.AppTypes",
+        "expose:internal:'SettingsOrDefault()' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ISettingsProvider",
+        "expose:internal:'steps' System.Collections.Generic.List`1@netstandard Umpire.Kernels.ICompositionStep",
+        "expose:internal:'create' System.Func`1@netstandard",
+        "expose:public:'WithApp(Func`1<TApp>)' System.Func`1@netstandard Umpire.Kernels.AppBuilder`1",
+        "expose:internal:'ran' System.Int32@netstandard",
+        "expose:public:'WithHost(AppHost)' Umpire.Kernels.AppBuilder`1 Umpire.Kernels.AppHost",
+        "expose:public:'WithModules(IModuleProvider)' Umpire.Kernels.AppBuilder`1 Umpire.Kernels.IModuleProvider",
+        "expose:public:'WithSettings(ISettingsProvider[])' Umpire.Kernels.AppBuilder`1 Umpire.Kernels.ISettingsProvider",
+        "expose:public:'WithStep(ICompositionStep)' Umpire.Kernels.AppBuilder`1 Umpire.Kernels.ICompositionStep",
+        "expose:internal:'.ctor(AppHost)' Umpire.Kernels.AppHost",
+        "expose:internal:'host' Umpire.Kernels.AppHost",
+        "expose:internal:'modules' Umpire.Kernels.IModuleProvider",
+        "expose:internal:'settings' Umpire.Kernels.ISettingsProvider",
+        "use System.AppContext@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Array@netstandard",
+        "use System.Exception@netstandard",
+        "use System.IServiceProvider@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.BindingFlags@netstandard",
+        "use System.Reflection.ConstructorInfo@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Reflection.TargetInvocationException@netstandard",
+        "use System.Runtime.ExceptionServices.ExceptionDispatchInfo@netstandard",
+        "use System.String@netstandard",
+        "use System.Threading.Interlocked@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Config.UmpireConfig@Umpire.Config",
+        "use Umpire.Kernels.App",
+        "use Umpire.Kernels.Composer",
+        "use Umpire.Kernels.HostStep",
+        "use Umpire.Kernels.ScannedModules",
+        "use Umpire.Kernels.ServicesStep",
+        "use Umpire.Kernels.UmpireConfigSettings"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost",
+      "paths": ["Kernel/Hosts/AppHost.cs"],
+      "tags": ["kind:class", "visibility:public", "mutable:members:'provider':'claimed':'Args'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IDisposable@netstandard",
+        "expose:internal:'ConfigureHost(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'NewProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@netstandard",
+        "expose:internal:'NewServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@netstandard",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'provider' Microsoft.Extensions.DependencyInjection.ServiceProvider@Microsoft.Extensions.DependencyInjection",
+        "expose:internal:'StartHost(IServiceProvider,AppStop)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppStop",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppStop",
+        "expose:internal:'claimed' System.Int32@netstandard",
+        "expose:public:'.ctor(String[])' System.String@netstandard",
+        "expose:public:'Args' System.String@netstandard",
+        "expose:public:'Arguments(String[])' System.String@netstandard Umpire.Kernels.HostArguments",
+        "expose:internal:'Claim()' System.Void@netstandard",
+        "expose:internal:'ReadArguments()' Umpire.Kernels.HostArguments",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions@Microsoft.Extensions.DependencyInjection",
+        "use System.ArgumentNullException@netstandard",
+        "use System.GC@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Runtime.CompilerServices.TaskAwaiter@netstandard",
+        "use System.Threading.Interlocked@netstandard",
+        "use System.Threading.Tasks.Task@netstandard",
+        "use System.Threading.Tasks.ValueTask@System.Threading.Tasks.Extensions"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppSignals",
+      "paths": ["Kernel/Hosts/AppSignals.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IDisposable@netstandard",
+        "expose:internal:'.ctor(Action)' System.Action@netstandard",
+        "expose:internal:'signal' System.Action@netstandard",
+        "expose:public:'Listen(Action)' System.Action@netstandard Umpire.Kernels.AppSignals",
+        "expose:internal:'listening' System.Collections.Generic.List`1@netstandard Umpire.Kernels.AppSignals",
+        "expose:internal:'OnCancel(Object,ConsoleCancelEventArgs)' System.ConsoleCancelEventArgs@netstandard System.Object@netstandard System.Void@netstandard",
+        "expose:internal:'InterruptAllListeners()' System.Void@netstandard",
+        "expose:public:'Listen(AppStop)' Umpire.Kernels.AppSignals Umpire.Kernels.AppStop",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Console@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppState",
+      "paths": ["Kernel/App/AppState.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Running' Umpire.Kernels.AppState",
+        "expose:public:'Stopped' Umpire.Kernels.AppState",
+        "expose:public:'Stopping' Umpire.Kernels.AppState"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppStop",
+      "paths": ["Kernel/App/AppStop.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'listener':'exitCode'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Listen(Action`1<Int32>)' System.Action`1@netstandard System.Int32@netstandard System.Void@netstandard",
+        "expose:internal:'listener' System.Action`1@netstandard System.Int32@netstandard",
+        "expose:internal:'exitCode' System.Int32@netstandard System.Nullable`1@netstandard",
+        "expose:public:'Request(Int32)' System.Int32@netstandard System.Void@netstandard",
+        "expose:internal:'gate' System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppTypes",
+      "paths": ["Kernel/Scan/AppTypes.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "mutable:members:'modules':'assemblies':'scanned':'loaded':'registered':'autoCloseTypes':'openRegistered':'declared'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'concreteTypes' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'InOrder(IEnumerable`1<Module>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module",
+        "expose:internal:'FindConcreteTypes(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Roots' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:internal:'modules' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module",
+        "expose:public:'AutoCloseTypes()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'ConcreteTypesOf(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Declared()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Implementations(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:public:'Modules' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module",
+        "expose:public:'OpenImplementations(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:public:'OpenRegistered()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Registered()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Assemblies()' System.Reflection.Assembly@netstandard",
+        "expose:internal:'Scanned()' System.Reflection.Assembly@netstandard",
+        "expose:internal:'appAssembly' System.Reflection.Assembly@netstandard",
+        "expose:internal:'assemblies' System.Reflection.Assembly@netstandard",
+        "expose:internal:'scanned' System.Reflection.Assembly@netstandard",
+        "expose:public:'.ctor(IModuleProvider,Assembly)' System.Reflection.Assembly@netstandard Umpire.Kernels.IModuleProvider",
+        "expose:public:'NameOf(Type)' System.String@netstandard System.Type@netstandard",
+        "expose:internal:'Loaded()' System.Type@netstandard",
+        "expose:internal:'ServiceOf(Type,Type)' System.Type@netstandard",
+        "expose:internal:'autoCloseTypes' System.Type@netstandard",
+        "expose:internal:'declared' System.Type@netstandard",
+        "expose:internal:'loaded' System.Type@netstandard",
+        "expose:internal:'openRegistered' System.Type@netstandard",
+        "expose:internal:'registered' System.Type@netstandard",
+        "expose:internal:'scan' Umpire.Kernels.AppAssemblies",
+        "expose:internal:'provider' Umpire.Kernels.IModuleProvider",
+        "expose:internal:'moduleScan' Umpire.Kernels.ModuleScan",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.CustomAttributeExtensions@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Runtime.CompilerServices.CompilerGeneratedAttribute@netstandard",
+        "use System.StringComparer@netstandard",
+        "use Umpire.Kernels.MarkedTypes",
+        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
+        "use Umpire.Kernels.ScannedModules",
+        "use Umpire.Utility.ClosedBase@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1",
+      "paths": ["Kernel/App/AppOfTKernel.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Kernels.App",
+        "implements Umpire.Kernels.IApp",
+        "implements Umpire.Kernels.IAppEntry`1",
+        "expose:public:'Kernel' Umpire.Kernels.Kernel"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AutoRegistration",
+      "paths": ["Kernel/Kernels/AutoRegistration.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Add(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'AddClosed(IServiceCollection,Type)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'ImplementationOf(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Delegate@netstandard",
+        "use Umpire.Kernels.AutoRegistration+Forward",
+        "use Umpire.Kernels.MarkedTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AutoRegistration+Forward",
+      "paths": ["Kernel/Kernels/AutoRegistration.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Resolve(IServiceProvider)' System.IServiceProvider@netstandard System.Object@netstandard",
+        "expose:public:'.ctor(Type)' System.Type@netstandard",
+        "expose:public:'Implementation' System.Type@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Composer",
+      "paths": ["Kernel/App/Composer.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Compose(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Then(IEnumerable`1<ICompositionStep>)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Kernels.Composer Umpire.Kernels.ICompositionStep",
+        "expose:internal:'settings' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ISettingsProvider",
+        "expose:public:'.ctor(Kernel,AppTypes,HostArguments,IReadOnlyList`1<ISettingsProvider>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.AppTypes Umpire.Kernels.HostArguments Umpire.Kernels.ISettingsProvider Umpire.Kernels.Kernel",
+        "expose:internal:'steps' System.Collections.Generic.List`1@netstandard Umpire.Kernels.ICompositionStep",
+        "expose:internal:'types' Umpire.Kernels.AppTypes",
+        "expose:public:'Then(ICompositionStep)' Umpire.Kernels.Composer Umpire.Kernels.ICompositionStep",
+        "expose:internal:'arguments' Umpire.Kernels.HostArguments",
+        "expose:internal:'kernel' Umpire.Kernels.Kernel",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.HashSet`1@netstandard",
+        "use Umpire.Kernels.Core",
+        "use Umpire.Kernels.DefaultLogging",
+        "use Umpire.Kernels.Module",
+        "use Umpire.Kernels.ModuleSettings",
+        "use Umpire.Kernels.OpenDescriptors"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Core",
+      "paths": ["Kernel/Core.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Kernel",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'.ctor(HostArguments)' Umpire.Kernels.HostArguments",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.AppContext@netstandard",
+        "use System.IServiceProvider@netstandard",
+        "use Umpire.Config.UmpireConfig@Umpire.Config",
+        "use Umpire.Kernels.AppStop",
+        "use Umpire.Kernels.AutoRegistration",
+        "use Umpire.Messages.Handlers.MessageChecks",
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions",
+        "use Umpire.Serialization.SerializerServiceCollectionExtensions"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.DefaultLogging",
+      "paths": ["Kernel/DefaultLogging.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'AddIfMissing(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.ILoggerFactory@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.ILoggerProvider@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.ILogger`1@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.Logger`1@Microsoft.Extensions.Logging.Abstractions",
+        "use System.Boolean@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Type@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.FixedModules",
+      "paths": ["Kernel/Modules/FixedModules.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.IModuleProvider",
+        "expose:public:'Modules(ModuleScan)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module Umpire.Kernels.ModuleScan",
+        "expose:internal:'Duplicates(Module[],Func`2<Module,String>)' System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.String@netstandard Umpire.Kernels.Module",
+        "expose:internal:'Refuse(List`1<String>,String)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Void@netstandard",
+        "expose:internal:'modules' Umpire.Kernels.Module",
+        "expose:public:'.ctor(Module[])' Umpire.Kernels.Module",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.Type@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.HostArguments",
+      "paths": ["Kernel/Hosts/HostArguments.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsOption(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'values' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard",
+        "expose:public:'.ctor(IEnumerable`1<KeyValuePair`2<String,String>>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.KeyValuePair`2@netstandard System.String@netstandard",
+        "expose:public:'All' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
+        "expose:internal:'Add(List`1<KeyValuePair`2<String,String>>,String,String)' System.Collections.Generic.KeyValuePair`2@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard System.Void@netstandard",
+        "expose:public:'Read(String[])' System.String@netstandard Umpire.Kernels.HostArguments",
+        "expose:public:'this[]' System.String@netstandard",
+        "expose:public:'Empty' Umpire.Kernels.HostArguments",
+        "use System.Array@netstandard",
+        "use System.Collections.ObjectModel.ReadOnlyDictionary`2@netstandard",
+        "use System.Int32@netstandard",
+        "use System.StringComparer@netstandard",
+        "use System.StringComparison@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.HostStep",
+      "paths": ["Kernel/App/HostStep.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.ICompositionStep",
+        "expose:public:'Apply(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'.ctor(AppHost)' Umpire.Kernels.AppHost"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.HostWork",
+      "paths": ["Kernel/Hosts/HostWork.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'current' System.Boolean@netstandard System.Threading.AsyncLocal`1@netstandard",
+        "expose:public:'IsCurrent' System.Boolean@netstandard",
+        "expose:public:'Run(Func`1<Task>)' System.Func`1@netstandard System.Threading.Tasks.Task@netstandard",
+        "expose:public:'MarkCurrentFlow()' System.Void@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.IApp",
+      "paths": ["Kernel/App/IApp.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Completion' System.Int32@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'Stop(Int32)' System.Int32@netstandard System.Void@netstandard",
+        "expose:public:'State' Umpire.Kernels.AppState"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.IAppEntry`1",
+      "paths": ["Kernel/App/IAppEntry.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "use Umpire.Kernels.Kernel"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ICompositionStep",
+      "paths": ["Kernel/App/ICompositionStep.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Apply(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.IDispatchClose",
+      "paths": ["Kernel/Scan/IDispatchClose.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'ClosedServices' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.IModuleProvider",
+      "paths": ["Kernel/Modules/IModuleProvider.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Modules(ModuleScan)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module Umpire.Kernels.ModuleScan"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ISettingsProvider",
+      "paths": ["Kernel/Modules/ISettingsProvider.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Get(Module)' Umpire.Kernels.Module"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Kernel",
+      "paths": ["Kernel/Kernels/Kernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'Install(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.LocalHost",
+      "paths": ["Kernel/Hosts/LocalHost.cs"],
+      "tags": ["kind:class", "visibility:public", "mutable:members:'scope':'handled':'sends'"],
+      "relations": [
+        "base Umpire.Kernels.AppHost",
+        "implements System.IDisposable@netstandard",
+        "expose:internal:'scope' Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'Begin(Type)' System.IServiceProvider@netstandard System.Type@netstandard",
+        "expose:public:'AppScope' System.IServiceProvider@netstandard",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppStop",
+        "expose:internal:'sends' System.Int32@netstandard",
+        "expose:internal:'NotRunning()' System.InvalidOperationException@netstandard",
+        "expose:internal:'gate' System.Object@netstandard",
+        "expose:public:'SendAsync(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'noSends' System.Threading.ManualResetEventSlim@netstandard",
+        "expose:internal:'End()' System.Void@netstandard",
+        "expose:public:'Dispose()' System.Void@netstandard",
+        "expose:internal:'handled' Umpire.Messages.Handlers.HandledMessages",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
+        "use System.String@netstandard",
+        "use System.Threading.SynchronizationContext@netstandard",
+        "use Umpire.Kernels.HostWork",
+        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Bus",
+        "use Umpire.Messages.Handlers.ScopeContext",
+        "use Umpire.Messages.Handlers.ScopeRouting"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MarkedTypes",
+      "paths": ["Kernel/Scan/MarkedTypes.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'LifetimeOf(Type)' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "expose:public:'IsAutoClose(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'IsAutoRegistered(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'AutoCloseTypesOf(Assembly)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
+        "expose:public:'ServicesOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'Declared(Type,String)' System.Reflection.CustomAttributeData@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'Marker(Type,String)' System.Reflection.CustomAttributeData@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:public:'AutoCloseName' System.String@netstandard",
+        "expose:public:'AutoRegisterName' System.String@netstandard",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.IList`1@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.CustomAttributeTypedArgument@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Markers.AutoCloseAttribute",
+        "use Umpire.Markers.AutoRegisterAttribute"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module",
+      "paths": ["Kernel/Modules/Module.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'InstallWith(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Install(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings",
+        "expose:public:'Name' System.String@netstandard",
+        "use Umpire.Kernels.AppTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ModuleRoot",
+      "paths": ["Kernel/Scan/ModuleRoot.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ModuleRoot>",
+        "expose:internal:'In(Assembly,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:internal:'In(Assembly)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:public:'.ctor(String,Assembly,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:public:'Classes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Assembly' System.Reflection.Assembly@netstandard",
+        "expose:public:'Name' System.String@netstandard",
+        "expose:internal:'Create()' Umpire.Kernels.Module",
+        "use System.Activator@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Int32@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.StringComparer@netstandard",
+        "use Umpire.Kernels.AppTypes",
+        "use Umpire.Utility.LoadedTypes@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ModuleScan",
+      "paths": ["Kernel/Scan/ModuleScan.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'roots'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'RootsIn(IEnumerable`1<Assembly>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:public:'In(IEnumerable`1<Assembly>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard Umpire.Kernels.Module",
+        "expose:internal:'Roots' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:internal:'roots' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ModuleRoot",
+        "expose:public:'All()' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module",
+        "expose:internal:'.ctor(AppAssemblies)' Umpire.Kernels.AppAssemblies",
+        "expose:internal:'scan' Umpire.Kernels.AppAssemblies",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use System.StringComparer@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ModuleSettings",
+      "paths": ["Kernel/Modules/ModuleSettings.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Use(IServiceCollection,Module,Func`2<TSettings,IEnumerable`1<String>>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.IEnumerable`1@netstandard System.Func`2@netstandard System.String@netstandard Umpire.Kernels.Module",
+        "expose:public:'.ctor(IReadOnlyList`1<ISettingsProvider>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.ISettingsProvider",
+        "expose:public:'Get(Module)' Umpire.Kernels.Module",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module`1",
+      "paths": ["Kernel/Modules/ModuleOfTSettings.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Kernels.Module",
+        "expose:internal:'InstallWith(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Configure(IServiceCollection,TSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Validate(TSettings)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.NoSettings",
+      "paths": ["Kernel/Modules/NoSettings.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.ISettingsProvider",
+        "expose:public:'Get(Module)' Umpire.Kernels.Module"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.OpenDescriptors",
+      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'.ctor(IServiceCollection,AppTypes,HashSet`1<ServiceDescriptor>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.HashSet`1@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'Close(IServiceCollection,AppTypes,HashSet`1<ServiceDescriptor>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.HashSet`1@netstandard System.Void@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'DispatchClosesOf(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.List`1@netstandard Umpire.Kernels.IDispatchClose",
+        "expose:internal:'RemoveDuplicates(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:internal:'Snapshot(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.HashSet`1@netstandard",
+        "expose:internal:'services' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'Add(ServiceDescriptor,Type,Type)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'IsOfMicrosoftExtensions(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Boolean@netstandard",
+        "expose:internal:'IsOpen(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Boolean@netstandard",
+        "expose:internal:'Pair(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Nullable`1@netstandard Umpire.Kernels.OpenDescriptors+ServicePair",
+        "expose:internal:'closedSome' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.HashSet`1@netstandard",
+        "expose:internal:'open' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.List`1@netstandard",
+        "expose:internal:'IsRegistered(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'known' System.Collections.Generic.HashSet`1@netstandard Umpire.Kernels.OpenDescriptors+ServicePair",
+        "expose:internal:'walked' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
+        "expose:internal:'DispatchShapesOf(Type,IReadOnlyList`1<IDispatchClose>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.IDispatchClose Umpire.Kernels.OpenDescriptors+DispatchShape",
+        "expose:internal:'ParametersOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.ParameterInfo@netstandard System.Type@netstandard",
+        "expose:internal:'dispatch' System.Collections.Generic.List`1@netstandard Umpire.Kernels.IDispatchClose",
+        "expose:internal:'queue' System.Collections.Generic.Queue`1@netstandard System.Type@netstandard",
+        "expose:internal:'DefinitionOf(Type)' System.Type@netstandard",
+        "expose:internal:'ItemOf(Type)' System.Type@netstandard",
+        "expose:internal:'Request(Type)' System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'CloseOverAutoCloseTypes()' System.Void@netstandard",
+        "expose:internal:'CloseOverDeclaredMessages()' System.Void@netstandard",
+        "expose:internal:'RemoveClosedOpenDescriptors()' System.Void@netstandard",
+        "expose:internal:'StopIfAnOpenClassHasNoClosedType()' System.Void@netstandard",
+        "expose:internal:'Walk()' System.Void@netstandard",
+        "expose:internal:'types' Umpire.Kernels.AppTypes",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.IList`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.IO.FileNotFoundException@netstandard",
+        "use System.Int32@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.NotSupportedException@netstandard",
+        "use System.Reflection.Assembly@netstandard",
+        "use System.Reflection.AssemblyName@netstandard",
+        "use System.Reflection.ConstructorInfo@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Reflection.MethodBase@netstandard",
+        "use System.String@netstandard",
+        "use System.StringComparison@netstandard",
+        "use System.TypeLoadException@netstandard",
+        "use Umpire.Kernels.AutoRegistration",
+        "use Umpire.Kernels.MarkedTypes",
+        "use Umpire.Kernels.OpenDescriptors+ByReference",
+        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.OpenDescriptors+ByReference",
+      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.Collections.Generic.IEqualityComparer`1@netstandard<Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions>",
+        "expose:public:'Instance' Umpire.Kernels.OpenDescriptors+ByReference",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Runtime.CompilerServices.RuntimeHelpers@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.OpenDescriptors+DispatchShape",
+      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.OpenDescriptors+DispatchShape>",
+        "expose:public:'.ctor(Type,Type)' System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "expose:public:'Pattern' System.Type@netstandard",
+        "use Umpire.Kernels.OpenDescriptors+DispatchShape"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.OpenDescriptors+ServicePair",
+      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.OpenDescriptors+ServicePair>",
+        "expose:public:'.ctor(Type,Type)' System.Type@netstandard",
+        "expose:public:'Implementation' System.Type@netstandard",
+        "expose:public:'Service' System.Type@netstandard",
+        "use Umpire.Kernels.OpenDescriptors+ServicePair"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ScannedModules",
+      "paths": ["Kernel/Modules/ScannedModules.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.IModuleProvider",
+        "expose:public:'Modules(ModuleScan)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module Umpire.Kernels.ModuleScan"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ServicesStep",
+      "paths": ["Kernel/App/ServicesStep.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.ICompositionStep",
+        "expose:public:'.ctor(Action`2<IServiceCollection,AppTypes>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Action`2@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'Apply(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.UmpireConfigSettings",
+      "paths": ["Kernel/Modules/UmpireConfigSettings.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.ISettingsProvider",
+        "expose:public:'.ctor(UmpireConfig)' Umpire.Config.UmpireConfig@Umpire.Config",
+        "expose:public:'Get(Module)' Umpire.Kernels.Module",
+        "use Umpire.Config.UmpireConfigReads"
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.AutoCloseAttribute",
+      "paths": ["Kernel/Markers/AutoCloseAttribute.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Attribute@netstandard",
+        "expose:public:'.ctor(Type)' System.Type@netstandard",
+        "expose:public:'Type' System.Type@netstandard",
+        "attribute System.AttributeUsageAttribute@netstandard",
+        "use System.AttributeTargets@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.AutoRegisterAttribute",
+      "paths": ["Kernel/Markers/AutoRegisterAttribute.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Attribute@netstandard",
+        "expose:public:'.ctor(Lifetime)' Umpire.Markers.Lifetime",
+        "expose:public:'Lifetime' Umpire.Markers.Lifetime",
+        "attribute System.AttributeUsageAttribute@netstandard",
+        "use System.AttributeTargets@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.Lifetime",
+      "paths": ["Kernel/Markers/Lifetime.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Scoped' Umpire.Markers.Lifetime",
+        "expose:public:'Singleton' Umpire.Markers.Lifetime",
+        "expose:public:'Transient' Umpire.Markers.Lifetime"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Acceptance",
+      "paths": ["Kernel/Messages/Pipeline/Acceptance.cs"],
+      "tags": ["kind:enum", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Catch' Umpire.Messages.Handlers.Acceptance",
+        "expose:public:'Match' Umpire.Messages.Handlers.Acceptance",
+        "expose:public:'Refuse' Umpire.Messages.Handlers.Acceptance"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.AfterHook`1",
+      "paths": ["Kernel/Messages/Stages/AfterHook.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Handlers.IAfterCall",
+        "expose:internal:'HasNoOutcome(Envelope)' System.Boolean@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'IAfterCall.CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<TMessage>,IMessageResult)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'OutcomeOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.EnvelopeResults"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.AfterHook`2",
+      "paths": ["Kernel/Messages/Stages/AfterHook.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Messages.Handlers.AfterHook`1",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Handlers.IAfterCall",
+        "expose:internal:'HasNoOutcome(Envelope)' System.Boolean@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<TMessage>,IMessageResult)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<TMessage>,Result`1<TResponse>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'OutcomeOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.EnvelopeState@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.EnvelopeResults"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.BeforeHook`1",
+      "paths": ["Kernel/Messages/Stages/BeforeHook.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Handlers.IBeforeCall",
+        "expose:internal:'IBeforeCall.CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:public:'BeforeAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Bus",
+      "paths": ["Kernel/Messages/Bus/Bus.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'routed':'posts'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IDisposable@netstandard",
+        "implements Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:internal:'InOwnContext(Func`1<Task`1<TResult>>)' System.Func`1@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:internal:'OnContext(Func`1<Task`1<TResult>>)' System.Func`1@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:internal:'Post(SynchronizationContext,Func`1<Task`1<TResult>>)' System.Func`1@netstandard System.Threading.SynchronizationContext@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:internal:'RunPosted(Func`1<Task`1<TResult>>,TaskCompletionSource`1<TResult>)' System.Func`1@netstandard System.Threading.Tasks.TaskCompletionSource`1@netstandard System.Threading.Tasks.Task`1@netstandard System.Void@netstandard",
+        "expose:internal:'Join()' System.IDisposable@netstandard",
+        "expose:internal:'Services' System.IServiceProvider@netstandard",
+        "expose:public:'.ctor(IServiceProvider,Pipelines,ScopeContext)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.Pipelines Umpire.Messages.Handlers.ScopeContext",
+        "expose:internal:'PublishObject(Object,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'gate' System.Object@netstandard",
+        "expose:internal:'routed' System.Threading.Tasks.Task@netstandard",
+        "expose:internal:'CancelPosts()' System.Void@netstandard",
+        "expose:internal:'posts' Umpire.Messages.Handlers.PostedRun",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Exception@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.OperationCanceledException@netstandard",
+        "use System.Threading.Tasks.TaskContinuationOptions@netstandard",
+        "use System.Threading.Tasks.TaskCreationOptions@netstandard",
+        "use System.Threading.Tasks.TaskExtensions@netstandard",
+        "use System.Threading.Tasks.TaskScheduler@netstandard",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.ScopeRouter"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.BusSettings",
+      "paths": ["Kernel/Messages/Pipeline/BusSettings.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'ThrowStop':'DefaultPipeline':'WithoutDefaultPipeline'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Kernels.IDispatchClose",
+        "expose:internal:'WithoutDefaultPipeline' System.Boolean@netstandard",
+        "expose:public:'ClosedServices' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "expose:internal:'DefaultPipeline' Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'Fallback()' Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'ThrowStop' Umpire.Messages.Handlers.ThrowStop",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.CurrentEnvelope",
+      "paths": ["Kernel/Messages/Envelopes/CurrentEnvelope.cs"],
+      "tags": ["kind:class", "visibility:internal", "static", "mutable:members:'Value'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'current' System.Threading.AsyncLocal`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'Value' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.EnvelopeResults",
+      "paths": ["Kernel/Messages/Envelopes/EnvelopeResults.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'HasResponse(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'hasResponse' System.Boolean@netstandard System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard",
+        "expose:internal:'FaultCode' System.String@netstandard",
+        "expose:internal:'Done(Type)' System.Type@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'Failed(Type,Error)' System.Type@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'Failed(Type,Error,Envelope)' System.Type@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'Of(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'OfReactions(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "expose:internal:'OutcomeOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'Untyped(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "use System.Exception@netstandard",
+        "use System.Int64@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Contracts.EnvelopeState@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.FirstFault",
+      "paths": ["Kernel/Messages/Pipeline/FirstFault.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'first'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Add(Exception)' System.Exception@netstandard System.Void@netstandard",
+        "expose:internal:'first' System.Runtime.ExceptionServices.ExceptionDispatchInfo@netstandard",
+        "expose:internal:'ThrowIfAny()' System.Void@netstandard",
+        "expose:public:'.ctor(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandleCall`2",
+      "paths": ["Kernel/Messages/Pipeline/HandleCall.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Handlers.IHandleCall",
+        "expose:public:'CallAsync(Object,Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandleCalls",
+      "paths": ["Kernel/Messages/Pipeline/HandleCall.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'For(RouteHandler)' Umpire.Messages.Handlers.IHandleCall Umpire.Messages.Handlers.RouteHandler",
+        "use System.Activator@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Handlers.HandleCall`2",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.ReactionCall`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandledMessages",
+      "paths": ["Kernel/Messages/Pipeline/HandledMessages.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'known' System.Boolean@netstandard System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard",
+        "expose:public:'Contains(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'Open(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'handled' System.Collections.Generic.IReadOnlyList`1@netstandard System.Lazy`1@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(AppTypes)' Umpire.Kernels.AppTypes",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Handlers.MessageScan",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandlerKey",
+      "paths": ["Kernel/Messages/Pipeline/PipelineKeys.cs"],
+      "tags": ["kind:struct", "visibility:internal", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.HandlerKey>",
+        "expose:public:'.ctor(Type,Type)' System.Type@netstandard",
+        "expose:public:'Handler' System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "use Umpire.Messages.Handlers.HandlerKey"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandlerPlacement",
+      "paths": ["Kernel/Messages/Pipeline/HandlerPlacement.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Prefer(List`1<Pipeline>,Func`2<Pipeline,Boolean>)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'OwnerOf(Type,Type,IReadOnlyList`1<Pipeline>,Pipeline)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'Tie(Type,Type,List`1<Pipeline>,IReadOnlyList`1<Pipeline>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.InvalidOperationException@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline",
+        "use System.Char@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Acceptance",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.PipelineDefinition",
+        "use Umpire.Messages.Handlers.TypeText"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandlerSource",
+      "paths": ["Kernel/Messages/Pipeline/HandlerSource.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsEmpty' System.Boolean@netstandard",
+        "expose:internal:'matches' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'closed' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.List`1@netstandard System.Type@netstandard",
+        "expose:internal:'.ctor(IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'Closed' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'CloseFailures(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'For(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Match(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Nearest(IReadOnlyList`1<RouteHandler>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'NearestOf(IReadOnlyList`1<RouteHandler>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'TieOf(IReadOnlyList`1<RouteHandler>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'open' System.Collections.Generic.List`1@netstandard System.Type@netstandard",
+        "expose:internal:'Empty' Umpire.Messages.Handlers.HandlerSource",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.IAfterCall",
+      "paths": ["Kernel/Messages/Stages/IAfterCall.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "expose:public:'CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.IBeforeCall",
+      "paths": ["Kernel/Messages/Stages/IBeforeCall.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "expose:public:'CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.IHandleCall",
+      "paths": ["Kernel/Messages/Pipeline/HandleCall.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "expose:public:'CallAsync(Object,Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.IRunner",
+      "paths": ["Kernel/Messages/Runners/IRunner.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'RunAsync(Envelope,Func`2<Envelope,Task>)' System.Func`2@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.IValidation",
+      "paths": ["Kernel/Messages/Stages/IValidation.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "expose:public:'Validate(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.InlineRunner",
+      "paths": ["Kernel/Messages/Runners/InlineRunner.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Handlers.IRunner",
+        "expose:public:'RunAsync(Envelope,Func`2<Envelope,Task>)' System.Func`2@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.LocalRun",
+      "paths": ["Kernel/Messages/Pipeline/LocalRun.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.LocalRun>",
+        "expose:public:'.ctor(Pipeline,IReadOnlyList`1<RouteHandler>,RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Handlers' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Pipeline' Umpire.Messages.Handlers.Pipeline",
+        "expose:public:'Responder' Umpire.Messages.Handlers.RouteHandler",
+        "use Umpire.Messages.Handlers.LocalRun"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageCheckLevel",
+      "paths": ["Kernel/Messages/Bus/MessageCheckLevel.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Error' Umpire.Messages.Handlers.MessageCheckLevel",
+        "expose:public:'Info' Umpire.Messages.Handlers.MessageCheckLevel",
+        "expose:public:'Off' Umpire.Messages.Handlers.MessageCheckLevel",
+        "expose:public:'Warning' Umpire.Messages.Handlers.MessageCheckLevel"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageChecks",
+      "paths": ["Kernel/Messages/Bus/MessageChecks.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.MessageChecks>",
+        "implements Umpire.Config.IUmpireOptions@Umpire.Config",
+        "expose:public:'From(UmpireConfig)' Umpire.Config.UmpireConfig@Umpire.Config Umpire.Messages.Handlers.MessageChecks",
+        "expose:public:'NoHandler' Umpire.Messages.Handlers.MessageCheckLevel",
+        "expose:public:'OnlyDefault' Umpire.Messages.Handlers.MessageCheckLevel",
+        "use System.ArgumentNullException@netstandard",
+        "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.ConfigKeys@Umpire.Config",
+        "use Umpire.Config.UmpireConfigReads"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageRoute",
+      "paths": ["Kernel/Messages/Pipeline/MessageRoute.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'AfterHooks' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'BeforeHooks' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Validators' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Create' System.Func`5@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'CreateEnvelope(Object,Envelope,IServiceProvider,CancellationToken)' System.IServiceProvider@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'Typed(String,Type)' System.String@netstandard System.Type@netstandard",
+        "expose:internal:'.ctor(Type)' System.Type@netstandard",
+        "expose:internal:'Message' System.Type@netstandard",
+        "use System.Delegate@netstandard",
+        "use System.Reflection.BindingFlags@netstandard",
+        "use System.Reflection.MethodInfo@netstandard",
+        "use Umpire.Messages.Contracts.Envelope`1@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageScan",
+      "paths": ["Kernel/Messages/Pipeline/MessageScan.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'InModule(AppTypes,Type)' System.Boolean@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'Handlers(AppTypes)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'Messages(AppTypes)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Kernels.Module",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageStart",
+      "paths": ["Kernel/Messages/Bus/MessageStart.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Check(IServiceProvider)' System.IServiceProvider@netstandard System.Void@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Logging.ILogger@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.ILoggerFactory@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.LoggerExtensions@Microsoft.Extensions.Logging.Abstractions",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Environment@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.String@netstandard",
+        "use Umpire.Kernels.AppTypes",
+        "use Umpire.Messages.Handlers.MessageCheckLevel",
+        "use Umpire.Messages.Handlers.MessageChecks",
+        "use Umpire.Messages.Handlers.Pipelines"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageTypes",
+      "paths": ["Kernel/Messages/Pipeline/MessageTypes.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Applies(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'DerivesFrom(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsHandler(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsMessage(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsNarrower(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsReaction(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsResponder(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsResponderOf(RouteHandler)' System.Boolean@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Reaches(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'CloseFailures(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'Closed(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'Lineage(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'NearestFirst(IEnumerable`1<T>,Func`2<T,Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'NearestPerDefinition(IEnumerable`1<T>,Func`2<T,Type>,Func`2<T,Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'Narrowest(IReadOnlyList`1<T>,Func`2<T,Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'OfHandler(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'NotAHandler(Type)' System.InvalidOperationException@netstandard System.Type@netstandard",
+        "expose:internal:'CheckOpenHandler(Type)' System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'DefinitionOf(Type)' System.Type@netstandard",
+        "expose:internal:'HandlerContracts(Type)' System.Type@netstandard",
+        "expose:internal:'ResponseOf(Type)' System.Type@netstandard",
+        "expose:internal:'ResponseOfHandler(Type,Type)' System.Type@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
+        "use Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Utility.ClosedBase@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.OrphanBehaviours",
+      "paths": ["Kernel/Messages/Pipeline/OrphanBehaviours.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsAccepted(ServiceImplementation)' System.Boolean@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'Meets(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'BasesOf(PipelineDefinition)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'Found()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'Hooks()' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
+        "expose:internal:'KindsOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(AppTypes,IReadOnlyList`1<Pipeline>,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'HandlerText(Type,Type)' System.String@netstandard System.Type@netstandard",
+        "expose:internal:'HookText(ServiceImplementation)' System.String@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'KeepDefault' System.String@netstandard",
+        "expose:internal:'KindText(Type)' System.String@netstandard System.Type@netstandard",
+        "expose:internal:'Closed(Type,Type)' System.Type@netstandard",
+        "expose:internal:'DefaultBases' System.Type@netstandard",
+        "expose:internal:'KindOf(Type)' System.Type@netstandard",
+        "use System.Environment@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Handlers.Acceptance",
+        "use Umpire.Messages.Handlers.AfterHook`1",
+        "use Umpire.Messages.Handlers.BeforeHook`1",
+        "use Umpire.Messages.Handlers.IAfterCall",
+        "use Umpire.Messages.Handlers.IBeforeCall",
+        "use Umpire.Messages.Handlers.IValidation",
+        "use Umpire.Messages.Handlers.MessageScan",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.TypeText",
+        "use Umpire.Messages.Handlers.Validator`1",
+        "use Umpire.Utility.ClosedBase@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.OwnPlan",
+      "paths": ["Kernel/Messages/Pipeline/OwnPlan.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.OwnPlan>",
+        "expose:public:'.ctor(IReadOnlyList`1<RouteHandler>,RouteHandler,String,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Handlers' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'NoHandler' System.String@netstandard",
+        "expose:public:'Tie' System.String@netstandard",
+        "expose:public:'Responder' Umpire.Messages.Handlers.RouteHandler",
+        "use Umpire.Messages.Handlers.OwnPlan"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Pipeline",
+      "paths": ["Kernel/Messages/Pipeline/Pipeline.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'own'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'RunAsync(Envelope,IReadOnlyList`1<RouteHandler>,RouteHandler,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'calls' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard Umpire.Messages.Handlers.HandlerKey Umpire.Messages.Handlers.IHandleCall",
+        "expose:internal:'ownPlans' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.OwnPlan",
+        "expose:internal:'routes' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.MessageRoute",
+        "expose:internal:'scoped' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.ScopedRoute",
+        "expose:internal:'Accepted(IEnumerable`1<ServiceImplementation>,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'ClosedFor(ServiceImplementation,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'FoundFor(Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'HandlersDerivedFrom(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'NearestFirst(IEnumerable`1<ServiceImplementation>,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'Scanned()' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'Found(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'RunAsync(Object,IServiceProvider,CancellationToken,IReadOnlyList`1<RouteHandler>,RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'.ctor(PipelineDefinition,IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'CreateRunner(PipelineDefinition,IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.IRunner Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'Standalone(PipelineDefinition,IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'services' System.IServiceProvider@netstandard",
+        "expose:internal:'CallAsync(RouteHandler,Object,Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'CheckReaches(Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:internal:'RunOwnAsync(Object,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:public:'SendAsync(Object,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'SendAsync(IMessage,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "expose:internal:'Message' System.Type@netstandard",
+        "expose:internal:'MessageOf(ServiceImplementation)' System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "expose:internal:'OwnPlanOf(Type)' System.Type@netstandard Umpire.Messages.Handlers.OwnPlan",
+        "expose:internal:'Route(Type)' System.Type@netstandard Umpire.Messages.Handlers.MessageRoute",
+        "expose:internal:'RouteOf(Type)' System.Type@netstandard Umpire.Messages.Handlers.MessageRoute",
+        "expose:internal:'types' Umpire.Kernels.AppTypes",
+        "expose:internal:'ScopedOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopedRoute",
+        "expose:internal:'OwnHandlers()' Umpire.Messages.Handlers.HandlerSource",
+        "expose:internal:'own' Umpire.Messages.Handlers.HandlerSource",
+        "expose:internal:'runner' Umpire.Messages.Handlers.IRunner",
+        "expose:internal:'Definition' Umpire.Messages.Handlers.PipelineDefinition",
+        "use Microsoft.Extensions.DependencyInjection.ActivatorUtilities@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentException@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.Func`5@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.String@netstandard",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Acceptance",
+        "use Umpire.Messages.Handlers.BusSettings",
+        "use Umpire.Messages.Handlers.CurrentEnvelope",
+        "use Umpire.Messages.Handlers.EnvelopeResults",
+        "use Umpire.Messages.Handlers.HandleCalls",
+        "use Umpire.Messages.Handlers.IAfterCall",
+        "use Umpire.Messages.Handlers.IBeforeCall",
+        "use Umpire.Messages.Handlers.IValidation",
+        "use Umpire.Messages.Handlers.MessageScan",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.PipelineRun",
+        "use Umpire.Messages.Handlers.PublishPlan",
+        "use Umpire.Messages.Handlers.ThrowStop",
+        "use Umpire.Utility.ClosedBase@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineBuilder",
+      "paths": ["Kernel/Messages/Pipeline/PipelineBuilder.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "mutable:members:'runner':'acrossScopes':'priority':'triggerScope':'throwStop':'fromOriginal'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'acrossScopes' System.Boolean@netstandard",
+        "expose:internal:'fromOriginal' System.Boolean@netstandard",
+        "expose:public:'Filter(Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:internal:'filters' System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.PipelineFilter",
+        "expose:internal:'handlers' System.Collections.Generic.List`1@netstandard System.Type@netstandard",
+        "expose:public:'Build(IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'priority' System.Int32@netstandard",
+        "expose:public:'SetPriority(Int32)' System.Int32@netstandard Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:internal:'throwStop' System.Nullable`1@netstandard Umpire.Messages.Handlers.ThrowStop",
+        "expose:internal:'triggerScope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "expose:internal:'message' System.Type@netstandard",
+        "expose:internal:'runner' System.Type@netstandard",
+        "expose:public:'.ctor(Type)' System.Type@netstandard",
+        "expose:public:'Handlers(Type[])' System.Type@netstandard Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'Where(Type)' System.Type@netstandard Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'Scope(TriggerScope)' Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'AcrossScopes()' Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'FromOriginal()' Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'Runner()' Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'StopOnThrow(ThrowStop)' Umpire.Messages.Handlers.PipelineBuilder Umpire.Messages.Handlers.ThrowStop",
+        "expose:public:'Where()' Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:internal:'Definition()' Umpire.Messages.Handlers.PipelineDefinition",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.IReadOnlyList`1@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Handlers.AfterHook`1",
+        "use Umpire.Messages.Handlers.BeforeHook`1",
+        "use Umpire.Messages.Handlers.IRunner",
+        "use Umpire.Messages.Handlers.IValidation",
+        "use Umpire.Messages.Handlers.InlineRunner",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.Validator`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineBuilder`1",
+      "paths": ["Kernel/Messages/Pipeline/PipelineBuilder.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Messages.Handlers.PipelineBuilder"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineDefinition",
+      "paths": ["Kernel/Messages/Pipeline/PipelineDefinition.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PipelineDefinition>",
+        "implements Umpire.Kernels.IDispatchClose",
+        "expose:internal:'IsListed(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'Routes(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'SameTargetAs(PipelineDefinition)' System.Boolean@netstandard Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'Takes(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'AcrossScopes' System.Boolean@netstandard",
+        "expose:public:'FromOriginal' System.Boolean@netstandard",
+        "expose:public:'Removed' System.Boolean@netstandard",
+        "expose:internal:'Bases(IEnumerable`1<PipelineFilter>)' System.Collections.Generic.HashSet`1@netstandard System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Handlers.PipelineFilter",
+        "expose:internal:'HandlerBases' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(Type,IReadOnlyList`1<PipelineFilter>,IReadOnlyList`1<Type>,IReadOnlyList`1<Type>,IReadOnlyList`1<Type>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.PipelineFilter",
+        "expose:public:'ClosedServices' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Filters' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.PipelineFilter",
+        "expose:public:'Handlers' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'HookBases' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'ValidatorBases' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'ThrowStop' System.Nullable`1@netstandard Umpire.Messages.Handlers.ThrowStop",
+        "expose:public:'TriggerScope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "expose:internal:'FilterText' System.String@netstandard",
+        "expose:internal:'Accepts(Type,Type)' System.Type@netstandard Umpire.Messages.Handlers.Acceptance",
+        "expose:public:'Message' System.Type@netstandard",
+        "expose:public:'Runner' System.Type@netstandard",
+        "expose:internal:'Default()' Umpire.Messages.Handlers.PipelineDefinition",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.AfterHook`1",
+        "use Umpire.Messages.Handlers.BeforeHook`1",
+        "use Umpire.Messages.Handlers.InlineRunner",
+        "use Umpire.Messages.Handlers.Validator`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineFilter",
+      "paths": ["Kernel/Messages/Pipeline/PipelineFilter.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PipelineFilter>",
+        "expose:internal:'AppliesTo(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'IsBaseOf(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(Type,Type,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:public:'Test' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'Of(IEnumerable`1<PipelineFilter>,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.Acceptance Umpire.Messages.Handlers.PipelineFilter",
+        "expose:internal:'BehaviourKinds' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'MaxParameters(Type)' System.Int32@netstandard System.Type@netstandard",
+        "expose:internal:'ShapeText(Type)' System.String@netstandard System.Type@netstandard",
+        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'CheckBase(Type,Type)' System.Type@netstandard",
+        "expose:internal:'CheckKind(Type)' System.Type@netstandard",
+        "expose:public:'Base' System.Type@netstandard",
+        "expose:public:'Kind' System.Type@netstandard",
+        "use System.ArgumentException@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.IAfterCall",
+        "use Umpire.Messages.Handlers.IBeforeCall",
+        "use Umpire.Messages.Handlers.IValidation",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.TypeText"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineRun",
+      "paths": ["Kernel/Messages/Pipeline/PipelineRun.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'threwInLocalRun':'responded'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Accept(Envelope,IMessageResult,Boolean)' System.Boolean@netstandard System.Void@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'BeforeAsync(IEnumerable`1<IBeforeCall>,Envelope)' System.Boolean@netstandard System.Collections.Generic.IEnumerable`1@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.IBeforeCall",
+        "expose:internal:'Passes(IEnumerable`1<IValidation>,Envelope)' System.Boolean@netstandard System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.IValidation",
+        "expose:internal:'ThrowsToCaller(PlacedHandler)' System.Boolean@netstandard Umpire.Messages.Handlers.PlacedHandler",
+        "expose:internal:'responded' System.Boolean@netstandard",
+        "expose:internal:'threwInLocalRun' System.Boolean@netstandard",
+        "expose:public:'.ctor(Pipeline,IReadOnlyList`1<RouteHandler>,RouteHandler,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'ByPriority(Envelope)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.PlacedHandler",
+        "expose:internal:'EachAfterAsync(IEnumerable`1<IAfterCall>,Envelope,FirstFault)' System.Collections.Generic.IEnumerable`1@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.FirstFault Umpire.Messages.Handlers.IAfterCall",
+        "expose:internal:'NoHandlerCode' System.String@netstandard",
+        "expose:internal:'ExecuteAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'UntilHandledAsync(Envelope,RunBehaviours,RunBehaviours,FirstFault)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.FirstFault Umpire.Messages.Handlers.RunBehaviours",
+        "expose:internal:'AroundAsync(PlacedHandler,Envelope,RunBehaviours,FirstFault)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.FirstFault Umpire.Messages.Handlers.PlacedHandler Umpire.Messages.Handlers.RunBehaviours",
+        "expose:internal:'HandleAsync(Envelope,RunBehaviours,FirstFault)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.FirstFault Umpire.Messages.Handlers.RunBehaviours",
+        "expose:internal:'OneOfManyAsync(PlacedHandler,Envelope)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.PlacedHandler",
+        "expose:internal:'throwStop' Umpire.Messages.Handlers.ThrowStop",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.OperationCanceledException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Threading.CancellationToken@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Contracts.EnvelopeStage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.EnvelopeState@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.CurrentEnvelope",
+        "use Umpire.Messages.Handlers.EnvelopeResults",
+        "use Umpire.Messages.Handlers.PipelineDefinition",
+        "use Umpire.Messages.Handlers.ScopeLists",
+        "use Umpire.Messages.Handlers.ScopedRoute"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions",
+      "paths": ["Kernel/Messages/Pipeline/PipelineServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'SettingsOf(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Messages.Handlers.BusSettings",
+        "expose:public:'AddBus(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddDefaultPipeline(IServiceCollection,PipelineBuilder)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'AddPipeline(IServiceCollection,PipelineBuilder)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Messages.Handlers.PipelineBuilder",
+        "expose:public:'StopOnThrow(IServiceCollection,ThrowStop)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Messages.Handlers.ThrowStop",
+        "expose:public:'WithoutDefaultPipeline(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentException@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.IServiceProvider@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Bus",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.PipelineDefinition",
+        "use Umpire.Messages.Handlers.Pipelines",
+        "use Umpire.Messages.Handlers.ScopeContext"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Pipelines",
+      "paths": ["Kernel/Messages/Pipeline/Pipelines.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'CheckStart(MessageChecks,Action`2<MessageCheckLevel,String>)' System.Action`2@netstandard System.String@netstandard System.Void@netstandard Umpire.Messages.Handlers.MessageCheckLevel Umpire.Messages.Handlers.MessageChecks",
+        "expose:internal:'PlanErrors(List`1<Type>,MessageChecks,Action`2<MessageCheckLevel,String>)' System.Action`2@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.MessageCheckLevel Umpire.Messages.Handlers.MessageChecks",
+        "expose:internal:'creators' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Func`5@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Type@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'eachPublish' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'owners' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.HandlerKey Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'plans' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Messages.Handlers.PublishPlan",
+        "expose:internal:'untypedRuns' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Func`4@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard System.Type@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'.ctor(IServiceProvider,IEnumerable`1<PipelineDefinition>,BusSettings)' System.Collections.Generic.IEnumerable`1@netstandard System.IServiceProvider@netstandard Umpire.Messages.Handlers.BusSettings Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'EachPublishOf(IReadOnlyList`1<LocalRun>,Envelope)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.LocalRun Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'OwnersOf(RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'RunEachAsync(IReadOnlyList`1<LocalRun>,PublishRun,Bus)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Handlers.Bus Umpire.Messages.Handlers.LocalRun Umpire.Messages.Handlers.PublishRun",
+        "expose:internal:'pipelines' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'ShapeErrors(AppTypes,List`1<Type>)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'ThrowIfAny(List`1<String>)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Void@netstandard",
+        "expose:internal:'UntypedRun(Type)' System.Func`4@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard System.Type@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'root' System.IServiceProvider@netstandard",
+        "expose:internal:'PublishObjectAsync(Object,Bus,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'RunPublishAsync(Object,Bus,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Handlers.Bus Umpire.Messages.Handlers.PublishRun",
+        "expose:internal:'UntypedAsync(Object,Bus,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'UntypedReactionsAsync(Object,Bus,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'untyped' System.Reflection.MethodInfo@netstandard",
+        "expose:internal:'PublishAsync(IMessage,Bus,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'PublishAsync(IMessage`1<TResponse>,Bus,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'WithoutResponseAsync(IMessage,Bus,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:internal:'WithNoValueAsync(Task`1<IMessageResult>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "expose:internal:'PlanOf(Type)' System.Type@netstandard Umpire.Messages.Handlers.PublishPlan",
+        "expose:internal:'Settle(PublishRun)' System.Void@netstandard Umpire.Messages.Handlers.PublishRun",
+        "expose:internal:'Untyped(PublishRun)' Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Messages.Handlers.PublishRun",
+        "expose:internal:'Typed(PublishRun)' Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Handlers.PublishRun",
+        "expose:internal:'settings' Umpire.Messages.Handlers.BusSettings",
+        "expose:internal:'appTypes' Umpire.Messages.Handlers.HandlerSource",
+        "expose:internal:'fallback' Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'WithBusDefaults(PipelineDefinition)' Umpire.Messages.Handlers.PipelineDefinition",
+        "expose:internal:'Router' Umpire.Messages.Handlers.ScopeRouter",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.Logging.Abstractions.NullLogger@Microsoft.Extensions.Logging.Abstractions",
+        "use Microsoft.Extensions.Logging.ILoggerFactory@Microsoft.Extensions.Logging.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Boolean@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Environment@netstandard",
+        "use System.Exception@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.BindingFlags@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Contracts.EnvelopeStage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.EnvelopeState@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelopeResult@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.CurrentEnvelope",
+        "use Umpire.Messages.Handlers.EnvelopeResults",
+        "use Umpire.Messages.Handlers.FirstFault",
+        "use Umpire.Messages.Handlers.HandlerPlacement",
+        "use Umpire.Messages.Handlers.IAfterCall",
+        "use Umpire.Messages.Handlers.MessageRoute",
+        "use Umpire.Messages.Handlers.MessageScan",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.OrphanBehaviours",
+        "use Umpire.Messages.Handlers.PipelineRun",
+        "use Umpire.Messages.Handlers.RunBehaviours",
+        "use Umpire.Messages.Handlers.ScopeRun",
+        "use Umpire.Messages.Handlers.ScopedRoute"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PlacedHandler",
+      "paths": ["Kernel/Messages/Pipeline/PlacedHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PlacedHandler>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(RouteHandler,IHandler,Exception)' System.Exception@netstandard Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Failure' System.Exception@netstandard",
+        "expose:internal:'Of(RouteHandler,Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.PlacedHandler Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Resolved' Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "expose:public:'Instance' Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "expose:public:'Route' Umpire.Messages.Handlers.RouteHandler",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.RunBehaviours"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PostedRun",
+      "paths": ["Kernel/Messages/Bus/PostedRun.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'claimed'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'.ctor(Action)' System.Action@netstandard",
+        "expose:internal:'Claim()' System.Boolean@netstandard",
+        "expose:internal:'claimed' System.Int32@netstandard",
+        "expose:internal:'Cancel()' System.Void@netstandard",
+        "use System.Threading.Interlocked@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PublishPlan",
+      "paths": ["Kernel/Messages/Pipeline/PublishPlan.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'.ctor(IReadOnlyList`1<LocalRun>,String,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Messages.Handlers.LocalRun",
+        "expose:internal:'Chosen(Type,IReadOnlyList`1<RouteHandler>,String&)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'IndexOf(IReadOnlyList`1<Pipeline>,Pipeline)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'NoHandlerText(Type,IReadOnlyList`1<RouteHandler>,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'NoPipelineText(Type,IReadOnlyList`1<RouteHandler>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Of(Type,IReadOnlyList`1<RouteHandler>,IReadOnlyList`1<String>,Func`2<RouteHandler,Pipeline>,IReadOnlyList`1<Pipeline>,Pipeline)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.PublishPlan Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'ResponderOf(Type,IReadOnlyList`1<RouteHandler>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:internal:'Runs' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.LocalRun",
+        "expose:internal:'NoHandler' System.String@netstandard",
+        "expose:internal:'Tie' System.String@netstandard",
+        "use System.Boolean@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Messages.Handlers.HandlerSource",
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.PipelineDefinition",
+        "use Umpire.Messages.Handlers.PublishPlan+Placement",
+        "use Umpire.Messages.Handlers.TypeText"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PublishPlan+Placement",
+      "paths": ["Kernel/Messages/Pipeline/PublishPlan.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PublishPlan+Placement>",
+        "expose:public:'.ctor(Pipeline,RouteHandler)' Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Pipeline' Umpire.Messages.Handlers.Pipeline",
+        "expose:public:'Handler' Umpire.Messages.Handlers.RouteHandler",
+        "use Umpire.Messages.Handlers.PublishPlan+Placement"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.PublishRun",
+      "paths": ["Kernel/Messages/Pipeline/PublishRun.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'Response':'FirstError':'OfResponder'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'OfResponder' System.Boolean@netstandard",
+        "expose:internal:'Responded(IMessageResult,Boolean)' System.Boolean@netstandard System.Void@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'Fail(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Envelope' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "expose:internal:'FirstError' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Response' Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ReactionCall`1",
+      "paths": ["Kernel/Messages/Pipeline/HandleCall.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Handlers.IHandleCall",
+        "expose:public:'CallAsync(Object,Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.RouteHandler",
+      "paths": ["Kernel/Messages/Pipeline/RouteHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.RouteHandler>",
+        "expose:public:'.ctor(Type,Type)' System.Type@netstandard",
+        "expose:public:'Handler' System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "use Umpire.Messages.Handlers.RouteHandler"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.RunBehaviours",
+      "paths": ["Kernel/Messages/Pipeline/RunBehaviours.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Of(ScopeLists,Envelope,Action`1<IReadOnlyList`1<IAfterCall>>)' System.Action`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.IAfterCall Umpire.Messages.Handlers.RunBehaviours Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'HighestFirst(IEnumerable`1<T>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.List`1@netstandard",
+        "expose:internal:'AfterHooks' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.IAfterCall",
+        "expose:internal:'BeforeHooks' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.IBeforeCall",
+        "expose:internal:'Make(IReadOnlyList`1<ScopedType>,Envelope)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopedType",
+        "expose:internal:'Validators' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.IValidation",
+        "expose:internal:'.ctor(List`1<IValidation>,List`1<IBeforeCall>,List`1<IAfterCall>)' System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.IAfterCall Umpire.Messages.Handlers.IBeforeCall Umpire.Messages.Handlers.IValidation",
+        "expose:internal:'Resolve(Type,Envelope)' System.Type@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Microsoft.Extensions.DependencyInjection.ActivatorUtilities@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeContext",
+      "paths": ["Kernel/Messages/Bus/ScopeContext.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Context'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Context' System.Threading.SynchronizationContext@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeLists",
+      "paths": ["Kernel/Messages/Pipeline/ScopeLists.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.ScopeLists>",
+        "expose:internal:'Append(IReadOnlyList`1<ScopedType>,IReadOnlyList`1<ScopedType>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:internal:'Union(IReadOnlyList`1<ScopedType>,IReadOnlyList`1<ScopedType>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:public:'.ctor(IReadOnlyList`1<ScopedType>,IReadOnlyList`1<ScopedType>,IReadOnlyList`1<ScopedType>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:public:'AfterHooks' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:public:'BeforeHooks' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:public:'Validators' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.ScopedType",
+        "expose:internal:'And(ScopeLists)' Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'None' Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'Then(ScopeLists)' Umpire.Messages.Handlers.ScopeLists",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Handlers.MessageTypes"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeRouter",
+      "paths": ["Kernel/Messages/Bus/ScopeRouter.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'joined'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'.ctor(ILogger)' Microsoft.Extensions.Logging.ILogger@Microsoft.Extensions.Logging.Abstractions",
+        "expose:internal:'Join(Bus)' System.IDisposable@netstandard Umpire.Messages.Handlers.Bus",
+        "expose:internal:'gate' System.Object@netstandard",
+        "expose:internal:'RunInAsync(ScopeRun,Bus)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Handlers.Bus Umpire.Messages.Handlers.ScopeRun",
+        "expose:internal:'Leave(Bus)' System.Void@netstandard Umpire.Messages.Handlers.Bus",
+        "expose:internal:'Route(ScopeRun,Bus)' System.Void@netstandard Umpire.Messages.Handlers.Bus Umpire.Messages.Handlers.ScopeRun",
+        "expose:internal:'joined' Umpire.Messages.Handlers.Bus",
+        "use Microsoft.Extensions.Logging.LoggerExtensions@Microsoft.Extensions.Logging.Abstractions",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.ObjectDisposedException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
+        "use System.String@netstandard",
+        "use System.Threading.Tasks.Task`1@netstandard",
+        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Unsubscribe"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeRouting",
+      "paths": ["Kernel/Messages/Bus/ScopeRouting.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'JoinRouter(IServiceProvider)' System.IDisposable@netstandard System.IServiceProvider@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use Umpire.Messages.Handlers.Bus",
+        "use Umpire.Messages.Handlers.Unsubscribe"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeRun",
+      "paths": ["Kernel/Messages/Bus/ScopeRun.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.ScopeRun>",
+        "expose:public:'.ctor(Pipeline,Object,IReadOnlyList`1<RouteHandler>,RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Object@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Handlers' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.RouteHandler",
+        "expose:public:'Message' System.Object@netstandard",
+        "expose:internal:'RunInAsync(Bus)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
+        "expose:public:'Pipeline' Umpire.Messages.Handlers.Pipeline",
+        "expose:public:'Responder' Umpire.Messages.Handlers.RouteHandler",
+        "use System.Threading.CancellationToken@netstandard",
+        "use Umpire.Messages.Handlers.ScopeRun"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopedRoute",
+      "paths": ["Kernel/Messages/Pipeline/ScopedRoute.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'.ctor(Dictionary`2<TriggerScope,ScopeLists>,Boolean)' System.Boolean@netstandard System.Collections.Generic.Dictionary`2@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'Complete' System.Boolean@netstandard",
+        "expose:internal:'ProbeOf(Type,Envelope,Nullable`1<TriggerScope>,Boolean&)' System.Boolean@netstandard System.Nullable`1@netstandard System.Type@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopedRoute+Probe",
+        "expose:internal:'At(IReadOnlyList`1<Type>,Dictionary`2<Type,ScopedRoute+Probe>,TriggerScope)' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.Type@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopedRoute+Probe Umpire.Messages.Handlers.ScopedType",
+        "expose:internal:'lists' System.Collections.Generic.Dictionary`2@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'MessageOf(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Of(MessageRoute,PipelineDefinition,Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.MessageRoute Umpire.Messages.Handlers.PipelineDefinition Umpire.Messages.Handlers.ScopedRoute",
+        "expose:internal:'At(TriggerScope)' Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopeLists",
+        "expose:internal:'AloneWide' Umpire.Messages.Handlers.ScopeLists",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Enum@netstandard",
+        "use System.Int32@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.RunBehaviours",
+        "use Umpire.Utility.ClosedBase@Umpire.Types"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopedRoute+Probe",
+      "paths": ["Kernel/Messages/Pipeline/ScopedRoute.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.ScopedRoute+Probe>",
+        "expose:public:'.ctor(TriggerScope,Int32,Type)' System.Int32@netstandard System.Type@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "expose:public:'Scope' Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.ScopedRoute+Probe"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopedType",
+      "paths": ["Kernel/Messages/Pipeline/ScopeLists.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.ScopedType>",
+        "expose:public:'.ctor(Type,Int32,Type)' System.Int32@netstandard System.Type@netstandard",
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
+        "expose:public:'Type' System.Type@netstandard",
+        "use Umpire.Messages.Handlers.ScopedType"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ThrowStop",
+      "paths": ["Kernel/Messages/Pipeline/ThrowStop.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Handler' Umpire.Messages.Handlers.ThrowStop",
+        "expose:public:'LocalRun' Umpire.Messages.Handlers.ThrowStop",
+        "expose:public:'Publish' Umpire.Messages.Handlers.ThrowStop"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.TypeText",
+      "paths": ["Kernel/Messages/Pipeline/TypeText.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Of(Type)' System.String@netstandard System.Type@netstandard",
+        "use System.Array@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Unsubscribe",
+      "paths": ["Kernel/Messages/Bus/Unsubscribe.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'remove'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IDisposable@netstandard",
+        "expose:internal:'remove' System.Action@netstandard",
+        "expose:public:'.ctor(Action)' System.Action@netstandard",
+        "use System.Threading.Interlocked@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Validator`1",
+      "paths": ["Kernel/Messages/Stages/Validator.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Handlers.IValidation",
+        "expose:internal:'IValidation.Validate(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:public:'Validate(IEnvelope`1<TMessage>)' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter",
+      "paths": ["Kernel/Serialization/Converter.cs"],
+      "tags": ["kind:class", "visibility:internal", "abstract"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Make(Type,SerializerContext)' System.Object@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:internal:'NodeOf(Object,JsonSerializerOptions)' System.Object@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:internal:'Base' System.Type@netstandard",
+        "expose:internal:'TypeOf(SerializerContext)' System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.ConverterBridge",
+      "paths": ["Kernel/Serialization/ConverterBridge.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'outer'"],
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverterFactory@System.Text.Json",
+        "expose:public:'CanConvert(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'optionsOf' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Type@netstandard",
+        "expose:internal:'Except(Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Type@netstandard",
+        "expose:internal:'OptionsFor(Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Type@netstandard",
+        "expose:internal:'outer' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'CreateConverter(Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Serialization.JsonConverter@System.Text.Json System.Type@netstandard",
+        "expose:public:'.ctor(Serializer,ConverterBridge,Type)' System.Type@netstandard Umpire.Serialization.ConverterBridge Umpire.Serialization.Serializer",
+        "expose:internal:'Root' Umpire.Serialization.ConverterBridge",
+        "expose:internal:'Serializer' Umpire.Serialization.Serializer",
+        "use System.Activator@netstandard",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.IList`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Serialization.ConverterBridge+Field`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.ConverterBridge+Field`1",
+      "paths": ["Kernel/Serialization/ConverterBridge.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
+        "expose:public:'Read(Utf8JsonReader&,Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonReader@System.Text.Json System.Type@netstandard",
+        "expose:public:'Write(Utf8JsonWriter,T,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonWriter@System.Text.Json System.Void@netstandard",
+        "expose:public:'.ctor(Serializer)' Umpire.Serialization.Serializer",
+        "use System.Object@netstandard",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Serialization.Converter",
+        "use Umpire.Serialization.ConverterBridge",
+        "use Umpire.Serialization.JsonFormat",
+        "use Umpire.Serialization.SerializerContext"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter`1",
+      "paths": ["Kernel/Serialization/Converter.cs"],
+      "tags": ["kind:class", "visibility:internal"],
+      "relations": [
+        "base Umpire.Serialization.Converter",
+        "expose:internal:'keyed' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Serialization.Converter`1+KeyedType",
+        "expose:public:'Candidates(SerializerContext)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Serialization.SerializerContext",
+        "expose:internal:'KeysOf(SerializerContext)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Serialization.Converter`1+KeyedType Umpire.Serialization.SerializerContext",
+        "expose:internal:'Make(Type,SerializerContext)' System.Object@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:internal:'NodeOf(Object,JsonSerializerOptions)' System.Object@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'ToNode(TBase,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'Bind(Type,JsonNode,SerializerContext)' System.Text.Json.Nodes.JsonNode@System.Text.Json System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:public:'GetValues(Type,SerializerContext)' System.Text.Json.Nodes.JsonNode@System.Text.Json System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:internal:'Base' System.Type@netstandard",
+        "expose:internal:'Find(SerializerContext)' System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:internal:'TypeOf(SerializerContext)' System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "expose:public:'GetType(SerializerContext)' System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.SerializerContext",
+        "use System.ArgumentException@netstandard",
+        "use System.Boolean@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.Func`2@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use System.StringComparison@netstandard",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.JsonSerializer@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonConverter@System.Text.Json",
+        "use Umpire.Kernels.AppTypes",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Serialization.IFormat",
+        "use Umpire.Serialization.SerializerErrors",
+        "use Umpire.Serialization.SerializerJson",
+        "use Umpire.Serialization.TypeKeys"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter`1+KeyedType",
+      "paths": ["Kernel/Serialization/Converter.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Serialization.Converter`1+KeyedType>",
+        "expose:public:'.ctor(String,Type)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'Key' System.String@netstandard",
+        "expose:public:'Type' System.Type@netstandard",
+        "use Umpire.Serialization.Converter`1+KeyedType"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.IFormat",
+      "paths": ["Kernel/Serialization/IFormat.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "expose:public:'Read(Object)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'Write(JsonNode)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'ReadOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'WriteOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.ISerializer",
+      "paths": ["Kernel/Serialization/ISerializer.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "expose:public:'Find(String,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'From(Object,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Object@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'To(T)' System.Object@netstandard",
+        "use Umpire.Serialization.IFormat"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.JsonFormat",
+      "paths": ["Kernel/Serialization/JsonFormat.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Serialization.IFormat",
+        "expose:public:'Read(Object)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'Write(JsonNode)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:internal:'CarriageReturn' System.String@netstandard",
+        "expose:internal:'LineFeed' System.String@netstandard",
+        "expose:public:'.ctor(JsonSerializerOptions,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'ReadOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'WriteOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "use System.ArgumentException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
+        "use Umpire.Serialization.SerializerJson"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.RequestConverter",
+      "paths": ["Kernel/Serialization/RequestConverter.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Serialization.Converter`1<Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts>",
+        "expose:public:'Candidates(SerializerContext)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Serialization.SerializerContext",
+        "expose:public:'.ctor(HandledMessages)' Umpire.Messages.Handlers.HandledMessages",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Serialized",
+      "paths": ["Kernel/Serialization/Serialized.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Serialization.Serialized>",
+        "expose:public:'.ctor(String,Object)' System.Object@netstandard System.String@netstandard",
+        "expose:public:'Content' System.Object@netstandard",
+        "expose:public:'Key' System.String@netstandard",
+        "use Umpire.Serialization.Serialized"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Serializer",
+      "paths": ["Kernel/Serialization/Serializer.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Serialization.ISerializer",
+        "expose:public:'Find(String,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'From(Object,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Object@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'byType' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Type@netstandard Umpire.Serialization.Converter",
+        "expose:public:'.ctor(AppTypes,IEnumerable`1<Converter>,IEnumerable`1<IFormat>)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Kernels.AppTypes Umpire.Serialization.Converter Umpire.Serialization.IFormat",
+        "expose:internal:'converters' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Serialization.Converter",
+        "expose:internal:'formats' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Serialization.IFormat",
+        "expose:public:'To(T)' System.Object@netstandard",
+        "expose:internal:'Choose(Type)' System.Type@netstandard Umpire.Serialization.Converter",
+        "expose:internal:'ConverterOf(Type)' System.Type@netstandard Umpire.Serialization.Converter",
+        "expose:internal:'CustomOf(Type)' System.Type@netstandard Umpire.Serialization.Converter",
+        "expose:internal:'Types' Umpire.Kernels.AppTypes",
+        "expose:internal:'Format()' Umpire.Serialization.IFormat",
+        "use System.Activator@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Text.Json.JsonSerializer@System.Text.Json",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Serialization.Converter`1",
+        "use Umpire.Serialization.JsonFormat",
+        "use Umpire.Serialization.Serialized",
+        "use Umpire.Serialization.SerializerContext"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerContext",
+      "paths": ["Kernel/Serialization/SerializerContext.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'Key':'Content':'Accepts'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Accepts' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:public:'Content' System.Object@netstandard",
+        "expose:public:'Key' System.String@netstandard",
+        "expose:public:'.ctor(Type,AppTypes,IFormat)' System.Type@netstandard Umpire.Kernels.AppTypes Umpire.Serialization.IFormat",
+        "expose:public:'Base' System.Type@netstandard",
+        "expose:public:'Types' Umpire.Kernels.AppTypes",
+        "expose:public:'Format' Umpire.Serialization.IFormat"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerErrors",
+      "paths": ["Kernel/Serialization/SerializerErrors.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Ambiguous(Type,String,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:public:'NotFound(Type,String,IEnumerable`1<String>)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'CodeOf(Type,String)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'NotValid(String)' System.String@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparer@netstandard",
+        "use Umpire.Serialization.TypeKeys",
+        "use Umpire.Utility.KebabCase"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerFormats",
+      "paths": ["Kernel/Serialization/SerializerFormats.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'FromJson(ISerializer,Object,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Object@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.ISerializer",
+        "expose:public:'FromToml(ISerializer,Object)' System.Object@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.ISerializer",
+        "expose:public:'ToJson(ISerializer,T)' System.String@netstandard Umpire.Serialization.ISerializer",
+        "use Umpire.Serialization.JsonFormat",
+        "use Umpire.Serialization.TomlFormat"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson",
+      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsStrict(JsonSerializerOptions)' System.Boolean@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'Bind(Type,JsonNode,JsonSerializerOptions)' System.Object@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Nodes.JsonNode@System.Text.Json System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'MissingValue(Type,JsonObject)' System.String@netstandard System.Text.Json.Nodes.JsonObject@System.Text.Json System.Type@netstandard",
+        "expose:public:'Options' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'WriteOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "use System.ArgumentException@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
+        "use System.Exception@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.NotSupportedException@netstandard",
+        "use System.Reflection.ConstructorInfo@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Reflection.MethodBase@netstandard",
+        "use System.Reflection.ParameterInfo@netstandard",
+        "use System.Reflection.TargetInvocationException@netstandard",
+        "use System.StringComparison@netstandard",
+        "use System.Text.Encodings.Web.JavaScriptEncoder@System.Text.Encodings.Web",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.JsonNamingPolicy@System.Text.Json",
+        "use System.Text.Json.JsonSerializer@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonConverter@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonIgnoreCondition@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonNumberHandling@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonStringEnumConverter@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonUnmappedMemberHandling@System.Text.Json",
+        "use Umpire.Serialization.ConverterBridge",
+        "use Umpire.Serialization.SerializerErrors",
+        "use Umpire.Serialization.SerializerJson+NameEnumConverter",
+        "use Umpire.Serialization.SerializerJson+TextBoolConverter"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+NameEnumConverter",
+      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverterFactory@System.Text.Json",
+        "expose:public:'CanConvert(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'CreateConverter(Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Serialization.JsonConverter@System.Text.Json System.Type@netstandard",
+        "expose:internal:'names' System.Text.Json.Serialization.JsonStringEnumConverter@System.Text.Json",
+        "use System.Activator@netstandard",
+        "use Umpire.Serialization.SerializerJson+OneName`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+OneName`1",
+      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
+        "expose:internal:'flags' System.Boolean@netstandard",
+        "expose:public:'Read(Utf8JsonReader&,Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonReader@System.Text.Json System.Type@netstandard",
+        "expose:public:'Write(Utf8JsonWriter,T,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonWriter@System.Text.Json System.Void@netstandard",
+        "expose:public:'.ctor(JsonConverter)' System.Text.Json.Serialization.JsonConverter@System.Text.Json",
+        "expose:internal:'names' System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
+        "use System.Char@netstandard",
+        "use System.Enum@netstandard",
+        "use System.FlagsAttribute@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.String@netstandard",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.JsonTokenType@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+TextBoolConverter",
+      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json<System.Boolean@netstandard>",
+        "expose:public:'Read(Utf8JsonReader&,Type,JsonSerializerOptions)' System.Boolean@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonReader@System.Text.Json System.Type@netstandard",
+        "expose:public:'Write(Utf8JsonWriter,Boolean,JsonSerializerOptions)' System.Boolean@netstandard System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonWriter@System.Text.Json System.Void@netstandard",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.JsonTokenType@System.Text.Json"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerServiceCollectionExtensions",
+      "paths": ["Kernel/Serialization/SerializerServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'AddSerializer(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Kernels.AppTypes",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Handlers.HandledMessages",
+        "use Umpire.Serialization.Converter",
+        "use Umpire.Serialization.IFormat",
+        "use Umpire.Serialization.ISerializer",
+        "use Umpire.Serialization.JsonFormat",
+        "use Umpire.Serialization.RequestConverter",
+        "use Umpire.Serialization.Serializer"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.TomlFormat",
+      "paths": ["Kernel/Serialization/TomlFormat.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Serialization.IFormat",
+        "expose:internal:'Node(Object)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'Read(Object)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:public:'Write(JsonNode)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "expose:internal:'Source' System.String@netstandard",
+        "expose:public:'.ctor(JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'Options' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'ReadOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'Sections' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:public:'WriteOptions' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "use System.ArgumentException@netstandard",
+        "use System.Boolean@netstandard",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Double@netstandard",
+        "use System.Globalization.CultureInfo@netstandard",
+        "use System.Int64@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.NotSupportedException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Text.Json.JsonNamingPolicy@System.Text.Json",
+        "use System.Text.Json.Nodes.JsonArray@System.Text.Json",
+        "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonNumberHandling@System.Text.Json",
+        "use Umpire.Config.ConfigFloat@Umpire.Config",
+        "use Umpire.Config.ConfigTable@Umpire.Config",
+        "use Umpire.Config.TomlReader@Umpire.Config",
+        "use Umpire.Serialization.SerializerJson"
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.TypeKeys",
+      "paths": ["Kernel/Serialization/TypeKeys.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Of(Type,Type,AppTypes)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'Statics' System.Reflection.BindingFlags@netstandard",
+        "expose:internal:'GroupMember' System.String@netstandard",
+        "expose:internal:'NameMember' System.String@netstandard",
+        "expose:internal:'StaticText(Type,String)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'BaseNameOf(Type)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'GroupOf(Type,AppTypes)' System.String@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:public:'NameOf(Type,Type)' System.String@netstandard System.Type@netstandard",
+        "use System.Char@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Reflection.PropertyInfo@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Kernels.Module",
+        "use Umpire.Utility.KebabCase"
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.KebabCase",
+      "paths": ["Kernel/Utility/KebabCase.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Of(String)' System.String@netstandard",
+        "expose:public:'ToPascal(String)' System.String@netstandard",
+        "use System.Boolean@netstandard",
+        "use System.Char@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Text.StringBuilder@netstandard"
+      ]
+    }
+  ]
+}

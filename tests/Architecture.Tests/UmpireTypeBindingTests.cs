@@ -1,7 +1,8 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
-using Umpire.Utility;
+using Umpire.IO;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
@@ -10,7 +11,7 @@ public sealed class UmpireTypeBindingTests {
 
     [Test]
     public void An_Umpire_type_outside_the_kernel_bodies_binds_to_the_Umpire_libraries() {
-        var config = Bind(Fact("Umpire.Config.UmpireConfig", "Umpire.Config", "C:/repo/framework/Components/Config/UmpireConfig.cs"));
+        var config = Bind(Fact("Umpire.Config.UmpireConfig", "Umpire.Config", "C:/repo/libraries/Config/UmpireConfig.cs"));
 
         Assert.That(config?.Part.Name, Is.EqualTo(nameof(UmpireLibraries)));
     }
@@ -18,7 +19,7 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void A_domain_type_cannot_use_an_Umpire_type_outside_the_kernel_bodies() {
         var domain = Bind(Fact("App.Features.Notes.Domain.Note", "App", $"{AppFolder}/App/Features/Notes/Domain/Note.cs"))!;
-        var config = Bind(Fact("Umpire.Config.UmpireConfig", "Umpire.Config", "C:/repo/framework/Components/Config/UmpireConfig.cs"))!;
+        var config = Bind(Fact("Umpire.Config.UmpireConfig", "Umpire.Config", "C:/repo/libraries/Config/UmpireConfig.cs"))!;
 
         var decision = Resolved.DecisionFor(domain.Part, domain.Values, config.Part, config.Values);
 
@@ -45,10 +46,10 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void An_Umpire_type_in_a_kernel_body_binds_to_its_layer() {
         var sender = Bind(Fact(
-            "Umpire.Vsa.Contracts.Requests.IResponse", "Umpire.Vsa.Contracts.Requests",
-            "C:/repo/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs"));
+            "Umpire.Vsa.Commands.CommandHandler`2", "Umpire.Vsa",
+            "C:/repo/packs/Vsa/Kernel/Commands/CommandHandler.cs"));
 
-        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Requests", "Contracts", "Kernel", "(root)" }));
+        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Commands", "Kernel", "(root)" }));
     }
 
     [Test]
@@ -61,15 +62,14 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void A_folder_with_another_case_is_in_an_inner_block_only_on_a_platform_that_ignores_case() {
         var note = Fact("App.Features.Notes.Domain.Note", "App", $"{AppFolder}/App/Features/notes/Domain/Note.cs");
-        var ignoresCase = RelativePath.Comparison == StringComparison.OrdinalIgnoreCase;
+        var ignoresCase = PathText.Comparison == StringComparison.OrdinalIgnoreCase;
 
-        var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.FullName);
+        var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.Ref.FullName);
 
         Assert.That(bound?.Part.Name, Is.EqualTo(ignoresCase ? null : nameof(Domain)));
     }
 
-    static Binding? Bind(TypeFacts type) => Resolved.Place([type], AppFolder).Of(type.FullName);
+    static Binding? Bind(SourceType type) => Resolved.Place([type], AppFolder).Of(type.Ref.FullName);
 
-    static TypeFacts Fact(string fullName, string assembly, string file) =>
-        new(fullName, fullName[(fullName.LastIndexOf('.') + 1)..], assembly, new Source(file, 1), [], [], [], []);
+    static SourceType Fact(string fullName, string assembly, string file) => TestTypes.Of(fullName, assembly, file);
 }

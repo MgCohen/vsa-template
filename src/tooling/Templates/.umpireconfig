@@ -1,3 +1,4 @@
-# The Umpire file of this app (TOML): the anchor of its build output, the rule values of the analyzers and the module
-# settings. A rule value is a top-level key, for example umpire.UMP010101.max = 140. A module has a table of its name,
-# for example [Notebook] and MaxNotes = 50. A string value needs quotes.
+# The Umpire file of this app (TOML): it marks the block root of the app and the place of its State folder, and it holds
+# the rule values of the analyzers and the module settings. A rule value is a key under its rule code, for example
+# umpire.UMP010101.max = 140. A module has a table of its name, for example [Notebook] and MaxNotes = 50. A string value
+# needs quotes.

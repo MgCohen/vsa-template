@@ -1,10 +1,12 @@
 namespace Build.Slices.BuildApp;
 
 using Build.Domain.Shared;
-using Operations.Contracts.Commands;
+using Operations.Commands;
 using Operations.Domain.Shared;
 
 public sealed record BuildAppCommand(string Project, string Bin)
-    : JobOperation<BuildAppResult>, IOperationGroup {
-    public static int Group => 1;
+    : JobOperation<BuildAppResult> {
+    public const int Group = 1;
+
+    public static readonly string Failed = OperationCode.Of(Group, 1);
 }

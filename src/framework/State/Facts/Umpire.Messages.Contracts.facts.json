@@ -1,0 +1,368 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Messages.Contracts"},
+  "projectFile": "Components/Messages/Contracts/Umpire.Messages.Contracts.csproj",
+  "types": [
+    {
+      "ref": "System.Enum@netstandard",
+      "relations": [
+        "base System.ValueType@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Effect",
+      "paths": ["Components/Messages/Contracts/Effect.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Delete' Umpire.Messages.Contracts.Effect",
+        "expose:public:'Read' Umpire.Messages.Contracts.Effect",
+        "expose:public:'Write' Umpire.Messages.Contracts.Effect"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Envelope",
+      "paths": ["Components/Messages/Contracts/Envelope.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
+        "mutable:members:'lastId':'localRunStart':'State':'Stage':'Error':'Result':'Exception':'OutcomeOfResponder'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IEnvelope",
+        "expose:internal:'OutcomeOfResponder' System.Boolean@netstandard",
+        "expose:public:'Items' System.Collections.Generic.IDictionary`2@netstandard System.Object@netstandard System.String@netstandard",
+        "expose:public:'HandlerExceptions' System.Collections.Generic.IReadOnlyList`1@netstandard System.Exception@netstandard",
+        "expose:internal:'handlerExceptions' System.Collections.Generic.List`1@netstandard System.Exception@netstandard",
+        "expose:internal:'AddHandlerException(Exception)' System.Exception@netstandard System.Void@netstandard",
+        "expose:internal:'Fault(Exception)' System.Exception@netstandard System.Void@netstandard",
+        "expose:public:'Exception' System.Exception@netstandard",
+        "expose:internal:'.ctor(Envelope,IServiceProvider,CancellationToken)' System.IServiceProvider@netstandard System.Threading.CancellationToken@netstandard Umpire.Messages.Contracts.Envelope",
+        "expose:public:'For(TMessage,IServiceProvider,CancellationToken)' System.IServiceProvider@netstandard System.Threading.CancellationToken@netstandard Umpire.Messages.Contracts.Envelope`1",
+        "expose:public:'InScope(IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Services' System.IServiceProvider@netstandard",
+        "expose:internal:'localRunStart' System.Int32@netstandard",
+        "expose:public:'Depth' System.Int32@netstandard",
+        "expose:internal:'lastId' System.Int64@netstandard",
+        "expose:public:'Id' System.Int64@netstandard",
+        "expose:internal:'OriginalMessage' System.Object@netstandard",
+        "expose:internal:'Replace(Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:public:'Message' System.Object@netstandard",
+        "expose:public:'UntypedMessage' System.Object@netstandard",
+        "expose:public:'Cancellation' System.Threading.CancellationToken@netstandard",
+        "expose:internal:'Accept(IMessageResult)' System.Void@netstandard Umpire.Messages.Contracts.IMessageResult",
+        "expose:internal:'AcceptResponse(IMessageResult)' System.Void@netstandard Umpire.Messages.Contracts.IMessageResult",
+        "expose:internal:'EndLocalRuns()' System.Void@netstandard",
+        "expose:internal:'Restart()' System.Void@netstandard",
+        "expose:internal:'RestoreOriginal()' System.Void@netstandard",
+        "expose:public:'Reject(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error",
+        "expose:public:'Parent' Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Stage' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'State' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error",
+        "expose:public:'Result' Umpire.Messages.Contracts.IMessageResult",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.Dictionary`2@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Threading.Interlocked@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.EnvelopeStage",
+      "paths": ["Components/Messages/Contracts/EnvelopeStage.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'AfterHooks' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'BeforeHooks' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'Done' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'Handle' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'Validate' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'Waiting' Umpire.Messages.Contracts.EnvelopeStage"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.EnvelopeState",
+      "paths": ["Components/Messages/Contracts/EnvelopeState.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Accepted' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Faulted' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Listed' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Rejected' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Running' Umpire.Messages.Contracts.EnvelopeState"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Envelope`1",
+      "paths": ["Components/Messages/Contracts/Envelope.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Message'"],
+      "relations": [
+        "base Umpire.Messages.Contracts.Envelope",
+        "implements Umpire.Messages.Contracts.IEnvelope",
+        "implements Umpire.Messages.Contracts.IEnvelope`1",
+        "expose:internal:'.ctor(TMessage,Envelope,IServiceProvider,CancellationToken)' System.IServiceProvider@netstandard System.Threading.CancellationToken@netstandard Umpire.Messages.Contracts.Envelope",
+        "expose:public:'InScope(IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Contracts.Envelope",
+        "expose:internal:'OriginalMessage' System.Object@netstandard",
+        "expose:internal:'Replace(Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:public:'UntypedMessage' System.Object@netstandard",
+        "expose:internal:'RestoreOriginal()' System.Void@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.String@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Error",
+      "paths": ["Components/Messages/Contracts/Error.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Error>",
+        "expose:public:'.ctor(String,String)' System.String@netstandard",
+        "expose:public:'Code' System.String@netstandard",
+        "expose:public:'Message' System.String@netstandard",
+        "use Umpire.Messages.Contracts.Error"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IBehaviour",
+      "paths": ["Components/Messages/Contracts/IBehaviour.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'Scope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IBus",
+      "paths": ["Components/Messages/Contracts/IBus.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Publish(IMessage,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage Umpire.Messages.Contracts.Result",
+        "expose:public:'Publish(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1 Umpire.Messages.Contracts.Result`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.ICommand",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.ICommand`1",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.ICommand",
+        "implements Umpire.Messages.Contracts.IMessage",
+        "implements Umpire.Messages.Contracts.IMessage`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEnvelope",
+      "paths": ["Components/Messages/Contracts/IEnvelope.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Items' System.Collections.Generic.IDictionary`2@netstandard System.Object@netstandard System.String@netstandard",
+        "expose:public:'Services' System.IServiceProvider@netstandard",
+        "expose:public:'Depth' System.Int32@netstandard",
+        "expose:public:'Id' System.Int64@netstandard",
+        "expose:public:'Cancellation' System.Threading.CancellationToken@netstandard",
+        "expose:public:'Reject(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error",
+        "expose:public:'Parent' Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Stage' Umpire.Messages.Contracts.EnvelopeStage",
+        "expose:public:'State' Umpire.Messages.Contracts.EnvelopeState",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error",
+        "expose:public:'Result' Umpire.Messages.Contracts.IMessageResult"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEnvelopeResult",
+      "paths": ["Components/Messages/Contracts/IEnvelopeResult.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "expose:public:'Envelope' Umpire.Messages.Contracts.Envelope"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEnvelope`1",
+      "paths": ["Components/Messages/Contracts/IEnvelope.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IEnvelope"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEvent",
+      "paths": ["Components/Messages/Contracts/IEvent.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IMessage"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IExitCode",
+      "paths": ["Components/Messages/Contracts/IExitCode.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'ExitCode' System.Int32@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IHandler",
+      "paths": ["Components/Messages/Contracts/IHandler.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IHandler`1",
+      "paths": ["Components/Messages/Contracts/IHandler.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour",
+        "implements Umpire.Messages.Contracts.IHandler",
+        "expose:public:'HandleAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1 Umpire.Messages.Contracts.Result"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IHandler`2",
+      "paths": ["Components/Messages/Contracts/IHandler.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour",
+        "implements Umpire.Messages.Contracts.IHandler",
+        "expose:public:'HandleAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1 Umpire.Messages.Contracts.Result`1",
+        "use Umpire.Messages.Contracts.IMessage`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessage",
+      "paths": ["Components/Messages/Contracts/IMessage.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessageResult",
+      "paths": ["Components/Messages/Contracts/IMessageResult.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'IsSuccess' System.Boolean@netstandard",
+        "expose:public:'Value' System.Object@netstandard",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessage`1",
+      "paths": ["Components/Messages/Contracts/IMessage.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IMessage"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest",
+      "paths": ["Components/Messages/Contracts/IRequest.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest`1",
+      "paths": ["Components/Messages/Contracts/IRequest.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IMessage",
+        "implements Umpire.Messages.Contracts.IMessage`1",
+        "implements Umpire.Messages.Contracts.IRequest",
+        "use Umpire.Messages.Contracts.IResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse",
+      "paths": ["Components/Messages/Contracts/IResponse.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result",
+      "paths": ["Components/Messages/Contracts/Result.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Result>",
+        "implements Umpire.Messages.Contracts.IEnvelopeResult",
+        "implements Umpire.Messages.Contracts.IMessageResult",
+        "expose:public:'IsSuccess' System.Boolean@netstandard",
+        "expose:internal:'IMessageResult.Value' System.Object@netstandard",
+        "expose:internal:'.ctor(Error,Envelope)' Umpire.Messages.Contracts.Envelope Umpire.Messages.Contracts.Error",
+        "expose:internal:'On(Envelope)' Umpire.Messages.Contracts.Envelope Umpire.Messages.Contracts.Result",
+        "expose:public:'Envelope' Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error",
+        "expose:public:'op_Implicit(Error)' Umpire.Messages.Contracts.Error Umpire.Messages.Contracts.Result",
+        "expose:public:'Success' Umpire.Messages.Contracts.Result"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result`1",
+      "paths": ["Components/Messages/Contracts/Result.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Result`1>",
+        "implements Umpire.Messages.Contracts.IEnvelopeResult",
+        "implements Umpire.Messages.Contracts.IMessageResult",
+        "expose:public:'IsSuccess' System.Boolean@netstandard",
+        "expose:internal:'IMessageResult.Value' System.Object@netstandard",
+        "expose:internal:'.ctor(T,Error,Envelope)' Umpire.Messages.Contracts.Envelope Umpire.Messages.Contracts.Error",
+        "expose:internal:'On(Envelope)' Umpire.Messages.Contracts.Envelope Umpire.Messages.Contracts.Result`1",
+        "expose:public:'Envelope' Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error",
+        "expose:public:'op_Implicit(Error)' Umpire.Messages.Contracts.Error Umpire.Messages.Contracts.Result`1",
+        "expose:public:'op_Implicit(T)' Umpire.Messages.Contracts.Result`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.TriggerScope",
+      "paths": ["Components/Messages/Contracts/TriggerScope.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'EachHandler' Umpire.Messages.Contracts.TriggerScope",
+        "expose:public:'EachPipeline' Umpire.Messages.Contracts.TriggerScope",
+        "expose:public:'EachPublish' Umpire.Messages.Contracts.TriggerScope"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Unit",
+      "paths": ["Components/Messages/Contracts/Unit.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Unit>",
+        "expose:public:'Value' Umpire.Messages.Contracts.Unit"
+      ]
+    }
+  ]
+}

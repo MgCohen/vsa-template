@@ -210,20 +210,11 @@ public sealed class AppStopTests {
     }
 
     static void WaitUntilRunning(IApp app, Task run) {
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, limit);
         Assert.That(app.State, Is.EqualTo(AppState.Running));
     }
 
-    static bool StopsInTime(IApp app) {
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Stopped && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
-        return app.State == AppState.Stopped;
-    }
+    static bool StopsInTime(IApp app) => SpinWait.SpinUntil(() => app.State == AppState.Stopped, limit);
 
     sealed class StopApp(Func<AppHost>? host = null)
         : VsaTestApp(host ?? (() => new AppHost())) {

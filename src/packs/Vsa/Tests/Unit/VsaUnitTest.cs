@@ -7,12 +7,10 @@ using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Utility;
-using Umpire.Vsa.Composition;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Vsa;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Domain;
-using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Infrastructure;
 
 public abstract class VsaUnitTest {
@@ -34,8 +32,6 @@ public abstract class VsaUnitTest {
         services.AddLogging();
         services.AddSingleton(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
         services.AddSingleton<RecordedEvents>();
-        services.AddHubStep<RecordEvents>(int.MinValue);
-        services.AddPipelineStep<HoldEventHandlers>(int.MinValue);
         Configure(services);
     }
 
@@ -71,8 +67,6 @@ public abstract class VsaUnitTest {
         using var scope = Provider.CreateScope();
         var pipeline = new PipelineBuilder(typeof(ICommand<>))
             .Handlers(HandlerOf(typeof(CommandHandler<,>), command.GetType()))
-            .SingleHandler()
-            .CallsCommandHandlers()
             .Build(scope.ServiceProvider);
         return await pipeline.SendAsync<TResult>(command, ct).ConfigureAwait(false);
     }

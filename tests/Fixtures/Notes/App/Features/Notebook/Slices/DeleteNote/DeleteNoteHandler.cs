@@ -2,7 +2,7 @@ namespace Notes.Features.Notebook.Slices.DeleteNote;
 
 using Notes.Features.Notebook.Domain;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 using Umpire.Vsa.Infrastructure;
 
 sealed class DeleteNoteHandler(IRepository<Note, NoteId> notes, IBus bus)

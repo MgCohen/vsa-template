@@ -1,12 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Umpire.Console.dll: the console host. A console app references it. -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <Description>The Umpire console host.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/framework/Hosts/Console/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />
-  </ItemGroup>
 </Project>

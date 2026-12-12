@@ -5,6 +5,7 @@ using Blocks.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
+using Umpire.IO;
 using Umpire.Messages.Contracts;
 
 static class BlockSearch {
@@ -19,15 +20,16 @@ static class BlockSearch {
 
     public static Result<FindBlocksResult> Find(string project, string? folder, IReadOnlyList<BlockEntry> entries, BinIndex bin) {
         if (folder is null) {
-            return new Error(BlocksCodes.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
+            return new Error(
+                FindBlocksCommand.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
         }
-        var all = entries.Where(e => IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
-        var found = all.GroupBy(e => e.Folder, StringComparer.OrdinalIgnoreCase)
+        var all = entries.Where(e => PathText.IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
+        var found = all.GroupBy(e => e.Folder, PathText.Comparer)
             .SelectMany(block => CheckEntries([.. block], bin)).ToList();
         var shadowed = found.Where(e => e.Form == EntryForm.File && found.Any(code => IsCodeIn(code, e.Folder)))
             .ToList();
         var scoped = found.Except(shadowed).ToList();
-        var own = scoped.Where(e => Same(e.Folder, folder)).ToList();
+        var own = scoped.Where(e => PathText.Equal(e.Folder, folder)).ToList();
         if (Problems(own) is { Count: > 0 } problems && problems[0] is var stop) {
             return new Error(stop.Code, stop.Message);
         }
@@ -48,7 +50,7 @@ static class BlockSearch {
         + "or give the block folder with --block (MSBuild property UmpireBlock).";
 
     static IEnumerable<string> Unloaded(string project, BinIndex bin) => bin.Dlls.SelectMany(dll => dll.Unloaded)
-        .Where(type => IsAtOrUnder(type.Source, Full(project)))
+        .Where(type => PathText.IsAtOrUnder(type.Source, Full(project)))
         .OrderBy(type => type.Source.Length)
         .Take(ShownTypes)
         .Select(type => type.ToString());
@@ -60,7 +62,8 @@ static class BlockSearch {
         if (apps.Count > 0) {
             var files = named.Where(e => e.Form == EntryForm.File);
             return named.Count == 0 ? apps
-                : bin.Definitions.Any(d => Same(d.Folder ?? "", block[0].Folder)) || definitions.Count > 0 ? apps.Concat(files)
+                : bin.Definitions.Any(d => PathText.Equal(d.Folder ?? "", block[0].Folder))
+                    || definitions.Count > 0 ? apps.Concat(files)
                 : named.Select(e => e with { HasApp = true });
         }
         return definitions.Where(d => named.All(e => e.Definition != d.Definition)).Concat(named);
@@ -68,8 +71,8 @@ static class BlockSearch {
 
     static bool HasAppClass(string folder, IReadOnlyList<BlockEntry> inner, BinIndex bin) {
         var projects = inner.Where(e => e.Form != EntryForm.App || e.HasProject).ToList();
-        return bin.Dlls.SelectMany(dll => dll.AppClasses).Any(app => IsAtOrUnder(app.Source, folder)
-            && !projects.Any(e => IsAtOrUnder(app.Source, e.Folder)));
+        return bin.Dlls.SelectMany(dll => dll.AppClasses).Any(app => PathText.IsAtOrUnder(app.Source, folder)
+            && !projects.Any(e => PathText.IsAtOrUnder(app.Source, e.Folder)));
     }
 
     static IReadOnlyList<BlockEntry> Leaves(IReadOnlyList<BlockEntry> entries, BinIndex bin) {
@@ -79,27 +82,28 @@ static class BlockSearch {
     }
 
     static IReadOnlyList<Finding> Problems(IReadOnlyList<BlockEntry> entries) => [
-        .. entries.GroupBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).Select(TwoEntries).OfType<Finding>(),
+        .. entries.GroupBy(e => e.Folder, PathText.Comparer).Select(TwoEntries).OfType<Finding>(),
         .. entries.Where(e => e.Problem is not null).Select(BadDefinition)];
 
     static Finding? TwoEntries(IGrouping<string, BlockEntry> block) {
         var entries = block.GroupBy(e => e.Key).Select(g => g.First()).ToList();
         return entries.Count > 1
-            ? Error(BlocksCodes.TwoEntries, entries[0].Source,
+            ? Error(FindBlocksCommand.TwoEntries, entries[0].Source,
                 $"The block {block.Key} has more than one check entry: {string.Join(", ", entries)}. "
                 + "A block has exactly one check entry. Keep one, or move one to its own folder.")
             : null;
     }
 
     static Finding CodeWins(BlockEntry file) =>
-        new(BlocksCodes.CodeWins, FindingSeverity.Warning,
+        new(FindBlocksCommand.CodeWins, FindingSeverity.Warning,
             $"The block {file.Folder} has a check entry in code and the key {EntryFiles.Key} in {file.Source}. "
             + $"The entry in code wins. Remove the key {EntryFiles.Key}.", file.Source);
 
-    static bool IsCodeIn(BlockEntry entry, string folder) => entry.Form != EntryForm.File && Same(entry.Folder, folder);
+    static bool IsCodeIn(BlockEntry entry, string folder) =>
+        entry.Form != EntryForm.File && PathText.Equal(entry.Folder, folder);
 
     static Finding BadDefinition(BlockEntry entry) =>
-        Error(BlocksCodes.BadDefinition, entry.Source,
+        Error(FindBlocksCommand.BadDefinition, entry.Source,
             $"{Capital(entry.ToString())} {entry.Problem}. "
             + $"Name the definition with its full type name and its assembly, for example \"{Example}\".");
 
@@ -107,14 +111,9 @@ static class BlockSearch {
 
     static string? Nearest(string project, IReadOnlyList<BlockEntry> entries) => entries
         .Select(e => e.Folder)
-        .Where(folder => IsAtOrUnder(project, folder))
+        .Where(folder => PathText.IsAtOrUnder(project, folder))
         .OrderByDescending(folder => folder.Length)
         .FirstOrDefault();
-
-    static bool IsAtOrUnder(string path, string folder) =>
-        Same(path, folder) || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-
-    static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     static string Full(string path) => DiskPath.Of(path);
 

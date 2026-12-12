@@ -2,7 +2,6 @@ namespace UmpireEngine;
 
 using Blocks;
 using Build;
-using Changes;
 using CodeCheck;
 using Facts;
 using Facts.Infrastructure;
@@ -19,7 +18,7 @@ public sealed class CompileHost : AppHost {
     IServiceProvider? services;
 
     public static Module[] Modules() => [
-        new BlocksModule(), new BuildModule(), new ChangesModule(), new CodeCheckModule(), new JobsModule(), new LoadAppModule(),
+        new BlocksModule(), new BuildModule(), new CodeCheckModule(), new JobsModule(), new LoadAppModule(),
         new ModelModule(), new VersionsModule(), new FactsPlugin(), new OperationsPlugin(),
     ];
 

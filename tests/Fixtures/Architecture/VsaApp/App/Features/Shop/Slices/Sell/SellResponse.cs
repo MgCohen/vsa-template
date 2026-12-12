@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Shop.Slices.Sell;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed class SellResponse : IResponse;

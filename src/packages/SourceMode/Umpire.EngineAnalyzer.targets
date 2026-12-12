@@ -4,9 +4,20 @@
        gives Microsoft.CodeAnalysis and the System libraries, so they are not analyzer items. All items come from one folder, so the
        compiler server does not take a dependency from another folder (CS8032). A design-time build before the first build has only
        the entry DLL. -->
+  <!-- The one reference to the analyzer entry: the root Directory.Build.targets imports this file for the framework projects, and
+       Umpire.SourceMode.targets for the source mode projects. The analyzer build (UmpireAnalyzerBuild) and a build on the bundles
+       get no analyzer, because the analyzer builds on them (_UmpireGetsAnalyzer). -->
+  <PropertyGroup Condition="'$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'">
+    <_UmpireGetsAnalyzer>true</_UmpireGetsAnalyzer>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_UmpireGetsAnalyzer)' == 'true' and '$(MSBuildIsRestoring)' != 'true'">
+    <ProjectReference Include="$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '..', 'engine', 'Entries', 'Analyzer', 'Engine.Analyzer.csproj'))"
+                      OutputItemType="_UmpireEngineAnalyzer" ReferenceOutputAssembly="false" PrivateAssets="all"
+                      AdditionalProperties="UmpireAnalyzerBuild=true" />
+  </ItemGroup>
   <!-- The restore of a project does not see the reference to the entry (MSBuildIsRestoring), because the entry depends on the
        projects that it checks. A solution restore restores the entry. A build of one project with no restore of the entry
-       restores the entry and the bundles of the analyzer build first. -->
+       restores the entry and the bundles (Umpire.Bundles.props) first. -->
   <Target Name="_UmpireRestoreEngineAnalyzer" BeforeTargets="_GetProjectReferenceTargetFrameworkProperties;ResolveProjectReferences"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildIsRestoring)' != 'true'">
     <ItemGroup>
@@ -15,16 +26,14 @@
     <PropertyGroup>
       <_UmpireEngineAnalyzerSource>@(_UmpireEngineAnalyzerProject->'%(RootDir)%(Directory)'->Distinct())</_UmpireEngineAnalyzerSource>
       <_UmpireEngineAnalyzerAssets>$(_UmpireEngineAnalyzerSource)../../artifacts/obj/Engine.Analyzer/project.assets.json</_UmpireEngineAnalyzerAssets>
-      <_UmpireBundleSource>$(_UmpireEngineAnalyzerSource)../../../packages/</_UmpireBundleSource>
     </PropertyGroup>
     <ItemGroup Condition="'$(_UmpireEngineAnalyzerSource)' != '' and !Exists('$(_UmpireEngineAnalyzerAssets)')">
       <_UmpireEngineAnalyzerRestore Include="@(_UmpireEngineAnalyzerProject->'%(FullPath)')" />
-      <_UmpireEngineAnalyzerRestore Include="$(_UmpireBundleSource)Umpire/Umpire.csproj;$(_UmpireBundleSource)Vsa/Umpire.Vsa.Kernel.csproj" />
-      <_UmpireEngineAnalyzerRestore Include="$(_UmpireBundleSource)Definition/Umpire.Definition.csproj;$(_UmpireBundleSource)VsaDefinition/Umpire.Vsa.Definition.csproj" />
+      <_UmpireEngineAnalyzerRestore Include="@(UmpireBundle->'%(ProjectFile)'->ClearMetadata())" />
     </ItemGroup>
     <MSBuild Projects="@(_UmpireEngineAnalyzerRestore)" Targets="Restore" Condition="'@(_UmpireEngineAnalyzerRestore)' != ''"
              Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid());MSBuildIsRestoring=true"
-             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath;UmpireAnalyzerBuild" />
+             RemoveProperties="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
   </Target>
   <Target Name="_UmpireEngineAnalyzerFiles" AfterTargets="ResolveProjectReferences" Condition="'@(_UmpireEngineAnalyzer)' != ''">
     <PropertyGroup>

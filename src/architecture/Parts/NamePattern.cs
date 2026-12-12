@@ -40,31 +40,4 @@ internal sealed record NamePattern {
 
     internal Part? GroupOf(Part part) =>
         !OfAGroup ? null : Group is null ? part.Groups.FirstOrDefault() : part.Groups.FirstOrDefault(g => g.Is(Group));
-
-    internal string? Expected(Binding binding) {
-        if (!OfAGroup) {
-            return null;
-        }
-        return GroupOf(binding.Part) is { } group && binding.Values.TryGetValue(group.Name, out var value)
-            ? Start + value + End
-            : null;
-    }
-
-    internal bool Fits(Binding binding) {
-        var name = Plain(binding.Type.Name);
-        if (OfAGroup) {
-            return Expected(binding) is not { } expected || name == expected;
-        }
-        return name.StartsWith(Start, StringComparison.Ordinal) && name.EndsWith(End, StringComparison.Ordinal);
-    }
-
-    internal string Fix(Binding binding) {
-        if (Expected(binding) is { } expected) {
-            return expected;
-        }
-        var name = Plain(binding.Type.Name);
-        var start = name.StartsWith(Start, StringComparison.Ordinal) ? "" : Start;
-        var end = name.EndsWith(End, StringComparison.Ordinal) ? "" : End;
-        return start + name + end;
-    }
 }

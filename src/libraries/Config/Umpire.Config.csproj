@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The one reader of the .umpireconfig file (TOML). The engine, the kernel, the analyzers and the umpire tool use it.
+       It is a portable layer, so it targets netstandard2.0, and the analyzers can load it in the compiler. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>Reads the .umpireconfig file of an Umpire block (TOML).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Kernels" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

@@ -1,7 +1,7 @@
 namespace Relay.Slices.Pass;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class RelayHandler<T> : CommandHandler<RelayCommand<T>, string> {
     public override Task<Result<string>> HandleAsync(IEnvelope<RelayCommand<T>> envelope) =>

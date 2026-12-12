@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Resources;
 using Resources.Domain;
 using Umpire.Kernels;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Testing.Unit;
 
 public sealed class UnitBaseAppTests : VsaUnitTest {

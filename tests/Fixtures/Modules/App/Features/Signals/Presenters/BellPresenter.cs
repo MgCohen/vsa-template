@@ -2,14 +2,14 @@ namespace Signals.Presenters;
 
 using Signals.Slices.Ring;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class BellPresenter(IBus bus) : Presenter(bus), IIntegrationEventHandler<Rang> {
     public string? Last { get; private set; }
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<Rang> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<Rang> envelope) {
         Last = envelope.Message.Bell;
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Show();
     }
 }

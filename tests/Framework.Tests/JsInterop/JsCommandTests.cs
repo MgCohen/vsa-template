@@ -4,10 +4,8 @@ using Framework.Tests.Host;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Plugins.JsInterop;
-using Umpire.Vsa.Plugins.JsInterop.Contracts.Commands;
-using Umpire.Vsa.Plugins.JsInterop.Handlers.Commands;
+using Umpire.Vsa.Plugins.JsInterop.Commands;
 
 [Parallelizable(ParallelScope.Children)]
 public sealed class JsCommandTests {

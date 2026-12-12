@@ -1,26 +1,15 @@
 <Project>
-  <!-- The Umpire rules about any code (the format) also check the framework and its tests. The analyzer is the analyzer entry of
-       the engine. UmpireFrameworkCode turns off the rules about module code, for example the layers. A project with the Umpire build
-       (UsingUmpireBuild) gets the analyzer from its Umpire package (source mode: Umpire.SourceMode.targets). The analyzer build and
-       the bundles get no analyzer, because the analyzer builds on them. -->
-  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true'">
-    <UmpireFrameworkCode>true</UmpireFrameworkCode>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(UsingUmpireBuild)' != 'true'">
-    <CompilerVisibleProperty Include="UmpireFrameworkCode" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(MSBuildIsRestoring)' != 'true'">
-    <ProjectReference Include="$(MSBuildThisFileDirectory)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" OutputItemType="_UmpireEngineAnalyzer"
-                      ReferenceOutputAssembly="false" PrivateAssets="all" AdditionalProperties="UmpireAnalyzerBuild=true" />
-  </ItemGroup>
+  <!-- The Umpire rules also check the framework and its tests. The analyzer is the analyzer entry of the engine
+       (Umpire.EngineAnalyzer.targets, which sets _UmpireGetsAnalyzer). A project with the Umpire build (UsingUmpireBuild) gets
+       the analyzer from its Umpire package (source mode: Umpire.SourceMode.targets). -->
   <Import Project="$(MSBuildThisFileDirectory)src/packages/SourceMode/Umpire.EngineAnalyzer.targets" Condition="'$(UsingUmpireBuild)' != 'true'" />
-  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true'" />
 
   <!-- The facts of each Umpire DLL in source mode (CR35, step 2): the compile job saves <Assembly>.facts.json next to the DLL, with the
        source paths under /_/ as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
        it, and the check reads it there, so a check in source mode reads no PDB. -->
-  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(UmpireLibrary)' == '' and $(AssemblyName.StartsWith('Umpire.')) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
-    <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName).facts.json'))</UmpireLibrary>
+  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true' and '$(UmpireLibrary)' == '' and $(AssemblyName.StartsWith('Umpire.')) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
+    <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName)$(_UmpireFactsExtension)'))</UmpireLibrary>
     <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))</UmpireLibraryRoot>
   </PropertyGroup>
   <ItemGroup Condition="'$(UmpireLibrary)' != ''">
@@ -33,17 +22,38 @@
   </Target>
   <PropertyGroup>
     <AllowedReferenceRelatedFileExtensions Condition="'$(AllowedReferenceRelatedFileExtensions)' == ''">.pdb;.xml;.pri;.dll.config;.exe.config</AllowedReferenceRelatedFileExtensions>
-    <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);.facts.json</AllowedReferenceRelatedFileExtensions>
+    <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);$(_UmpireFactsExtension)</AllowedReferenceRelatedFileExtensions>
   </PropertyGroup>
 
   <!-- Each NUnit test project of this repository can write a TRX file with the time of each test (the option report-trx, see docs/testing.md).
-       The templates have no central package versions, so they give the version. A consumer test project does not get this package. -->
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' == 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+       The templates have no central package versions, so the version is here and not in Directory.Packages.props. With central
+       versions, it is a VersionOverride. A consumer test project does not get this package. -->
+  <PropertyGroup>
+    <_UmpireTrxReportVersion>2.4.1</_UmpireTrxReportVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true'">
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(_UmpireTrxReportVersion)</Version>
+      <VersionOverride Condition="'$(ManagePackageVersionsCentrally)' == 'true'">$(_UmpireTrxReportVersion)</VersionOverride>
+    </PackageReference>
   </ItemGroup>
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' != 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.4.1" />
+
+  <!-- netstandard2.0 does not have some types that the compiler needs. Each netstandard2.0 project of the framework adds the
+       polyfill that the package Umpire gives to the consumers. A project with the package Polyfill (UmpireEnginePolyfill) does
+       not. An app gets the polyfill from Umpire.After.targets. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' and '$(UsingUmpireBuild)' != 'true' and '$(UmpireEnginePolyfill)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
   </ItemGroup>
+
+  <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. If the
+       part built before in the same build, its Compile items also hold the files that the build made in its obj folder (the
+       assembly attributes), and the bundle makes its own. So the target gives no file of the obj folder. -->
+  <Target Name="UmpireSourceFiles" Returns="@(_UmpireSourceFile)">
+    <ItemGroup>
+      <_UmpireSourceFile Include="@(Compile->'%(FullPath)')"
+                         Exclude="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)'))**" />
+    </ItemGroup>
+  </Target>
 
   <!-- The pack takes the documentation file from bin/. The file is not there, so the pack does not take it. -->
   <Target Name="_UmpireKeepDocumentationFileInObj" AfterTargets="DocumentationProjectOutputGroup"

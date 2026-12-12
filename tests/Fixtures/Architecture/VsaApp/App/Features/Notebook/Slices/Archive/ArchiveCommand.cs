@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Notebook.Slices.Archive;
 
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Messages.Contracts;
 
 public sealed record ArchiveCommand(string Title) : ICommand<ArchiveResult>;

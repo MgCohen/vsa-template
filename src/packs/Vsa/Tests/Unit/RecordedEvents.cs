@@ -1,6 +1,6 @@
 namespace Umpire.Vsa.Testing.Unit;
 
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 
 public sealed class RecordedEvents {
     readonly List<IntegrationEvent> published = [];
@@ -12,8 +12,6 @@ public sealed class RecordedEvents {
             }
         }
     }
-
-    public bool RunHandlers { get; set; }
 
     public IEnumerable<TEvent> OfType<TEvent>() where TEvent : IntegrationEvent => Published.OfType<TEvent>();
 

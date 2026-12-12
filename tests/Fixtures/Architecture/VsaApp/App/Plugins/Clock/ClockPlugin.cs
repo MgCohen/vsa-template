@@ -1,5 +1,5 @@
 namespace VsaApp.Plugins.Clock;
 
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class ClockPlugin : Plugin;
+public sealed class ClockPlugin : Module;

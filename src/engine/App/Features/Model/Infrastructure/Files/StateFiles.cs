@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 // The State/ folder of one root config. The check reads only these files: State/Definitions/ and State/Facts/.
 // The paths in the facts files and in the definition files (sources) are relative to Root.
@@ -12,6 +12,8 @@ public sealed class StateFiles {
     readonly Lazy<IReadOnlyList<SavedFacts>> facts;
     readonly Lazy<IReadOnlyList<SavedDefinition>> definitions;
     readonly List<FactsProblem> problems = [];
+    readonly List<SkippedDefinition> skipped = [];
+    IgnoredFolders? ignored;
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
         Layout = StateLayout.For(folder, root);
@@ -20,8 +22,6 @@ public sealed class StateFiles {
         facts = new(() => ReadFacts());
         definitions = new(() => ReadDefinitions());
     }
-
-    public StateLayout Layout { get; }
 
     public string Folder => Layout.Folder;
 
@@ -34,12 +34,23 @@ public sealed class StateFiles {
 
     public IReadOnlyList<SavedDefinition> Definitions => definitions.Value;
 
+    public IReadOnlyList<SkippedDefinition> SkippedDefinitions {
+        get {
+            _ = definitions.Value;
+            return skipped;
+        }
+    }
+
     public IReadOnlyList<FactsProblem> Problems {
         get {
             _ = facts.Value;
             return problems;
         }
     }
+
+    internal StateLayout Layout { get; }
+
+    IgnoredFolders Ignored => ignored ??= RootConfig.IgnoredIn(Root);
 
     // The State/ folder of a block: given (--state) wins, else umpire.paths.state of the root config. Null with neither.
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
@@ -69,7 +80,7 @@ public sealed class StateFiles {
         if (!Directory.Exists(folder) || DefinitionOf(block) is not { } definition) {
             return null;
         }
-        var local = new HashSet<string>(definition.ProjectFacts.Files.SelectMany(f => f.Types).Select(t => t.Name.FullName), StringComparer.Ordinal);
+        var local = new HashSet<string>(definition.ProjectFacts.Local.Where(t => t.Paths.Count > 0).Select(t => t.Ref.FullName), StringComparer.Ordinal);
         var named = Definitions.Where(a => local.Contains(a.Data.NameType.FullName)).ToList();
         return Only(named.Count > 0 ? named : [.. Definitions.Where(a => a.Data.Types.Any(t => local.Contains(t.Name)))]);
     }
@@ -104,7 +115,7 @@ public sealed class StateFiles {
         var removed = new List<string>();
         foreach (var entry in saved.Where(entry => IsGone(entry) || IsCovered(entry, saved))) {
             try {
-                File.Delete(entry.File);
+                SafeFile.Delete(entry.File);
                 removed.Add(entry.File);
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
@@ -116,7 +127,7 @@ public sealed class StateFiles {
     static string? Only(List<SavedDefinition> found) => found.Count == 1 ? found[0].Name : null;
 
     static bool IsSame(string one, string other) =>
-        string.Equals(BlockPath.Full(one), BlockPath.Full(other), RelativePath.Comparison);
+        PathText.Equal(BlockPath.Full(one), BlockPath.Full(other));
 
     // The paths are relative to the folder of the root config (decision 11), also with --state. With no config, the folder
     // above State/.
@@ -139,17 +150,17 @@ public sealed class StateFiles {
 
     string FolderOf(ProjectFacts facts) => facts.ProjectFile is { Length: > 0 } project
         ? Path.GetDirectoryName(FullPath(project))!
-        : FullPath(FactsPaths.FolderOf(WrittenPaths(facts)));
+        : FullPath(FactsPaths.FolderOf(Ignored, WrittenPaths(facts)));
 
     bool IsGone(CleanEntry entry) => entry.ProjectFile is { Length: > 0 } project
         ? !File.Exists(FullPath(project))
-        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(entry.Paths)));
+        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(Ignored, entry.Paths)));
 
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)
         && (other.ProjectFile is { Length: > 0 } project && entry.ProjectFile is { Length: > 0 } old
-            ? string.Equals(project, old, RelativePath.Comparison)
-            : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any()));
+            ? PathText.Equal(project, old)
+            : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, PathText.Comparer).Any()));
 
     static List<string> WrittenPaths(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 
@@ -163,10 +174,11 @@ public sealed class StateFiles {
                 }
                 var node = JsonFiles.Parse(text);
                 if (!DefinitionFiles.IsCurrent(node)) {
+                    skipped.Add(new SkippedDefinition(file, DefinitionFiles.VersionOf(node)));
                     continue;
                 }
                 var entry = DefinitionFiles.Read(JsonFiles.Default, node);
-                if (!string.Equals(definitions.FileOf(entry.Id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+                if (!PathText.Equal(definitions.FileOf(entry.Id), PathText.Full(file))) {
                     throw new FormatException(
                         $"The id {entry.Id} needs the file name {Path.GetFileName(definitions.FileOf(entry.Id))}.");
                 }

@@ -1,0 +1,556 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Definition"},
+  "projectFile": "Definition/Umpire.Vsa.Definition.csproj",
+  "references": ["Umpire.Kernels", "Umpire.Messages.Contracts", "Umpire.Vsa", "netstandard"],
+  "types": [
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.External@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Component@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Commands",
+      "paths": ["Definition/Concepts/Commands.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Commands>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'Configure(PartOptions)' System.Void@netstandard Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Commands"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Commands+Contracts",
+      "paths": ["Definition/Concepts/Commands.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Contract",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Commands+Contracts>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Contract>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Definition.Commands+Contracts",
+        "use Umpire.Vsa.Definition.Layer"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Commands+Handlers",
+      "paths": ["Definition/Concepts/Commands.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Handler",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Commands+Handlers>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.Commands+Handlers",
+        "use Umpire.Vsa.Definition.Layer"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Contract",
+      "paths": ["Definition/Concepts/Roles.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Contract>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Contract"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Domain",
+      "paths": ["Definition/Concepts/Domain.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Domain>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Domain"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Domain+Shared",
+      "paths": ["Definition/Concepts/Domain.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Domain+Shared>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Domain+Shared"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Events",
+      "paths": ["Definition/Concepts/Events.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Events>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'Configure(PartOptions)' System.Void@netstandard Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Events"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Events+Contracts",
+      "paths": ["Definition/Concepts/Events.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Contract",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Contract>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Events+Contracts>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Events+Contracts",
+        "use Umpire.Vsa.Definition.Layer",
+        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Events+Handlers",
+      "paths": ["Definition/Concepts/Events.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Handler",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Events+Handlers>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Events+Handlers",
+        "use Umpire.Vsa.Definition.Layer",
+        "use Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Feature",
+      "paths": ["Definition/Concepts/Feature.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Component@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Feature>",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Domain+Shared",
+        "use Umpire.Vsa.Definition.Domain",
+        "use Umpire.Vsa.Definition.Feature",
+        "use Umpire.Vsa.Definition.Infrastructure",
+        "use Umpire.Vsa.Definition.Presenters",
+        "use Umpire.Vsa.Definition.Slice+Shared",
+        "use Umpire.Vsa.Definition.Slice"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Handler",
+      "paths": ["Definition/Concepts/Roles.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Handler"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Hook",
+      "paths": ["Definition/Concepts/Roles.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Handler",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Hook>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'NameEndsWith' System.String@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Hook",
+        "use Umpire.Vsa.Definition.Layer"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Hooks",
+      "paths": ["Definition/Concepts/Hooks.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Hook",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Hook>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Hooks>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
+        "use Umpire.Vsa.Definition.Handler",
+        "use Umpire.Vsa.Definition.Hooks",
+        "use Umpire.Vsa.Definition.Layer"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Infrastructure",
+      "paths": ["Definition/Concepts/Infrastructure.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Infrastructure>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Infrastructure"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Layer",
+      "paths": ["Definition/Concepts/Layer.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "use Umpire.Vsa.Definition.Layer"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Plugin",
+      "paths": ["Definition/Concepts/Plugin.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Component@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Plugin>",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.IPartChain@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Commands+Contracts",
+        "use Umpire.Vsa.Definition.Commands+Handlers",
+        "use Umpire.Vsa.Definition.Commands",
+        "use Umpire.Vsa.Definition.Domain+Shared",
+        "use Umpire.Vsa.Definition.Domain",
+        "use Umpire.Vsa.Definition.Events+Contracts",
+        "use Umpire.Vsa.Definition.Events+Handlers",
+        "use Umpire.Vsa.Definition.Events",
+        "use Umpire.Vsa.Definition.Hooks",
+        "use Umpire.Vsa.Definition.Infrastructure",
+        "use Umpire.Vsa.Definition.Plugin",
+        "use Umpire.Vsa.Definition.Presenters",
+        "use Umpire.Vsa.Definition.Requests+Contracts",
+        "use Umpire.Vsa.Definition.Requests+Handlers",
+        "use Umpire.Vsa.Definition.Requests"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Presenters",
+      "paths": ["Definition/Concepts/Presenters.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Presenters>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Presenters"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Requests",
+      "paths": ["Definition/Concepts/Requests.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Requests>",
+        "expose:public:'Configure(PartOptions)' System.Void@netstandard Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Requests"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Requests+Contracts",
+      "paths": ["Definition/Concepts/Requests.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Contract",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Contract>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Requests+Contracts>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Definition.Layer",
+        "use Umpire.Vsa.Definition.Requests+Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Requests+Handlers",
+      "paths": ["Definition/Concepts/Requests.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Handler",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Handler>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Requests+Handlers>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Layer",
+        "use Umpire.Vsa.Definition.Requests+Handlers",
+        "use Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Slice",
+      "paths": ["Definition/Concepts/Slice.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Slice>",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "use Umpire.Architecture.Access@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+        "use Umpire.Architecture.Chain`1@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Count@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Architecture.From@Umpire.Architecture",
+        "use Umpire.Architecture.IPartChain@Umpire.Architecture",
+        "use Umpire.Architecture.Rule@Umpire.Architecture",
+        "use Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
+        "use Umpire.Vsa.Definition.Commands+Contracts",
+        "use Umpire.Vsa.Definition.Commands+Handlers",
+        "use Umpire.Vsa.Definition.Commands",
+        "use Umpire.Vsa.Definition.Contract",
+        "use Umpire.Vsa.Definition.Domain+Shared",
+        "use Umpire.Vsa.Definition.Domain",
+        "use Umpire.Vsa.Definition.Events+Contracts",
+        "use Umpire.Vsa.Definition.Events+Handlers",
+        "use Umpire.Vsa.Definition.Events",
+        "use Umpire.Vsa.Definition.Handler",
+        "use Umpire.Vsa.Definition.Hooks",
+        "use Umpire.Vsa.Definition.Plugin",
+        "use Umpire.Vsa.Definition.Requests+Contracts",
+        "use Umpire.Vsa.Definition.Requests+Handlers",
+        "use Umpire.Vsa.Definition.Requests",
+        "use Umpire.Vsa.Definition.Slice+Shared",
+        "use Umpire.Vsa.Definition.Slice+Validators",
+        "use Umpire.Vsa.Definition.Slice"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Slice+Shared",
+      "paths": ["Definition/Concepts/Slice.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Slice+Shared>",
+        "expose:public:'Folder' System.String@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Slice+Shared"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Slice+Validators",
+      "paths": ["Definition/Concepts/Slice.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Slice+Validators>",
+        "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
+        "use Umpire.Vsa.Definition.Slice+Validators"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.UmpireLibraries",
+      "paths": ["Definition/Concepts/UmpireLibraries.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.External@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.External@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.UmpireLibraries>",
+        "expose:public:'Assembly' System.String@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.UmpireLibraries"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Views",
+      "paths": ["Definition/Concepts/Views.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Views>",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Vsa.Definition.Views"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition",
+      "paths": ["Definition/VsaDefinitionOfVsaKernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Vsa.Definition.VsaDefinition`1<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1",
+      "paths": ["Definition/VsaDefinition.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
+        "expose:internal:'BusRules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:internal:'KernelRules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "use Umpire.Architecture.Access@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+        "use Umpire.Architecture.Boundary@Umpire.Architecture",
+        "use Umpire.Architecture.Chain`1@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Architecture.From@Umpire.Architecture",
+        "use Umpire.Architecture.Host@Umpire.Architecture",
+        "use Umpire.Architecture.Hosts@Umpire.Architecture",
+        "use Umpire.Architecture.IPartChain@Umpire.Architecture",
+        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Roots@Umpire.Architecture",
+        "use Umpire.Architecture.Rule@Umpire.Architecture",
+        "use Umpire.Architecture.SameConcept@Umpire.Architecture",
+        "use Umpire.Architecture.Trait@Umpire.Architecture",
+        "use Umpire.Architecture.Traits.Immutable@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.Blocks.Module+Settings@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.Blocks.Pack@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
+        "use Umpire.Vsa.Definition.Commands+Contracts",
+        "use Umpire.Vsa.Definition.Commands",
+        "use Umpire.Vsa.Definition.Contract",
+        "use Umpire.Vsa.Definition.Domain+Shared",
+        "use Umpire.Vsa.Definition.Domain",
+        "use Umpire.Vsa.Definition.Events+Contracts",
+        "use Umpire.Vsa.Definition.Events+Handlers",
+        "use Umpire.Vsa.Definition.Events",
+        "use Umpire.Vsa.Definition.Feature",
+        "use Umpire.Vsa.Definition.Handler",
+        "use Umpire.Vsa.Definition.Hooks",
+        "use Umpire.Vsa.Definition.Infrastructure",
+        "use Umpire.Vsa.Definition.Plugin",
+        "use Umpire.Vsa.Definition.Presenters",
+        "use Umpire.Vsa.Definition.Requests+Contracts",
+        "use Umpire.Vsa.Definition.Requests+Handlers",
+        "use Umpire.Vsa.Definition.Requests",
+        "use Umpire.Vsa.Definition.Slice+Shared",
+        "use Umpire.Vsa.Definition.UmpireLibraries",
+        "use Umpire.Vsa.Definition.Views",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    }
+  ]
+}

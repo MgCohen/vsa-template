@@ -1,0 +1,10 @@
+namespace Umpire.Cli.Plugins.Commands.Requests;
+
+using Umpire.Cli.Plugins.Commands.Domain.Shared;
+using Umpire.Messages.Contracts;
+
+public interface IToolRequest<TSelf, TResponse> : IRequest<TResponse>
+    where TSelf : IToolRequest<TSelf, TResponse>
+    where TResponse : IResponse {
+    static abstract CommandForm Form { get; }
+}

@@ -1,6 +1,7 @@
 namespace Umpire.Cli.Plugins.Commands.Infrastructure;
 
 using System.Diagnostics;
+using Umpire.IO;
 
 public static class ChildProcess {
     public const int StoppedExitCode = 130;
@@ -10,10 +11,8 @@ public static class ChildProcess {
         if (ct.IsCancellationRequested) {
             return StoppedExitCode;
         }
-        foreach (var arg in args) {
-            start.ArgumentList.Add(arg);
-        }
-        using var process = Process.Start(start)!;
+        start.Arguments = ProcessArguments.CommandLine(args);
+        using var process = ProcessRunner.Start(start);
         try {
             await process.WaitForExitAsync(ct).ConfigureAwait(false);
         } catch (OperationCanceledException) when (ct.IsCancellationRequested) {
@@ -30,10 +29,7 @@ public static class ChildProcess {
             return;
         } catch (OperationCanceledException) {
         }
-        try {
-            process.Kill(entireProcessTree: true);
-        } catch (InvalidOperationException) {
-        }
+        ProcessRunner.Stop(process);
         await process.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
     }
 }

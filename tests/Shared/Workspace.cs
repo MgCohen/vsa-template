@@ -31,16 +31,13 @@ public sealed class Workspace : IDisposable {
     void WriteConsumerFiles() {
         File.Copy(Repo.Path("global.json"), Path.Combine(Src, "global.json"), overwrite: true);
 
-        var globalPackages = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
         File.WriteAllText(Path.Combine(Root, "nuget.config"), $"""
             <?xml version="1.0" encoding="utf-8"?>
             <configuration>
               <packageSources>
                 <clear />
                 <add key="umpire" value="{LocalFeed.Path}" />
-                <add key="cache" value="{globalPackages}" />
-                <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+                <add key="cache" value="{Shared.Dotnet.GlobalPackages}" />
               </packageSources>
             </configuration>
             """);
@@ -63,6 +60,6 @@ public sealed class Workspace : IDisposable {
         foreach (var id in LocalFeed.Packages) {
             items.Add(new XElement("PackageVersion", new XAttribute("Include", id), new XAttribute("Version", LocalFeed.Version)));
         }
-        packages.Save(Path.Combine(Root, "Directory.Packages.props"));
+        File.WriteAllText(Path.Combine(Root, "Directory.Packages.props"), packages.ToString());
     }
 }

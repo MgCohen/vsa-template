@@ -6,6 +6,7 @@ using Umpire.Architecture;
 using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class DefinitionExportTests {
     static readonly Definition[] definitions = [
         new EveryFormDefinition(), new Umpire.Vsa.Definition.VsaDefinition(),
@@ -63,7 +64,17 @@ public sealed class DefinitionExportTests {
             .Where(t => t.IsSubclassOf(typeof(Trait)) && t.GetConstructor(Type.EmptyTypes) is not null)
             .Select(t => (Trait)Activator.CreateInstance(t)!);
 
-        Assert.That(traits.Select(t => TraitExport.Of(t).Text), Is.EqualTo(traits.Select(t => t.ToString())));
+        Assert.That(traits.ToDictionary(t => t.GetType().Name, t => t.Terms.Text), Is.EquivalentTo(new Dictionary<string, string> {
+            ["Static"] = "static",
+            ["Abstract"] = "abstract",
+            ["Sealed"] = "sealed",
+            ["Record"] = "record",
+            ["Struct"] = "struct",
+            ["Interface"] = "interface",
+            ["Enum"] = "enum",
+            ["Delegate"] = "delegate",
+            ["Immutable"] = "immutable",
+        }));
     }
 
     [Test]

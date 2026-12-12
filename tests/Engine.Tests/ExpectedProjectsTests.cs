@@ -81,8 +81,8 @@ public sealed class ExpectedProjectsTests {
     [Test]
     public void The_check_of_a_used_block_reads_the_facts_of_a_project_that_the_host_does_not_reference() {
         using var state = new StateBlock();
-        state.Save(ProjectFacts.Of("Used.One", []));
-        state.Save(ProjectFacts.Of("Used.Two", []));
+        state.Save(CheckModel.Tests.Samples.Rows("Used.One", []));
+        state.Save(CheckModel.Tests.Samples.Rows("Used.Two", []));
 
         var own = StateModel.OwnOf(state.Files, state.Block, ["Used.One", "Used.Two"]);
 

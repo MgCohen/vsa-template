@@ -6,15 +6,12 @@ using Umpire.Kernels.Blocks;
 public record Plugin : Module {
     public override string Folder => "Plugins";
 
-    protected override void Rules(RuleBook rules) => rules.For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().AtLeast(1);
-
     protected override void Define(Part part) {
         part.Add<Domain>().Add<Domain.Shared>();
         part.Add<Infrastructure>().And<Presenters>();
-        part.Add<Contracts>().Add<Contracts.Requests>().And<Contracts.Events>().And<Contracts.Commands>();
-        var handlers = part.Add<Handlers>();
-        handlers.Add<Handlers.Requests>();
-        handlers.Add<Handlers.Events>().Add<Handlers.Events.Hooks>().InParentFolder();
-        handlers.Add<Handlers.Commands>().Add<Handlers.Commands.Hooks>().InParentFolder();
+        part.Add<Requests>().Add<Requests.Contracts>().And<Requests.Handlers>().InParentFolder();
+        part.Add<Events>().Add<Events.Contracts>().And<Events.Handlers>().InParentFolder();
+        part.Add<Commands>().Add<Commands.Contracts>().And<Commands.Handlers>().InParentFolder();
+        part.Add<Hooks>();
     }
 }

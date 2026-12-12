@@ -1,0 +1,395 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Kernels.Definition"},
+  "projectFile": "Kernel/Definition/Umpire.Kernels.Definition.csproj",
+  "references": ["Umpire.Kernels", "netstandard"],
+  "types": [
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Core",
+      "paths": ["Kernel/Definition/Core.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Kernel@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Core>",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Hosts@Umpire.Architecture",
+        "use Umpire.Architecture.IPartChain@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Core",
+        "use Umpire.Kernels.KernelParts+Analyzers",
+        "use Umpire.Kernels.KernelParts+App",
+        "use Umpire.Kernels.KernelParts+Kernels",
+        "use Umpire.Kernels.KernelParts+Markers",
+        "use Umpire.Kernels.KernelParts+Messages",
+        "use Umpire.Kernels.KernelParts+Modules",
+        "use Umpire.Kernels.KernelParts+Operations",
+        "use Umpire.Kernels.KernelParts+Scan",
+        "use Umpire.Kernels.KernelParts+Services",
+        "use Umpire.Kernels.KernelParts+Utility"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module",
+      "paths": ["Kernel/Definition/Module.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Component@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Module>",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "use System.Object@netstandard",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Count@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Architecture.From@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Module+Settings",
+        "use Umpire.Kernels.Blocks.Module",
+        "use Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module+Settings",
+      "paths": ["Kernel/Definition/Module.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Module+Settings>",
+        "use Umpire.Kernels.Blocks.Module+Settings"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Pack",
+      "paths": ["Kernel/Definition/Pack.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.Blocks.Pack>",
+        "expose:public:'Rules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Count@Umpire.Architecture",
+        "use Umpire.Architecture.Definition@Umpire.Architecture",
+        "use Umpire.Architecture.From@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Pack"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ComponentDefinition",
+      "paths": ["Kernel/Definition/ComponentDefinition.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use System.Object@netstandard",
+        "use Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Permission@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1",
+      "paths": ["Kernel/Definition/DefinitionOfTKernel.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "use Umpire.Architecture.Roots@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Core",
+        "use Umpire.Kernels.Kernel@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelDefinition",
+      "paths": ["Kernel/Definition/KernelDefinition.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Kernels.Blocks.Core"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Analyzers",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Analyzers>",
+        "use Umpire.Kernels.KernelParts+Analyzers"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+App",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+App>",
+        "use Umpire.Kernels.KernelParts+App"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Kernels",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Kernels>",
+        "use Umpire.Kernels.KernelParts+Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Markers",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Markers>",
+        "use Umpire.Kernels.KernelParts+Markers"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Messages",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Messages>",
+        "use Umpire.Kernels.KernelParts+Messages"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Modules",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Modules>",
+        "use Umpire.Kernels.KernelParts+Modules"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Operations",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Operations>",
+        "use Umpire.Kernels.KernelParts+Operations"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Scan",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Scan>",
+        "use Umpire.Kernels.KernelParts+Scan"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Services",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Services>",
+        "use Umpire.Kernels.KernelParts+Services"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Utility",
+      "paths": ["Kernel/Definition/KernelParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.KernelParts+Utility>",
+        "use Umpire.Kernels.KernelParts+Utility"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesComponent",
+      "paths": ["Kernel/Definition/MessagesComponent.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Component@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.MessagesComponent>",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Define(Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Kernels.MessagesComponent",
+        "use Umpire.Kernels.MessagesParts+Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesDefinition",
+      "paths": ["Kernel/Definition/MessagesDefinition.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Kernels.MessagesComponent"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesParts",
+      "paths": ["Kernel/Definition/MessagesParts.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesParts+Contracts",
+      "paths": ["Kernel/Definition/MessagesParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.MessagesParts+Contracts>",
+        "use Umpire.Kernels.MessagesParts+Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackDefinition",
+      "paths": ["Kernel/Definition/PackDefinition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@netstandard Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:internal:'Packed' Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:internal:'packed' Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'.ctor(Definition)' Umpire.Architecture.Definition@Umpire.Architecture",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+        "use Umpire.Architecture.Chain`1@Umpire.Architecture",
+        "use Umpire.Architecture.Count@Umpire.Architecture",
+        "use Umpire.Architecture.Depth@Umpire.Architecture",
+        "use Umpire.Architecture.From@Umpire.Architecture",
+        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.Rule@Umpire.Architecture",
+        "use Umpire.Architecture.SameConcept@Umpire.Architecture",
+        "use Umpire.Kernels.Kernel@Umpire.Kernels",
+        "use Umpire.Kernels.PackParts+Kernel",
+        "use Umpire.Kernels.PackParts+Tests"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts",
+      "paths": ["Kernel/Definition/PackParts.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts+Kernel",
+      "paths": ["Kernel/Definition/PackParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Blocks.Kernel@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.PackParts+Kernel>",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Kernels.PackParts+Kernel"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts+Tests",
+      "paths": ["Kernel/Definition/PackParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.PackParts+Tests>",
+        "use Umpire.Kernels.PackParts+Tests"
+      ]
+    }
+  ]
+}

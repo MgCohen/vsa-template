@@ -1,11 +1,12 @@
 namespace Facts.Domain.Shared;
 
 using Umpire.Architecture;
+using Umpire.IO;
 
 public sealed record BinIndex(string Bin, IReadOnlyList<BinDll> Dlls, IReadOnlyList<BlockEntry> Entries) {
-    public IReadOnlyList<string> IgnoredFolders { get; init; } = [];
-
     public IReadOnlyList<DefinitionType> Definitions => [.. Dlls.SelectMany(d => d.Definitions)];
+
+    internal IgnoredFolders IgnoredFolders { get; init; } = Umpire.IO.IgnoredFolders.Default;
 
     public BinIndex WithDefinitionFolders(
         Func<string, string> folderOf, Func<string, string?> blockOfAliasedSource) => this with {

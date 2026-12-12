@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.CheckModel;
 
@@ -10,17 +11,17 @@ sealed class TempState : IDisposable {
 
     public string Block => State.Block;
 
-    public CheckInput Load(SampleDefinition definition, params FileFacts[] files) {
+    public CheckInput Load(SampleDefinition definition, params SampleFile[] files) {
         Save(definition, files);
         return Load();
     }
 
-    public void Save(SampleDefinition definition, params FileFacts[] files) {
+    public void Save(SampleDefinition definition, params SampleFile[] files) {
         SampleState.Save(State.Layout.Folder, Definition, definition);
-        State.Save(ProjectFacts.Of("Sample", files));
+        State.Save(Samples.Rows("Sample", files));
     }
 
-    public CheckInput Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });
+    public CheckInput Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? ReportMode.Error });
 
     public void Dispose() => State.Dispose();
 }

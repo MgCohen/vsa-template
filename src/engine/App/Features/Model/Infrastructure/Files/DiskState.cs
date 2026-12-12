@@ -11,6 +11,5 @@ sealed class DiskState : IFileState {
 
     public bool HasNewSources(SourceScope sources) => SourceFiles.HasNew(sources);
 
-    public SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration) =>
-        SourceSearch.Find(file, word, fromLine, isDeclaration);
+    public SourcePosition? Find(string file, string name) => SourceSearch.Find(file, name);
 }

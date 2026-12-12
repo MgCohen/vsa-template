@@ -1,6 +1,7 @@
 namespace CodeCheck.Slices.CheckCode;
 
 using System.Globalization;
+using Umpire.Config;
 
 sealed class RuleOption {
     readonly Func<string, bool> isValid;
@@ -34,6 +35,5 @@ sealed class RuleOption {
 
     internal static bool? ParseBool(string? value) => bool.TryParse(value, out var flag) ? flag : null;
 
-    internal static IReadOnlyList<string>? ParseList(string? value) =>
-        value?.Split(',', ';').Select(item => item.Trim()).Where(item => item.Length > 0).ToArray();
+    internal static IReadOnlyList<string>? ParseList(string? value) => value is null ? null : UmpireConfig.List(value);
 }

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Tests.Shared;
 
 namespace Framework.Tests.Unity;
@@ -7,14 +6,13 @@ namespace Framework.Tests.Unity;
 public sealed class AnalyzerLoadTests {
     const string LongLine = "public sealed class Probe { public string Name { get; } = \"a name that is long\"; }\n";
     const string Config = "umpire.UMP010101.max = 20\n";
-    const string Net8Root = "UMPIRE_NET8_DOTNET_ROOT";
 
     string output = "";
 
     [OneTimeSetUp]
     public void CompileWithTheUnityCompiler() {
         if (Net8Compiler.Find() is not { } compiler) {
-            Assert.Ignore($"No .NET 8 SDK compiler. Install a .NET 8 SDK, or set {Net8Root} "
+            Assert.Ignore($"No .NET 8 SDK compiler. Install a .NET 8 SDK, or set {Net8Dotnet.RootVariable} "
                 + "to the dotnet folder of a .NET 8 SDK, for example the one in a Unity 6 editor.");
             return;
         }
@@ -48,48 +46,29 @@ public sealed class AnalyzerLoadTests {
     public void A_rule_runs_with_the_value_of_the_config_file() =>
         Assert.That(output, Does.Contain("UMP010101").And.Contain("the limit is 20"), output);
 
-    sealed record Net8Compiler(string Dotnet, string Csc, IReadOnlyList<string> References) {
+    sealed record Net8Compiler(Net8Dotnet Dotnet, string Csc, IReadOnlyList<string> References) {
         public static Net8Compiler? Find() => Roots().Select(Of).FirstOrDefault(compiler => compiler is not null);
 
-        public string Compile(string folder, IEnumerable<string> arguments) {
-            var start = new ProcessStartInfo(Dotnet) {
-                WorkingDirectory = folder,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            };
-            start.ArgumentList.Add(Csc);
-            foreach (var argument in arguments) {
-                start.ArgumentList.Add(argument);
+        public string Compile(string folder, IEnumerable<string> arguments) =>
+            Dotnet.Run(folder, [Csc, .. arguments]).Output;
+
+        static IEnumerable<Net8Dotnet> Roots() {
+            if (Net8Dotnet.FromVariable() is { } dotnet) {
+                yield return dotnet;
             }
-            start.Environment["DOTNET_ROOT"] = Path.GetDirectoryName(Dotnet);
-            using var process = Process.Start(start)!;
-            var error = process.StandardError.ReadToEndAsync();
-            var text = process.StandardOutput.ReadToEnd();
-            process.WaitForExit();
-            return text + error.Result;
+            yield return new Net8Dotnet(Path.GetDirectoryName(Environment.ProcessPath)!);
         }
 
-        static IEnumerable<string> Roots() {
-            if (Environment.GetEnvironmentVariable(Net8Root) is { Length: > 0 } root) {
-                yield return root;
-            }
-            yield return Path.GetDirectoryName(Environment.ProcessPath)!;
-        }
-
-        static Net8Compiler? Of(string root) {
-            var dotnet = Path.Combine(root, OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet");
-            var csc = Net8Folders(Path.Combine(root, "sdk"))
+        static Net8Compiler? Of(Net8Dotnet dotnet) {
+            var csc = dotnet.Net8Folders("sdk")
                 .Select(sdk => Path.Combine(sdk, "Roslyn", "bincore", "csc.dll"))
                 .FirstOrDefault(File.Exists);
-            var runtime = Net8Folders(Path.Combine(root, "shared", "Microsoft.NETCore.App")).FirstOrDefault();
-            if (!File.Exists(dotnet) || csc is null || runtime is null) {
+            var runtime = dotnet.Net8Folders("shared", "Microsoft.NETCore.App").FirstOrDefault();
+            if (!File.Exists(dotnet.Executable) || csc is null || runtime is null) {
                 return null;
             }
             string[] references = [Path.Combine(runtime, "System.Runtime.dll"), Path.Combine(runtime, "System.Private.CoreLib.dll")];
             return new Net8Compiler(dotnet, csc, references);
         }
-
-        static IEnumerable<string> Net8Folders(string parent) =>
-            Directory.Exists(parent) ? Directory.EnumerateDirectories(parent, "8.*").Order() : [];
     }
 }

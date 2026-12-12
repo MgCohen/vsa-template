@@ -5,6 +5,7 @@ using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class TrustTests {
     static SampleDefinition Traited => Samples.Layers with {
         Traits = [Samples.Static(Samples.Ui)],
@@ -23,7 +24,7 @@ public sealed class TrustTests {
 
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
-        using var build = new SampleBuild("Ui", "Data");
+        using var build = new SampleBuild();
         build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Data)] });
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Base;\n");
@@ -39,7 +40,7 @@ public sealed class TrustTests {
 
     [Test]
     public void A_helper_with_an_old_user_gives_a_warning() {
-        using var build = new SampleBuild("First", "Second");
+        using var build = new SampleBuild();
         var parent = Samples.Part(Samples.Data, "Data", Samples.Part(Samples.Ui, "Ui") with { Folder = null, Types = [Samples.Name("IUser")] });
         build.Save(Samples.Layers with {
             Parts = [parent], Uses = [], Traits = [Samples.Static(Samples.Data)],
@@ -126,25 +127,16 @@ public sealed class TrustTests {
     }
 
     [Test]
-    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the definition file, so the marks are never empty (F25). See docs/t3-findings.md.")]
-    public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
-        using var build = Wrong();
-        build.Save(Traited, sources: []);
-
-        Assert.That(build.Check().HasErrors, Is.False);
-    }
-
-    [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();
-        build.Save(Traited, CheckMode.Warn);
+        build.Save(Traited, ReportMode.Warn);
 
         Assert.That(build.Check().HasErrors, Is.False);
-        Assert.That(build.Check(CheckMode.Error).HasErrors, Is.True);
+        Assert.That(build.Check(ReportMode.Error).HasErrors, Is.True);
     }
 
     static SampleBuild Wrong() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         build.Save(Traited);
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");

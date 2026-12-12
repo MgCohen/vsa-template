@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Blocks.Infrastructure;
 using Tests.Shared;
+using Umpire.IO;
 
 namespace Engine.Tests;
 
@@ -49,6 +50,19 @@ public sealed class StateFactsTests {
         }
     }
 
+    [Test]
+    public void A_bad_facts_file_does_not_hide_the_other_facts_files() {
+        var block = UnityBlock();
+        try {
+            ProjectFacts(block, "Game", block);
+            File.WriteAllText(Path.Combine(block, "State", "Facts", "Broken.facts.json"), "{ not json");
+
+            Assert.That(StateFacts.Of(block).Roots, Has.Count.EqualTo(1));
+        } finally {
+            TempFolder.Delete(block);
+        }
+    }
+
     static string UnityBlock() {
         var block = TempFolder.Create();
         File.WriteAllText(Path.Combine(block, ".umpireconfig"), "");
@@ -65,11 +79,11 @@ public sealed class StateFactsTests {
             Directory.CreateDirectory(Path.Combine(block, relativeBlock));
             File.WriteAllText(Path.Combine(block, relativeBlock, ".umpireconfig"), "");
         }
-        var path = Path.GetRelativePath(block, Path.Combine(root, "Type.cs")).Replace(Path.DirectorySeparatorChar, '/');
+        var path = PathText.SlashOf(block, Path.Combine(root, "Type.cs"));
         var text = JsonSerializer.Serialize(new Dictionary<string, object> {
             ["version"] = 6,
             ["types"] = new[] { new Dictionary<string, object> { ["local"] = true, ["name"] = "Type", ["assembly"] = project, ["paths"] = new[] { path } } },
         });
-        File.WriteAllText(Path.Combine(folder, project + ".facts.json"), text);
+        SafeFile.Write(Path.Combine(folder, project + ".facts.json"), text, touches: true);
     }
 }

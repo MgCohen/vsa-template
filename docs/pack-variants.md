@@ -162,7 +162,6 @@ using Umpire.Vsa.Definition;
 | `Kernel` is the record `Umpire.Architecture.Blocks.Kernel` and a folder of the pack | 1 |
 | `App` is the record and the namespace `<App>.App` | 1 |
 | `Module` is the record `Umpire.Kernels.Blocks.Module` and the class `Umpire.Kernels.Module` | 3: `using Module = Umpire.Kernels.Blocks.Module;` |
-| `Plugin` is the record and the class `Umpire.Vsa.Composition.Plugin` | 3: `using Plugin = Umpire.Vsa.Definition.Plugin;` |
 | A variant in `Umpire.Vsa.Definition.*` | 2 |
 
 Write each real type with its full name, for example `HasTypes<Umpire.Kernels.Module>()`. Then the file does not import its namespace.
@@ -182,13 +181,13 @@ protected override void Define(Part root, Part kernel) {
 }
 
 protected override void Rules(RuleBook rules) {
-    rules.For<Runners>().Under<Plugin>().Uses<Handlers.Commands>();
+    rules.For<Runners>().Under<Plugin>().Uses<Commands.Handlers>();
 }
 ```
 
 ## `umpire add pack`
 
-`umpire add pack <Name>` writes four files in `App/Packs/<Name>/`:
+`umpire add pack <Name>` writes five files in `App/Packs/<Name>/`: the four files of the table and a `.umpireconfig`, because a facts file binds to the block of its nearest `.umpireconfig` (#610 proposes a binding with no `.umpireconfig`).
 
 | File | Content |
 |---|---|

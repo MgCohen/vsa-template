@@ -3,11 +3,12 @@ using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Tool.Slices.Help;
 using Umpire.Cli.Host;
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class CommandTests {
     [Test]
     public void EachToolRequestIsASealedRecordWithAFormInTheList() {
@@ -74,7 +75,7 @@ public sealed class CommandTests {
         var input = CommandInput.Parse(NewAppRequest.Form, ["Hello", "--source", "a", "--source", "b"]);
 
         Assert.That(input.Name, Is.EqualTo("Hello"));
-        Assert.That(input.All(NewAppRequest.Source), Is.EqualTo(new[] { "a", "b" }));
+        Assert.That(input.All(NewAppRequest.SourceOption), Is.EqualTo(new[] { "a", "b" }));
     }
 
     [TestCase("add", "module", "bad")]
@@ -142,7 +143,7 @@ public sealed class CommandTests {
     static IReadOnlyList<string> FilesAfter(string[] args, string app) {
         var files = new List<string>();
         RunInFolder(args, app, inspect: folder => files.AddRange(Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(folder, file).Replace('\\', '/'))));
+            .Select(file => Repo.SlashOf(folder, file))));
         return files;
     }
 

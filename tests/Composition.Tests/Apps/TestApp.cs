@@ -1,10 +1,11 @@
+using Tests.Apps;
+
 namespace Composition.Tests;
 
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Config;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class TestApp<THost>(params Module[] modules) where THost : AppHost, ITestHost, new() {
     readonly List<Action<IServiceCollection>> configure = [];
@@ -52,22 +53,15 @@ public class TestApp<THost>(params Module[] modules) where THost : AppHost, ITes
     TestBuild Composed(string[] args) {
         var host = CreateHost(args);
         try {
-            var services = host.NewServices();
-            Composer(host.ReadArguments()).Then(new HostStep(host)).Compose(services);
-            var provider = host.NewProvider(services);
-            return new TestBuild(host, provider);
+            return new TestBuild(host, TestComposition.Provider(host, Kernel, Types()));
         } catch {
             host.Dispose();
             throw;
         }
     }
 
-    public IServiceCollection Compose(IServiceCollection services, HostArguments? arguments = null) {
-        Composer(arguments ?? HostArguments.Empty).Then(new HostStep(CreateHost())).Compose(services);
-        return services;
-    }
+    public IServiceCollection Compose(IServiceCollection services, HostArguments? arguments = null) =>
+        TestComposition.Compose(services, CreateHost(), Kernel, Types(), arguments ?? HostArguments.Empty);
 
-    Composer Composer(HostArguments arguments) =>
-        new(Kernel, new AppTypes(new FixedModules([.. modules])), arguments,
-            [new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))]);
+    AppTypes Types() => new(new FixedModules([.. modules]));
 }

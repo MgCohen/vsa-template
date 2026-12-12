@@ -1,5 +1,11 @@
 namespace Umpire.Messages.Contracts;
 
-public interface IHandler;
+public interface IHandler : IBehaviour;
 
-public interface IHandler<in TMessage> : IHandler where TMessage : class;
+public interface IHandler<in TMessage> : IHandler where TMessage : class {
+    Task<Result> HandleAsync(IEnvelope<TMessage> envelope);
+}
+
+public interface IHandler<in TMessage, TResponse> : IHandler where TMessage : class, IMessage<TResponse> {
+    Task<Result<TResponse>> HandleAsync(IEnvelope<TMessage> envelope);
+}

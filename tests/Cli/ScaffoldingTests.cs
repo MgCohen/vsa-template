@@ -1,9 +1,10 @@
-using System.Diagnostics;
 using Tests.Shared;
 using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
+using Umpire.Messages.Contracts;
+using Umpire.Utility;
 
 namespace Cli.Tests;
 
@@ -89,8 +90,9 @@ public sealed class ScaffoldingTests {
     [TestCase("Billing", "billing")]
     [TestCase("CreateInvoice", "create-invoice")]
     [TestCase("HTTPServer", "http-server")]
+    [TestCase("Get2Items", "get2-items")]
     [TestCase("SampleModule", "sample-module")]
-    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(Names.Kebab(name), Is.EqualTo(kebab));
+    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(KebabCase.Of(name), Is.EqualTo(kebab));
 
     [Test]
     public void EachTemplateFileHasOneCommand() {
@@ -113,12 +115,13 @@ public sealed class ScaffoldingTests {
             ("App/Features/SampleModule/Slices/SampleChange/SampleChangeCommand.cs", Command),
             ("App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs", Command),
             ("App/Features/SampleModule/Slices/SampleChange/SampleChangeResult.cs", Command),
+            ("App/Packs/SamplePack/.umpireconfig", Pack),
             ("App/Packs/SamplePack/Definition/SamplePack.Definition.csproj", Pack),
             ("App/Packs/SamplePack/Definition/SamplePackDefinition.cs", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePackKernel.cs", Pack),
             ("App/Plugins/.gitkeep", App),
-            ("App/Plugins/SamplePlugin/Contracts/Commands/SamplePluginStep.cs", Plugin),
+            ("App/Plugins/SamplePlugin/Commands/SamplePluginStep.cs", Plugin),
             ("App/Plugins/SamplePlugin/SamplePluginPlugin.cs", Plugin),
             ("App/Program.cs", App),
             ("App/SampleAppApp.cs", App),
@@ -143,12 +146,8 @@ public sealed class ScaffoldingTests {
 
     [Test]
     public void EachTrackedTemplateFileIsInTheTool() {
-        var git = Process.Start(new ProcessStartInfo("git", "ls-files") {
-            WorkingDirectory = Repo.Path("src", "tooling", "Templates"),
-            RedirectStandardOutput = true,
-        })!;
-        var tracked = git.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        git.WaitForExit();
+        var git = Git.Run(Repo.Path("src", "tooling", "Templates"), "ls-files").EnsureSuccess();
+        var tracked = git.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         Assert.That(Templates.All(), Is.EqualTo(tracked.Where(f => f is not "Directory.Build.props").Order(StringComparer.Ordinal)));
     }
@@ -232,7 +231,7 @@ public sealed class ScaffoldingTests {
         var config = NewApp("Hello").Single(f => f.Path == NugetConfig.FileName).Content;
 
         Assert.That(config, Does.Contain($"<add key=\"umpire\" value=\"{GitHubFeed}\" />"));
-        Assert.That(config, Does.Contain("<add key=\"ClearTextPassword\" value=\"%GITHUB_TOKEN%\" />"));
+        Assert.That(config, Does.Not.Contain("packageSourceCredentials"));
     }
 
     [Test]

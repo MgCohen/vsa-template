@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
+
 public static class StateCheck {
     // The check of one block from State/. In the build job (Projects given), a block with no facts file in State/ is not checked:
     // the analyzer of its projects writes no facts file (no .umpireconfig). With no compile (--model true), it is a failure.
@@ -14,7 +16,8 @@ public static class StateCheck {
                 return report;
             }
             if (own.Count == 0) {
-                report.Describe("skipped", $"State/ has no facts of the block {input.Block}");
+                report.Add(NotChecked(
+                    input.Block, "State/ has no facts of its projects. Build them with the Umpire analyzer"));
                 return report;
             }
             var targets = own.Select(s => s.ProjectFacts.Target).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)
@@ -34,6 +37,11 @@ public static class StateCheck {
         }
         return report;
     }
+
+    public static Finding NotChecked(string block, string reason) =>
+        new(DataCodes.NotChecked, FindingSeverity.Warning, $"The block {block} was not checked: {reason}.") {
+            Kind = FindingKind.Data,
+        };
 
     static Report Check(IEnumerable<ArchCheck> checks, CheckInput app) {
         var report = Report.Of(app);

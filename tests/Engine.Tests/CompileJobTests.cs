@@ -4,12 +4,11 @@ using Jobs.Slices.CompileJob;
 using Microsoft.CodeAnalysis.CSharp;
 using Umpire.CheckModel;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 using UmpireEngine;
 
 namespace Engine.Tests;
 
-[NonParallelizable]
 public sealed class CompileJobTests {
     CompileHost app = null!;
     EngineApp running = null!;
@@ -81,7 +80,7 @@ public sealed class CompileJobTests {
     }
 
     static CompileProject Project(string config) {
-        var project = new CompileProject("Sample", "", config, false, [], [], new ModelSettings(null, null, [], false));
+        var project = new CompileProject("Sample", "", config, [], [], new ModelSettings(null, null, [], false));
         CompileProjects.Add(project, CSharpCompilation.Create("Sample"));
         return project;
     }

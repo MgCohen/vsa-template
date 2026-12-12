@@ -3,8 +3,7 @@ namespace Composition.Tests;
 using Greet;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 [NonParallelizable]
 public sealed class ConsoleHostTests {
@@ -15,6 +14,10 @@ public sealed class ConsoleHostTests {
     [Test]
     public void A_parameter_takes_an_option_with_an_equals_sign_in_any_case() =>
         Assert.That(Run("--NAME=Ann", "--Code=3"), Is.EqualTo(3));
+
+    [Test]
+    public void A_kebab_option_binds_a_parameter_of_two_words() =>
+        Assert.That(Run("--name", "Ann", "--exit-code", "5"), Is.EqualTo(5));
 
     [Test]
     public void A_parameter_with_a_default_value_is_optional() =>

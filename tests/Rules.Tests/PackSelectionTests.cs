@@ -4,12 +4,12 @@ using CodeCheck.Slices.CheckCode;
 
 public sealed class PackSelectionTests {
     const string Request = """
-        public sealed class {|#0:GetItems|} : Umpire.Vsa.Contracts.Requests.IRequest<Items>;
-        public sealed record Items(int Count) : Umpire.Vsa.Contracts.Requests.IResponse;
+        public sealed class {|#0:GetItems|} : Umpire.Messages.Contracts.IRequest<Items>;
+        public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """;
     const string QuietRequest = """
-        public sealed class GetItems : Umpire.Vsa.Contracts.Requests.IRequest<Items>;
-        public sealed record Items(int Count) : Umpire.Vsa.Contracts.Requests.IResponse;
+        public sealed class GetItems : Umpire.Messages.Contracts.IRequest<Items>;
+        public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """;
     const string OtherKernel = """
         public sealed class OtherKernel : Umpire.Kernels.Kernel {
@@ -25,12 +25,12 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task An_app_class_of_the_pack_runs_its_rules() => Analyzer.Verify(Request + """
-        public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.Composition.VsaKernel>;
+        public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.VsaKernel>;
         """, Found());
 
     [Test]
     public Task A_derived_kernel_runs_the_rules_of_its_base_pack() => Analyzer.Verify(Request + """
-        public sealed class EcsKernel : Umpire.Vsa.Composition.VsaKernel;
+        public sealed class EcsKernel : Umpire.Vsa.VsaKernel;
         public sealed class ShopApp : Umpire.Kernels.App<EcsKernel>;
         """, Found());
 
@@ -58,7 +58,7 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task A_project_with_only_a_kernel_of_the_pack_runs_its_rules() => Analyzer.Verify(Request + """
-        public sealed class EcsKernel : Umpire.Vsa.Composition.VsaKernel;
+        public sealed class EcsKernel : Umpire.Vsa.VsaKernel;
         """, Found());
 
     [Test]
@@ -67,7 +67,7 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task Assembly_metadata_that_names_the_pack_architecture_runs_its_rules() => Analyzer.Verify("""
-        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa")]
+        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition")]
         """ + Request, Found());
 
     [Test]
@@ -81,7 +81,7 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task An_entry_in_code_wins_over_the_umpireconfig_key() => Analyzer.Verify(Request + """
-        public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.Composition.VsaKernel>;
+        public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.VsaKernel>;
         """, OtherDefinition, Found());
 
     [Test]
@@ -112,19 +112,19 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task A_launcher_that_implements_the_entry_interface_of_the_pack_runs_its_rules() => Analyzer.Verify(Request + """
-        public sealed class GameLauncher : Umpire.Kernels.IAppEntry<Umpire.Vsa.Composition.VsaKernel>;
+        public sealed class GameLauncher : Umpire.Kernels.IAppEntry<Umpire.Vsa.VsaKernel>;
         """, Found());
 
     [Test]
     public Task An_abstract_class_that_implements_the_entry_interface_is_no_entry() =>
         Analyzer.Verify(QuietRequest + OtherKernel + """
-        public abstract class Launcher : Umpire.Kernels.IAppEntry<Umpire.Vsa.Composition.VsaKernel>;
+        public abstract class Launcher : Umpire.Kernels.IAppEntry<Umpire.Vsa.VsaKernel>;
         """);
 
     [Test]
     public Task A_class_that_implements_the_entry_interface_for_two_packs_gives_an_entry_for_each() =>
         Analyzer.Verify(Request + OtherKernel + """
-        public sealed class GameLauncher : Umpire.Kernels.IAppEntry<OtherKernel>, Umpire.Kernels.IAppEntry<Umpire.Vsa.Composition.VsaKernel>;
+        public sealed class GameLauncher : Umpire.Kernels.IAppEntry<OtherKernel>, Umpire.Kernels.IAppEntry<Umpire.Vsa.VsaKernel>;
         """, Found());
 
     static Microsoft.CodeAnalysis.Testing.DiagnosticResult Found() =>

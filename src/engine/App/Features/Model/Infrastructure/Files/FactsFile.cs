@@ -2,12 +2,13 @@ namespace Umpire.CheckModel;
 
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.Vsa.Infrastructure;
+using Umpire.IO;
 
 public static class FactsFile {
     public static bool Save(string file, FactsId id, ProjectFacts facts) {
         var files = In(FolderOf(file));
-        if (!string.Equals(files.FileOf(id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+        if (!PathText.Equal(files.FileOf(id), PathText.Full(file))) {
             throw new ArgumentException(
                 $"The facts file {file} does not have the name of its id {id.Name}.", nameof(file));
         }
@@ -29,6 +30,7 @@ public static class FactsFile {
         return facts with {
             Root = BlockPath.Full(root),
             Files = [.. facts.Files.Select(file => file with { Path = PathOf(from, root, file.Path) }).OrderBy(f => f.Path, StringComparer.Ordinal)],
+            Types = [.. facts.Types.Select(type => type with { Paths = [.. type.Paths.Select(path => PathOf(from, root, path)).OrderBy(p => p, StringComparer.Ordinal)] })],
             NotCompiled = [.. facts.NotCompiled.Select(path => PathOf(from, root, path))],
         };
     }
@@ -39,5 +41,5 @@ public static class FactsFile {
     static string FolderOf(string file) => Path.GetDirectoryName(Path.GetFullPath(file))!;
 
     static string PathOf(string from, string root, string path) =>
-        RelativePath.Of(root, BlockPath.In(from, path)).Replace(Path.DirectorySeparatorChar, '/');
+        PathText.SlashOf(root, BlockPath.In(from, path));
 }

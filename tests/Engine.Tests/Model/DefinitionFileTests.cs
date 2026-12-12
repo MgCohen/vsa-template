@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace CheckModel.Tests;
 
 using System.Text.RegularExpressions;
@@ -20,7 +22,7 @@ public sealed class DefinitionFileTests {
             Assert.That(saved.Version, Is.EqualTo(DefinitionData.CurrentVersion));
             Assert.That(saved.NameType.FullName, Is.EqualTo("Umpire.Vsa.Definition.VsaDefinition"));
             Assert.That(saved.Parts, Is.Not.Empty);
-            Assert.That(saved.KernelName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+            Assert.That(saved.KernelName, Is.EqualTo("Umpire.Vsa.VsaKernel"));
             Assert.That(text, Does.Not.Contain("\"sources\""));
         });
     }
@@ -42,7 +44,7 @@ public sealed class DefinitionFileTests {
         using var root = new TempRoot();
         var app = Directory.CreateDirectory(Path.Combine(root.State, "..", "Work", "App")).FullName;
         File.WriteAllText(Path.Combine(app, UmpireConfig.FileName),
-            "[umpire.paths]\nstate = \"../State\"\ndefinitions = \"Defs\"\nstamps = \"Marks\"\n");
+            "[umpire.paths]\nstate = \"../State\"\ndefinitions = \"Defs\"\n");
         var state = StateFiles.Of(app)!;
 
         var file = DefinitionFile.Write(new VsaDefinition(), state.Layout);
@@ -50,7 +52,6 @@ public sealed class DefinitionFileTests {
         Assert.Multiple(() => {
             Assert.That(Path.GetDirectoryName(file), Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Defs"))));
             Assert.That(StateFiles.Of(app)!.Definitions.Select(d => d.File), Is.EqualTo(new[] { file }));
-            Assert.That(StateLayout.For(state.Folder, app).Stamps, Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Marks"))));
         });
     }
 
@@ -86,7 +87,7 @@ public sealed class DefinitionFileTests {
         Assert.That(text, Does.Not.Contain("\"kernel\""));
     }
 
-    [TestCase("\"concept\": 1", "\"concept\": 99", "type index 99")]
+    [TestCase("\"concept\": \"", "\"concept\": \"Missing", "no type with the name Missing")]
     [TestCase("\"id\": \"Ui\"", "\"id\": \"Missing:Ui\"", "parent id Missing")]
     public void A_bad_architecture_file_gives_a_format_error(string from, string to, string text) {
         var file = SampleData.Of(Samples.Layers).Write();
@@ -98,7 +99,7 @@ public sealed class DefinitionFileTests {
     }
 
     sealed class TempRoot : IDisposable {
-        readonly string folder = Directory.CreateTempSubdirectory("arch").FullName;
+        readonly string folder = TempFolder.Create();
 
         public TempRoot() {
             File.WriteAllText(Path.Combine(folder, ".umpireconfig"), "");
@@ -107,6 +108,6 @@ public sealed class DefinitionFileTests {
 
         public string State { get; }
 
-        public void Dispose() => Directory.Delete(folder, recursive: true);
+        public void Dispose() => TempFolder.Delete(folder);
     }
 }

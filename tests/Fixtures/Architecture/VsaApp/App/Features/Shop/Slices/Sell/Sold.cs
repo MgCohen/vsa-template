@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Shop.Slices.Sell;
 
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 
 public sealed record Sold : IntegrationEvent;

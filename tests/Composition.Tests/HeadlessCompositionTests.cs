@@ -7,7 +7,6 @@ using Answers.Slices.ListAll;
 using Echo;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Kernels;
 
 public sealed class HeadlessCompositionTests {
@@ -27,7 +26,7 @@ public sealed class HeadlessCompositionTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
 
-        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:"));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two nearest responders:"));
     }
 
     [Test]

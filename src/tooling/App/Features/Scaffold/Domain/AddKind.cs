@@ -1,6 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
+using Umpire.Utility;
 
 sealed record AddKind(
     string Noun,
@@ -22,7 +23,7 @@ sealed record AddKind(
         Templates.Module,
         Folder: "App/Features",
         IsModule: true,
-        NextStep: name => $"The page of the module is /{Names.Kebab(name)}.");
+        NextStep: name => $"The page of the module is /{KebabCase.Of(name)}.");
 
     public static readonly AddKind Plugin = new(
         "plugin",

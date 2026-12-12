@@ -1,1141 +1,212 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Notes.Tests"},
   "projectFile": "App/Tests/Notes.Tests.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [
-    "App/Tests/Usings.cs"
+  "filesWithNoType": ["App/Tests/Usings.cs"],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "NSubstitute",
+    "Notes",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Architecture",
+    "Umpire.Check",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa",
+    "Umpire.Vsa.Definition"
   ],
   "types": [
     {
-      "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute, Notes.Tests",
-      "local": true,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute"
     },
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NSubstitute.Arg, NSubstitute",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NSubstitute.ExceptionExtensions.ExceptionExtensions, NSubstitute",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.Assert, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.Constraints.ConstraintExpression, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.Has, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.Is, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.NUnitAttribute, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "NUnit.Framework.NUnitAttribute@nunit.framework",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        "base System.Attribute@System.Runtime"
       ]
     },
     {
-      "ref": "NUnit.Framework.TestAttribute, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "NUnit.Framework.TestAttribute@nunit.framework",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
-          "args": []
-        }
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
       ]
     },
     {
-      "ref": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Domain.Note, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Domain.NoteId, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.NotebookModule, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Notes.Tests.CreateNotePublisherTests, Notes.Tests",
-      "local": true,
-      "paths": [
-        "App/Tests/CreateNotePublisherTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'bus'"
-      ],
+      "ref": "Notes.Tests.CreateNotePublisherTests",
+      "paths": ["App/Tests/CreateNotePublisherTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'bus'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Failure_of_the_publisher_stops_the_request()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "bus"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "Failure_of_the_publisher_stops_the_request"
-        },
-        {
-          "kind": "Use",
-          "target": "NSubstitute.Arg, NSubstitute",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NSubstitute.ExceptionExtensions.ExceptionExtensions, NSubstitute",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.TimeoutException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "expose:public:'Failure_of_the_publisher_stops_the_request()' System.Void@System.Runtime",
+        "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "memberAttribute:'Failure_of_the_publisher_stops_the_request' NUnit.Framework.TestAttribute@nunit.framework",
+        "use NSubstitute.Arg@NSubstitute",
+        "use NSubstitute.ExceptionExtensions.ExceptionExtensions@NSubstitute",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.NoteCreated@Notes",
+        "use System.Guid@System.Runtime",
+        "use System.Threading.CancellationToken@System.Runtime",
+        "use System.TimeoutException@System.Runtime",
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts"
       ]
     },
     {
-      "ref": "Notes.Tests.CreateNoteTests, Notes.Tests",
-      "local": true,
-      "paths": [
-        "App/Tests/CreateNoteTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Notes.Tests.CreateNoteTests",
+      "paths": ["App/Tests/CreateNoteTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Creates_the_note_and_publishes_NoteCreated()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Empty_title_fails_and_saves_nothing()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "Creates_the_note_and_publishes_NoteCreated"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "Empty_title_fails_and_saves_nothing"
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "expose:public:'Creates_the_note_and_publishes_NoteCreated()' System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'Empty_title_fails_and_saves_nothing()' System.Threading.Tasks.Task@System.Runtime",
+        "memberAttribute:'Creates_the_note_and_publishes_NoteCreated' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'Empty_title_fails_and_saves_nothing' NUnit.Framework.TestAttribute@nunit.framework",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use NUnit.Framework.Is@nunit.framework",
+        "use Notes.Features.Notebook.Domain.Note@Notes",
+        "use Notes.Features.Notebook.Domain.NoteId@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.NoteCreated@Notes",
+        "use System.Boolean@System.Runtime",
+        "use System.Guid@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.String@System.Runtime",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
+        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Notes.Tests.DeleteNoteTests, Notes.Tests",
-      "local": true,
-      "paths": [
-        "App/Tests/DeleteNoteTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Notes.Tests.DeleteNoteTests",
+      "paths": ["App/Tests/DeleteNoteTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Deletes_the_note_and_publishes_NoteDeleted()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Unknown_note_fails()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "Deletes_the_note_and_publishes_NoteDeleted"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "Unknown_note_fails"
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "expose:public:'Deletes_the_note_and_publishes_NoteDeleted()' System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'Unknown_note_fails()' System.Threading.Tasks.Task@System.Runtime",
+        "memberAttribute:'Deletes_the_note_and_publishes_NoteDeleted' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'Unknown_note_fails' NUnit.Framework.TestAttribute@nunit.framework",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use NUnit.Framework.Is@nunit.framework",
+        "use Notes.Features.Notebook.Domain.AuthorId@Notes",
+        "use Notes.Features.Notebook.Domain.Note@Notes",
+        "use Notes.Features.Notebook.Domain.NoteId@Notes",
+        "use Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest@Notes",
+        "use Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse@Notes",
+        "use Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted@Notes",
+        "use System.Boolean@System.Runtime",
+        "use System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
+        "use System.Guid@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.String@System.Runtime",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
+        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Notes.Tests.MicrosoftTestingPlatformApplication, Notes.Tests",
-      "local": true,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Notes.Tests.MicrosoftTestingPlatformApplication"
     },
     {
-      "ref": "Notes.Tests.MicrosoftTestingPlatformEntryPoint, Notes.Tests",
-      "local": true,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Notes.Tests.MicrosoftTestingPlatformEntryPoint"
     },
     {
-      "ref": "Notes.Tests.NotebookPresenterTests, Notes.Tests",
-      "local": true,
-      "paths": [
-        "App/Tests/NotebookPresenterTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Notes.Tests.NotebookPresenterTests",
+      "paths": ["App/Tests/NotebookPresenterTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "By_default_a_unit_test_records_the_event_and_runs_no_handler()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_presenter_of_another_scope_does_not_get_the_event()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_presenter_shows_the_note_from_the_event_of_its_own_request()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "By_default_a_unit_test_records_the_event_and_runs_no_handler"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_presenter_of_another_scope_does_not_get_the_event"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_presenter_shows_the_note_from_the_event_of_its_own_request"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Constraints.ConstraintExpression, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Has, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "expose:public:'A_unit_test_records_the_event_and_runs_its_handlers()' System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'The_presenter_of_another_scope_does_not_get_the_event()' System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'The_presenter_shows_the_note_from_the_event_of_its_own_request()' System.Threading.Tasks.Task@System.Runtime",
+        "memberAttribute:'A_unit_test_records_the_event_and_runs_its_handlers' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'The_presenter_of_another_scope_does_not_get_the_event' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'The_presenter_shows_the_note_from_the_event_of_its_own_request' NUnit.Framework.TestAttribute@nunit.framework",
+        "use Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use NUnit.Framework.Constraints.ConstraintExpression@nunit.framework",
+        "use NUnit.Framework.Has@nunit.framework",
+        "use NUnit.Framework.Is@nunit.framework",
+        "use Notes.Features.Notebook.Presenters.NoteItem@Notes",
+        "use Notes.Features.Notebook.Presenters.NotebookPresenter@Notes",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.String@System.Runtime",
+        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
+        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Notes.Tests.NotesArchitectureTests, Notes.Tests",
-      "local": true,
-      "paths": [
-        "App/Tests/NotesArchitectureTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Notes.Tests.NotesArchitectureTests",
+      "paths": ["App/Tests/NotesArchitectureTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Vsa.Testing.Unit",
-          "args": [
-            "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "A_request_binds_to_the_request_contracts_of_its_slice()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "An_event_does_not_use_the_infrastructure()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_module_class_binds_to_the_module_root()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_presenter_uses_an_event_of_its_module()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "A_request_binds_to_the_request_contracts_of_its_slice"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "An_event_does_not_use_the_infrastructure"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_module_class_binds_to_the_module_root"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_presenter_uses_an_event_of_its_module"
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteRepository, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.NotebookModule, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
+        "expose:public:'A_request_binds_to_the_request_contracts_of_its_slice()' System.Void@System.Runtime",
+        "expose:public:'An_event_does_not_use_the_infrastructure()' System.Void@System.Runtime",
+        "expose:public:'The_module_class_binds_to_the_module_root()' System.Void@System.Runtime",
+        "expose:public:'The_presenter_uses_an_event_of_its_module()' System.Void@System.Runtime",
+        "memberAttribute:'A_request_binds_to_the_request_contracts_of_its_slice' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'An_event_does_not_use_the_infrastructure' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'The_module_class_binds_to_the_module_root' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'The_presenter_uses_an_event_of_its_module' NUnit.Framework.TestAttribute@nunit.framework",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use NUnit.Framework.Is@nunit.framework",
+        "use Notes.Features.Notebook.NotebookModule@Notes",
+        "use Notes.Features.Notebook.Presenters.NotebookPresenter@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest@Notes",
+        "use Notes.Features.Notebook.Slices.CreateNote.NoteCreated@Notes",
+        "use System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.Decision@Umpire.Check",
+        "use Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Notes.Tests.SelfRegisteredExtensions, Notes.Tests",
-      "local": true,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Notes.Tests.SelfRegisteredExtensions"
     },
     {
-      "ref": "System.Attribute, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Guid, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int32, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Linq.Enumerable, System.Linq",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationToken, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.TimeoutException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Void, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Permission, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     }
-  ],
-  "id": {
-    "project": "Notes.Tests"
-  }
+  ]
 }

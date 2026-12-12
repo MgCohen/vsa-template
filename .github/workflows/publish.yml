@@ -1,4 +1,5 @@
-# Packs all framework packages with one version and pushes them to GitHub Packages.
+# The one workflow of main: it runs the full test set, then packs all framework packages with one version and pushes
+# them to GitHub Packages.
 # Each push to main publishes the next preview: the highest v<base>-preview.<n> tag plus one, with <base> from
 # Directory.Build.props. The workflow pushes that tag before the packages, so a failed run does not give the
 # same number to a different commit. If the commit already has a preview tag, a rerun uses that version again.
@@ -21,6 +22,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      # The .NET 8 tests (Net8EngineTests, AnalyzerLoadTests, ArchiveTests) need a dotnet folder with only .NET 8.
+      UMPIRE_NET8_DOTNET_ROOT: ${{ github.workspace }}/../dotnet8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,16 +40,23 @@ jobs:
           path: |
             ~/.nuget/packages
             ~/.cache/ms-playwright
-          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
+          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props') }}
           restore-keys: test-${{ runner.os }}-
 
-      # The same test step as CI. It is the full set of docs/testing.md, in Debug, because the fixture tests
-      # expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.
+      # A separate dotnet folder with only the .NET 8 SDK, as in a Unity 6000.6 editor. The global dotnet stays as it is.
+      - name: Install the .NET 8 folder
+        run: |
+          curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+          bash dotnet-install.sh --channel 8.0 --install-dir "$UMPIRE_NET8_DOTNET_ROOT" --no-path
+          rm dotnet-install.sh
+
+      # The same test step as CI, and the one test run on main: CI runs only on the trunk. It is the full set of
+      # docs/testing.md, in Debug, because the fixture tests expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.
       # The runner image has the system packages of Chromium, so the install needs no --with-deps (16 s, was up to 456 s).
       - name: Test
         run: |
           dotnet run solution.cs
-          dotnet build Umpire.slnx
+          dotnet build Umpire.slnx -p:UmpireRunEngine=true
           pwsh artifacts/bin/Browser.Tests/debug/playwright.ps1 install chromium
           dotnet test Umpire.slnx --no-build
 

@@ -68,9 +68,9 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|---|---|
 | F1 | Facts top fields for T1 | 1 | Fixed: version 6 |
 | F2 | Base chains in one facts file | 1 | Design change |
-| F3 | Lines of findings | 1 | Text search, 2 tests ignored |
+| F3 | Lines of findings | 1 | Text search; the ignored tests are deleted (cleanup PR 1.5) |
 | F4 | Files of uses | 1 | Binding has all files, 1 test ignored |
-| F5 | Member names | 1 | Fixed: version 7, 5 tests ignored |
+| F5 | Member names | 1 | Fixed: version 7; the ignored tests are deleted (cleanup PR 1.5) |
 | F6 | Generated files | 1 | Test changed |
 | F7 | Freshness of library facts | 1 | Fixed in CR35: facts next to the DLL |
 | F8 | Architecture selection by kernel | 1 | Fixed: chain from all State facts |
@@ -90,7 +90,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F22 | Compile check with no concept facts | 3 | Fixed by F21 |
 | F23 | Matches on the part rows | 3 | Design change |
 | F24 | Order of the rules | 3 | Uses, counts, traits |
-| F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
+| F25 | Definition sources | 3 | Facts of the definition project; the ignored test is deleted (cleanup PR 1.5) |
 | F26 | Old definition files | 3 | Not read |
 | F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
 | F28 | Gaps of the parity oracle | 3 | Closed: oracle removed |
@@ -146,12 +146,12 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** two relations differ from the agreed shape.
   - `implements` lists all interfaces of a type, also the inherited interfaces.
   - The `args` of the `base` relation also hold the type arguments of the deeper base types.
-- **Cause:** the engine reads the full base chain and all interfaces of a type (`TypeContent.Bases`, `AllInterfaces`, `BaseArguments`). An outside entry has no interface list. So one facts file must give the full chain.
+- **Cause:** the engine reads the full base chain and all interfaces of a type (`Lineage`, from the `base` and `implements` relations of the rows). An outside entry has no interface list. So one facts file must give the full chain.
 - **Disabled:** none. An outside entry in the base chain of a local type gets a `base` relation to the next type of that chain.
 - **Effects on the rules after a read:**
   - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
   - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
-  - The position of an argument in `TypeShape.Types` can differ from the old position.
+  - The position of an argument in the `args` of a relation can differ from the old position.
 - **Open:** a closed interface of a base type needs the type parameters of the base and the positions of the type arguments. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the position of each type argument of a relation (a design item).
 - **Fix needs:** type parameters in the facts, then only the direct interfaces in `implements`.
 
@@ -160,7 +160,7 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** the facts have no line and no column (K11). A finding of the check (CLI) had the line of the fact.
 - **Cause:** K11.
 - **Disabled:** `Rules.PositionOf` searches the source file when the check reports a finding. A type finding gets the line of the type declaration. A use finding gets the first line with the name of the used type, after the declaration. For DLL facts, the test expectations use the declaration line, not the first sequence point. The analyzer of the compile still has exact lines.
-- **Ignored tests:** `RuleTests.A_use_that_no_rule_allows_is_a_finding_at_the_line_of_the_use`, `ModelJobTests.A_finding_is_a_line_with_the_file_the_line_and_the_code`. They have no source file on disk.
+- **Ignored tests:** `RuleTests.A_use_that_no_rule_allows_is_a_finding_at_the_line_of_the_use`. It has no source file on disk. `ModelJobTests.A_finding_is_a_line_with_the_file_the_line_and_the_code` is deleted (cleanup PR 1.5): use rules are not checked (#226).
 - **Fix needs:** a decision about the position of a use finding (text search, or a line in the facts as a detail).
 
 ## F4: files of uses
@@ -182,7 +182,7 @@ The items below still need a fix. The full text of each item is in its section.
   - `VsaAppTests.The_VSA_app_gives_the_finding_of_each_case`: the 3 Immutable cases.
   - `RuleTests.The_immutable_trait_reads_a_nested_type_and_names_the_members`.
 - **Fixed:** version 7. The tag `mutable` is a tag object with its members (`MutableTag`), and `expose` and `member-attribute` have the field `member`. `RuleTests.The_immutable_trait_reads_a_nested_type_and_names_the_members` and the 3 Immutable cases of `VsaAppTests` run again.
-- **Still ignored:** the 4 exposure tests of `BadAppTests` (5 cases in one of them): `FixtureApps` reads DLL facts, and the DLL reader makes no members. They need the fixture on analyzer facts (B2 removes the DLL reader). `The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method` (5 cases): a `use` relation has no member, because no rule reads the member of a use.
+- **Still ignored:** the 4 exposure tests of `BadAppTests` (5 cases in one of them): `FixtureApps` reads DLL facts, and the DLL reader makes no members. They need the fixture on analyzer facts (B2 removes the DLL reader). `The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method` (5 cases) is deleted with its fixture `ArchiveInvoice` (cleanup PR 1.5): the DLL facts of the fixture have no members, and no rule reads the member of a use (#226).
 - **Fix needs:** none in the facts.
 
 ## F6: generated files
@@ -190,6 +190,7 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** `paths` holds only the written source files. A type in only generated files has no path, so the check reads it as unplaced. A generated part of a partial type is not a file of the type.
 - **Changed test:** `GeneratedFileTests.A_partial_type_with_a_generated_part_is_in_the_folder_of_its_written_file` expects one file.
 - **Fix needs:** none, if the design stays. The writer does not write the uses of generated files and the compiler-made members.
+- **D1b:** the compile job reads such a type as the facts file check does. A local type with no path gives no kernel, no source type and no concept chain. So its type arguments do not count for `TakenBy<T>()`.
 
 ## F7: freshness of library facts
 
@@ -238,16 +239,16 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F12: type place rules
 
-- **Break:** the export writes no place rule. `Definition.Places` is empty, and `ResolvedDefinition.Places` gets no statement. The engine check `ReferenceCheck.TypePlaces` (`UMP020304`) and the framework check `ContentCheck.Places` find nothing.
+- **Break:** the export writes no place rule. `Definition.Places` is empty, so the engine check `ReferenceCheck.TypePlaces` (`UMP020304`) finds nothing. Since cleanup PR 1.5, `ResolvedDefinition.Places` has the statements of the compiler again, so the framework check `ContentCheck.Places` (`ArchitectureTest`) reads them.
 - **Cause:** the type place rules item of the T3 design.
-- **Disabled:** `DefinitionExport` writes `[]` for `Places`. `ResolvedDefinition` gives `[]` to `ContentCheck.Places`. The API `rules.Type<T>().OnlyIn<S>()` stays, and the compiler still validates each place rule.
+- **Disabled:** `DefinitionExport` writes `[]` for `Places`. The API `rules.Type<T>().OnlyIn<S>()` stays, and the compiler still validates each place rule.
 - **Ignored tests:**
   - `ContentPlaceTests.A_derived_attribute_is_an_owned_attribute`.
   - `ContentTests`: `An_attribute_in_another_part_fails`, `A_type_with_two_places_can_be_in_each_of_them`, `Two_place_rules_of_one_type_join_their_places`, `A_use_of_a_type_in_another_part_fails`, `A_base_class_is_a_use`, `The_type_itself_is_not_a_use`, `A_place_rule_of_a_concept_keeps_the_places_under_the_concept`, `The_place_check_reads_a_nested_type`, `A_generic_attribute_matches_its_closed_form`. Three of them expect no finding. They pass with no rule, so they test nothing.
   - `BadAppTests`: `An_attribute_on_a_member_of_another_part_gives_UMP020304`, `A_use_of_an_external_type_in_a_lambda_outside_its_places_gives_UMP020304`.
 - **Changed test:** `DefinitionExportTests.Each_statement_of_the_data_has_the_text_of_the_definition` expects an empty `Places` list.
 - **Not ignored:** `ContentTests.A_place_rule_of_a_concept_refuses_a_place_outside_the_concept` (the compiler still refuses the rule). `ContentFactsTests` has a place rule, but no test of it fails.
-- **Fix needs:** the design of the type place rules item. Then restore the export (`DefinitionExport.Place`, in the history of this PR) and the input of `ContentCheck.Places`.
+- **Fix needs:** the design of the type place rules item. Then restore the export (`DefinitionExport.Place`, in the history of this PR).
 
 ## F13: text of a match finding
 
@@ -369,7 +370,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`, since PR 4 `Architecture.Inputs.Sources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. With no definition project, the mark is the definition file, which is always current. Thus the text "the definition file has no sources" does not occur.
 - **Cause:** the design removes `sources`.
 - **Disabled:** selection (a) (`StateFiles.ByDefinitionFolder`) selects the architecture whose type is a local type of the definition facts, else the architecture that names a local type (a pack, for example `PackDefinition` with the kernel concepts of the pack).
-- **Ignored tests:** `TrustTests.A_block_file_with_no_mark_of_the_definition_gives_warnings`.
+- **Deleted test (cleanup PR 1.5):** `TrustTests.A_block_file_with_no_mark_of_the_definition_gives_warnings`: the marks are never empty by design.
 - **Changed tests:** `TrustTests.An_old_definition_file_gives_warnings` sets the write time of the definition file explicitly, before and after the facts file. `SampleState` writes the facts file first, then the definition file one second later.
 - **Fix needs:** a decision if a definition from a package needs a mark (the old mark was the definition DLL).
 

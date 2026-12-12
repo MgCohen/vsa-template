@@ -3,8 +3,9 @@ namespace Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Files;
+using Umpire.IO;
 
 sealed class NewAppHandler : ToolHandler<NewAppRequest, NewAppResponse> {
     internal static IReadOnlyList<TextFile> Files(string name, IReadOnlyList<string> sources, string version) =>
@@ -18,7 +19,7 @@ sealed class NewAppHandler : ToolHandler<NewAppRequest, NewAppResponse> {
         var block = Path.GetFullPath(name);
         var version = ToolVersion.Current;
         var central = CentralVersions.Above(Path.GetDirectoryName(block)!);
-        var plan = SetupTasks.Plan(Context(name, block, request.Sources, version, central));
+        var plan = SetupTasks.Plan(Context(name, block, request.Source, version, central));
         Console.WriteLine($"Making the app {name} (Umpire {version}):");
         NewFiles.Write(
             block,

@@ -1,29 +1,32 @@
+using System.Security.Cryptography;
+using System.Text;
 using Blocks;
 using Build;
-using Changes;
 using CodeCheck;
 using Facts;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Jobs;
+using Jobs.Infrastructure;
 using Jobs.Slices.BuildJob;
 using Jobs.Slices.CheckJob;
 using LoadApp;
 using Model;
 using Microsoft.Extensions.DependencyInjection;
 using Operations;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Versions;
 using Tests.Shared;
 using Umpire.Engine.Versions;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using Umpire.Kernels;
 using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RunEngineTests {
     const string RulesSkipped =
         "umpire-engine: UMP030002: ExportModel skipped, because an earlier operation failed.";
@@ -37,7 +40,7 @@ public sealed class RunEngineTests {
             .Select(module => module.Name);
 
         Assert.That(modules, Is.EqualTo(new[] {
-            "Facts", "Operations", "Blocks", "Build", "Changes", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
+            "Blocks", "Build", "CodeCheck", "Facts", "Jobs", "LoadApp", "Model", "Operations", "Versions" }));
     }
 
     [Test]
@@ -86,7 +89,7 @@ public sealed class RunEngineTests {
 
     [Test]
     public async Task The_engine_finds_no_errors_in_Notes() {
-        var result = await Run();
+        var result = ConsoleReport.Of(await ReportOfACheck());
 
         Assert.That(result.ExitCode, Is.Zero, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.Contains(": error "));
@@ -94,18 +97,15 @@ public sealed class RunEngineTests {
 
     [Test]
     public async Task An_Umpire_version_that_is_not_the_engine_version_gives_UMP030401_and_skips_the_load() {
-        var root = TempFolder.Create();
-        try {
-            File.WriteAllText(Path.Combine(root, "Old.csproj"), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Umpire.Vsa" Version="0.0.1" /></ItemGroup></Project>""");
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        File.WriteAllText(Path.Combine(root, "Old.csproj"), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Umpire.Vsa" Version="0.0.1" /></ItemGroup></Project>""");
 
-            var result = await Run(block: root);
+        var result = await Run(block: root);
 
-            Assert.That(result.ExitCode, Is.EqualTo(1));
-            Assert.That(result.Lines, Has.One.Contains("error UMP030401").And.Contains("Old.csproj: Umpire.Vsa 0.0.1"));
-            Assert.That(result.Lines, Has.One.Contains("UMP030002: LoadApp skipped, because an earlier operation failed."));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(result.ExitCode, Is.EqualTo(1));
+        Assert.That(result.Lines, Has.One.Contains("error UMP030401").And.Contains("Old.csproj: Umpire.Vsa 0.0.1"));
+        Assert.That(result.Lines, Has.One.Contains("UMP030002: LoadApp skipped, because an earlier operation failed."));
     }
 
     [TestCase("", null, "warning")]
@@ -113,68 +113,61 @@ public sealed class RunEngineTests {
     [TestCase("umpire.check.mode = \"Error\"", ReportMode.Warn, "warning")]
     [TestCase("", ReportMode.Error, "error")]
     public async Task The_default_mode_is_Warn_and_the_key_or_the_flag_selects_Error(string config, ReportMode? mode, string severity) {
-        var root = TempFolder.Create();
-        try {
-            File.WriteAllText(Path.Combine(root, ".umpireconfig"), config);
-            File.WriteAllText(Path.Combine(root, "Old.csproj"), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Umpire.Vsa" Version="0.0.1" /></ItemGroup></Project>""");
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        File.WriteAllText(Path.Combine(root, ".umpireconfig"), config);
+        File.WriteAllText(Path.Combine(root, "Old.csproj"), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Umpire.Vsa" Version="0.0.1" /></ItemGroup></Project>""");
 
-            var result = await Run(block: root, mode: mode);
+        var result = await Run(block: root, mode: mode);
 
-            Assert.That(result.ExitCode, Is.EqualTo(severity == "error" ? 1 : 0));
-            Assert.That(result.Lines, Has.One.Contains($"{severity} UMP030401"));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(result.ExitCode, Is.EqualTo(severity == "error" ? 1 : 0));
+        Assert.That(result.Lines, Has.One.Contains($"{severity} UMP030401"));
+        var notes = result.Lines.Count(line => line.Contains("UMP030006: "));
+        Assert.That(notes, Is.EqualTo(severity == "warning" ? 1 : 0));
     }
 
     [Test]
     public async Task With_no_block_the_engine_uses_the_nearest_check_entry_above_the_project() {
-        var root = TempFolder.Create();
-        try {
-            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
-            var project = Directory.CreateDirectory(Path.Combine(root, "App", "Host")).FullName;
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"");
+        var project = Directory.CreateDirectory(Path.Combine(root, "App", "Host")).FullName;
 
-            var result = await Run(project: project);
+        var result = await Run(project: project);
 
-            Assert.That(result.Lines, Has.One.Contains("error UMP030501").And.Contains($"under the block folder {Path.GetFullPath(root)}"));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(result.Lines, Has.One.Contains("error UMP030501").And.Contains($"under the block folder {Path.GetFullPath(root)}"));
     }
 
     [Test]
     public async Task With_no_check_entry_and_no_block_the_run_gives_UMP030303_and_runs_no_other_step() {
-        var project = TempFolder.Create();
-        try {
-            var result = await Run(project: project, bin: project);
+        using var temp = TempScope.Create();
+        var project = temp.Path;
+        var result = await Run(project: project, bin: project);
 
-            Assert.That(result.ExitCode, Is.EqualTo(1));
-            Assert.That(result.Lines, Has.One.Contains("error UMP030303: No check entry is in"));
-            Assert.That(result.Lines, Has.None.Contains("UMP030002"));
-        } finally {
-            TempFolder.Delete(project);
-        }
+        Assert.That(result.ExitCode, Is.EqualTo(1));
+        Assert.That(result.Lines, Has.One.Contains("error UMP030303: No check entry is in"));
+        Assert.That(result.Lines, Has.None.Contains("UMP030002"));
     }
 
     [TestCase("src", "packs", "Vsa")]
     [TestCase("tests", "Fixtures", "Blocks", "App", "Packs", "Alpha")]
     [TestCase("tests", "Fixtures", "PackVariant", "App", "Packs", "Ecs")]
     public async Task A_pack_block_passes_its_own_check(params string[] folder) {
-        var result = await Run(project: Repo.Path(folder));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path(folder)));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_a_block_with_inner_blocks() {
-        var result = await Run(project: Repo.Path("tests", "Fixtures", "Blocks"));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "Blocks")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_an_app_with_its_own_pack_variant() {
-        var result = await Run(project: Repo.Path("tests", "Fixtures", "PackVariant"));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "PackVariant")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
@@ -203,8 +196,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "ShellApp"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCodes.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCodes.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCodes.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCodes.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));
@@ -216,8 +209,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "OpenHost"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCodes.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCodes.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCodes.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCodes.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));
@@ -227,18 +220,15 @@ public sealed class RunEngineTests {
     [TestCase(null, 2)]
     [TestCase(false, 0)]
     public async Task The_project_checks_flag_stops_the_project_warnings(bool? projectChecks, int warnings) {
-        var block = TempFolder.Create();
-        try {
-            File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
-            File.WriteAllText(Path.Combine(block, "First.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
-            File.WriteAllText(Path.Combine(block, "Second.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+        using var temp = TempScope.Create();
+        var block = temp.Path;
+        File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"");
+        File.WriteAllText(Path.Combine(block, "First.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+        File.WriteAllText(Path.Combine(block, "Second.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
 
-            var result = await Run(project: block, projectChecks: projectChecks);
+        var result = await Run(project: block, projectChecks: projectChecks);
 
-            Assert.That(result.Lines.Count(line => line.Contains("UMP030305")), Is.EqualTo(warnings), string.Join("\n", result.Lines));
-        } finally {
-            TempFolder.Delete(block);
-        }
+        Assert.That(result.Lines.Count(line => line.Contains("UMP030305")), Is.EqualTo(warnings), string.Join("\n", result.Lines));
     }
 
     [Test]
@@ -260,49 +250,41 @@ public sealed class RunEngineTests {
     }
 
     [Test]
-    public void With_fail_fast_a_step_that_throws_stops_the_run() {
-        var root = TempFolder.Create();
-        try {
-            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.UMP010101.max = 60\n[*.cs]\n");
-
-            Assert.CatchAsync(() => Run(block: root, failFast: true));
-        } finally {
-            TempFolder.Delete(root);
-        }
-    }
+    public void With_fail_fast_a_step_that_throws_stops_the_run() =>
+        Assert.CatchAsync(() => Run(bin: Path.Combine(Notes, "missing-bin"), failFast: true));
 
     [Test]
     public async Task A_umpireconfig_file_that_is_not_TOML_stops_the_run_with_the_line_of_the_error() {
-        var root = TempFolder.Create();
-        try {
-            var file = Path.Combine(root, ".umpireconfig");
-            File.WriteAllText(file, "umpire.UMP010101.max = 60\n[*.cs]\n");
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        var file = Path.Combine(root, ".umpireconfig");
+        File.WriteAllText(file, "umpire.UMP010101.max = 60\n[*.cs]\n");
 
-            var result = await Run(block: root);
+        var result = await Run(block: root);
 
-            Assert.That(result.ExitCode, Is.EqualTo(1));
-            Assert.That(result.Lines, Has.One.StartsWith("umpire-engine: error UMP030001: FindBlocks could not run: ")
-                .And.Contains($"{Path.GetFullPath(file)}(2,"));
-            Assert.That(result.Lines, Has.None.Contains("UMP030002"));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(result.ExitCode, Is.EqualTo(1));
+        Assert.That(result.Lines,
+            Has.One.StartsWith("umpire-engine: error UMP030001: The check could not read its .umpireconfig file: ")
+            .And.Contains($"{Path.GetFullPath(file)}(2,"));
+        Assert.That(result.Lines, Has.None.Contains("UMP030002"));
     }
 
     [Test]
     public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
         var bin = AppContext.BaseDirectory;
-        DeleteBlockStamps(Notes);
+        using var notes = EngineFixture.ForFolder(Notes);
         string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
         var host = new EngineConsoleHost(args);
         try {
             var services = HostBuilds.Build(host, new EngineApp(), EngineModules());
             using var scope = services.CreateScope();
 
-            var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/build", Values(HostArguments.Read(args))));
+            var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+                .Publish(new BuildJobRequest(
+                    Project: "", Bin: bin, Block: Notes, Mode: ReportMode.Error, Findings: FindingsOf(bin, Notes)));
 
             Assert.That(result.Error, Is.Null, result.Error?.Message);
-            var report = (JobReport)result.Value!;
+            var report = result.Value;
             Assert.That(ConsoleReport.Of(report).ExitCode, Is.Zero, string.Join("\n", ConsoleReport.Of(report).Lines));
             Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
         } finally {
@@ -310,26 +292,18 @@ public sealed class RunEngineTests {
         }
     }
 
+    internal static async Task<JobReport> ReportOfACheck(string? project = null) {
+        var block = project ?? Notes;
+        using var fixture = EngineFixture.ForFolder(block);
+        return await Report(project: project);
+    }
+
     static Dictionary<string, string?> Values(HostArguments arguments) =>
         arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
-        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
+        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
     ];
-
-    internal static string[] BlockStampFiles(string block) {
-        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.Stamps;
-        return folder is not null && Directory.Exists(folder)
-            ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension)
-            : [];
-    }
-
-    // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.
-    internal static void DeleteBlockStamps(string block) {
-        foreach (var file in BlockStampFiles(block)) {
-            File.Delete(file);
-        }
-    }
 
     internal static async Task<ConsoleOutput> Run(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,
@@ -341,20 +315,28 @@ public sealed class RunEngineTests {
         string? block = null, string? bin = null, bool failFast = false, string? project = null,
         bool build = false, bool? projectChecks = null,
         ReportMode? mode = ReportMode.Error, string ignoredFolders = "", string skip = "") {
-        using var host = new EngineTestApp(EngineModules()).Build();
-        await using var scope = host.Services.CreateAsyncScope();
         var declared = project is null ? block ?? Notes : "";
         var output = bin ?? AppContext.BaseDirectory;
-        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
+        var folder = project ?? declared;
+        using var fixture = EngineFixture.ForFolder(folder);
+        var findings = FindingsOf(output, folder);
         if (build) {
             var check = new CheckJobRequest(
-                project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
-                ProjectChecks: projectChecks);
-            return (await requests.Publish(check, default)).Value;
+                folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
+                ProjectChecks: projectChecks, Findings: findings);
+            return (await EngineTestApp.Publish(check)).Value;
         }
         var request = new BuildJobRequest(
-            project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
-            ProjectChecks: projectChecks);
-        return (await requests.Publish(request, default)).Value;
+            folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
+            ProjectChecks: projectChecks, Findings: findings);
+        return (await EngineTestApp.Publish(request)).Value;
+    }
+
+    static string FindingsOf(string bin, string folder) {
+        if (!Directory.Exists(bin)) {
+            return "";
+        }
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(folder)));
+        return Path.Combine(bin, $"{Convert.ToHexString(hash, 0, 6)}.{FindingsFile.Name}");
     }
 }

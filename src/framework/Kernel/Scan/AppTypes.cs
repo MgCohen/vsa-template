@@ -31,8 +31,7 @@ public sealed class AppTypes {
     internal IReadOnlyList<ModuleRoot> Roots => moduleScan.Roots;
 
     internal static IReadOnlyList<Module> InOrder(IEnumerable<Module> modules) => [.. modules
-        .OrderBy(module => module.Order)
-        .ThenBy(module => module.Name, StringComparer.Ordinal)];
+        .OrderBy(module => module.Name, StringComparer.Ordinal)];
 
     public static string NameOf(Type rootClass) =>
         rootClass.Namespace is { } name ? name.Substring(name.LastIndexOf('.') + 1) : rootClass.Name;

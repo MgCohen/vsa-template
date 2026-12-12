@@ -1,387 +1,103 @@
 {
   "data": {
-    "version": 9,
-    "name": 5,
-    "tags": [
-      "same-concept:uses"
-    ],
+    "version": 10,
+    "name": "PackDefinition",
+    "tags": ["same-concept:uses"],
     "types": [
-      {
-        "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Kernel",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.Kernel",
-        "assembly": "Umpire.Kernels",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.PackDefinition",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.PackParts+Tests",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Composition",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Contracts",
-        "assembly": "Umpire.Vsa",
-        "tags": [
-          "depth:self"
-        ]
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Contracts+Commands",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Contracts+Events",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Contracts+Requests",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Domain",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Handlers",
-        "assembly": "Umpire.Vsa",
-        "tags": [
-          "depth:self"
-        ]
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Handlers+Commands",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Handlers+Events",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Handlers+Requests",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Infrastructure",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Presenters",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Definition.Views",
-        "assembly": "Umpire.Vsa",
-        "tags": []
-      }
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+      "Umpire.Architecture.Definition@Umpire.Architecture",
+      "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "Umpire.Kernels.PackDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.PackParts+Tests@Umpire.Kernels.Definition",
+      "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Presenters@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition"
     ],
-    "folderAliases": [],
     "parts": [
       {
-        "concept": 0,
+        "concept": "App",
         "id": "App",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 6,
+        "concept": "Tests",
         "id": "App:PackParts.Tests",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Tests"
       },
       {
-        "concept": 1,
+        "concept": "Blocks.Definition",
         "id": "Definition",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block"],
         "folder": "Definition"
       },
       {
-        "concept": 2,
+        "concept": "Blocks.Kernel",
         "id": "Kernel",
-        "tags": [
-          "block",
-          "kernel-root"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block", "kernel-root"],
         "folder": "Kernel"
       },
       {
-        "concept": 12,
+        "concept": "Domain",
         "id": "Kernel:Domain",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Domain"
       },
       {
-        "concept": 17,
+        "concept": "Infrastructure",
         "id": "Kernel:Infrastructure",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Infrastructure"
       },
       {
-        "concept": 18,
+        "concept": "Presenters",
         "id": "Kernel:Presenters",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Presenters"
       },
       {
-        "concept": 8,
-        "id": "Kernel:Contracts",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Contracts"
-      },
-      {
-        "concept": 11,
-        "id": "Kernel:Contracts:Contracts.Requests",
-        "tags": [],
-        "types": [],
-        "matches": [],
+        "concept": "Requests",
+        "id": "Kernel:Requests",
         "folder": "Requests"
       },
       {
-        "concept": 10,
-        "id": "Kernel:Contracts:Contracts.Events",
-        "tags": [],
-        "types": [],
-        "matches": [],
+        "concept": "Events",
+        "id": "Kernel:Events",
         "folder": "Events"
       },
       {
-        "concept": 9,
-        "id": "Kernel:Contracts:Contracts.Commands",
-        "tags": [],
-        "types": [],
-        "matches": [],
+        "concept": "Commands",
+        "id": "Kernel:Commands",
         "folder": "Commands"
       },
       {
-        "concept": 13,
-        "id": "Kernel:Handlers",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Handlers"
-      },
-      {
-        "concept": 16,
-        "id": "Kernel:Handlers:Handlers.Requests",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Requests"
-      },
-      {
-        "concept": 15,
-        "id": "Kernel:Handlers:Handlers.Events",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Events"
-      },
-      {
-        "concept": 14,
-        "id": "Kernel:Handlers:Handlers.Commands",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Commands"
-      },
-      {
-        "concept": 19,
+        "concept": "Views",
         "id": "Kernel:Views",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Views"
-      },
-      {
-        "concept": 7,
-        "id": "Kernel:Composition",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Composition"
       }
     ],
     "rules": [
       {
-        "selection": {
-          "entries": [
-            {
-              "concept": 1,
-              "tags": [],
-              "filters": []
-            }
-          ],
-          "filters": []
-        },
-        "verb": {
-          "type": "use",
-          "selection": {
-            "entries": [
-              {
-                "concept": 2,
-                "tags": [],
-                "filters": []
-              }
-            ],
-            "filters": []
-          }
-        }
+        "selection": "Blocks.Definition",
+        "verb": "use Blocks.Kernel"
       },
       {
-        "selection": {
-          "entries": [
-            {
-              "concept": 6,
-              "tags": [],
-              "filters": []
-            }
-          ],
-          "filters": []
-        },
-        "verb": {
-          "type": "use",
-          "selection": {
-            "entries": [
-              {
-                "concept": 1,
-                "tags": [],
-                "filters": []
-              },
-              {
-                "concept": 2,
-                "tags": [],
-                "filters": []
-              }
-            ],
-            "filters": []
-          }
-        }
+        "selection": "Tests",
+        "verb": "use Blocks.Definition Blocks.Kernel"
       },
       {
-        "selection": {
-          "entries": [
-            {
-              "concept": 2,
-              "tags": [],
-              "filters": []
-            }
-          ],
-          "filters": []
-        },
-        "verb": {
-          "type": "use",
-          "selection": {
-            "entries": [
-              {
-                "concept": 2,
-                "tags": [],
-                "filters": []
-              }
-            ],
-            "filters": []
-          }
-        }
+        "selection": "Blocks.Kernel",
+        "verb": "use Blocks.Kernel"
       },
       {
-        "selection": {
-          "entries": [
-            {
-              "concept": 1,
-              "tags": [],
-              "filters": []
-            }
-          ],
-          "filters": []
-        },
-        "verb": {
-          "type": "countTypes",
-          "of": 3,
-          "limits": [
-            {
-              "type": "atLeast",
-              "value": 1
-            }
-          ]
-        }
+        "selection": "Blocks.Definition",
+        "verb": "countTypes Architecture.Definition atLeast:1"
       },
       {
-        "selection": {
-          "entries": [
-            {
-              "concept": 2,
-              "tags": [
-                "depth:self"
-              ],
-              "filters": []
-            }
-          ],
-          "filters": []
-        },
-        "verb": {
-          "type": "countTypes",
-          "of": 4,
-          "limits": [
-            {
-              "type": "atMost",
-              "value": 1
-            }
-          ]
-        }
+        "selection": "Blocks.Kernel depth:self",
+        "verb": "countTypes Kernels.Kernel atMost:1"
       }
     ]
   },

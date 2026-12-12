@@ -1,108 +1,43 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "SamplePack.Definition"},
   "projectFile": "Templates/App/Packs/SamplePack/Definition/SamplePack.Definition.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": ["SamplePack.Kernel", "netstandard"],
   "types": [
     {
-      "ref": "SampleApp.Packs.SamplePack.Definition.SamplePackDefinition, SamplePack.Definition",
-      "local": true,
-      "paths": [
-        "Templates/App/Packs/SamplePack/Definition/SamplePackDefinition.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public"
-      ],
+      "ref": "SampleApp.Packs.SamplePack.Definition.SamplePackDefinition",
+      "paths": ["Templates/App/Packs/SamplePack/Definition/SamplePackDefinition.cs"],
+      "tags": ["kind:class", "visibility:public"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Definition.VsaDefinition`1, Umpire.Vsa",
-          "args": [
-            "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel",
-          "args": []
-        }
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition<SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel>",
+        "use SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel"
       ]
     },
     {
-      "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, SamplePack.Definition",
-      "local": true,
-      "paths": [
-        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Definition`1, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
-          "args": []
-        }
+        "base Umpire.Architecture.Definition@Umpire.Architecture"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition`1, Umpire.Vsa",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.Definition`1, Umpire.Kernels.Definition",
-          "args": []
-        }
+        "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
       ]
     }
-  ],
-  "id": {
-    "project": "SamplePack.Definition"
-  }
+  ]
 }

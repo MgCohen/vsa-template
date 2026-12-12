@@ -35,7 +35,7 @@ static class Samples {
 
     public static RuleEntry Entry(TypeName concept) => new(concept);
 
-    public static TraitRule Static(TypeName concept) => new([Entry(concept)], TagTrait.Of<Api.TypeTag.Static>());
+    public static TraitRule Static(TypeName concept) => new([Entry(concept)], Api.TagTerm.Of<Api.TypeTag.Static>());
 
     public static DataPart Row(int concept, string folder) => new(concept, folder, OptionTags.Set(), [], [], folder);
 
@@ -44,13 +44,39 @@ static class Samples {
     public static PartDefinition Part(TypeName concept, string folder, params PartDefinition[] children) =>
         new(concept, Deny, [], children, folder);
 
-    public static TypeFacts Type(string name, params ReferenceFact[] references) => new(
-        Name(name), new TypeLocation("Sample", 3, 14),
-        new TypeContent(
-            TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [], [], [], [Name(name)], [], [], [], []),
-        references);
+    public static SampleType Type(string name, params TypeName[] uses) => new(Name(name), uses);
 
-    public static ReferenceFact Use(string name, int line) => new(Name(name), ReferenceKind.Create, line, 9, "Run()", ".ctor");
+    public static TypeName Use(string name) => Name(name);
 
-    public static FileFacts File(string path, params TypeFacts[] types) => new(path, false, types);
+    public static SampleFile File(string path, params SampleType[] types) => new(path, false, types);
+
+    public static ProjectFacts Rows(string project, IReadOnlyList<SampleFile> files, IReadOnlyList<string>? unplaced = null) {
+        var rows = new FactsRows(project);
+        foreach (var file in files) {
+            var placed = new FileFacts(file.Path, file.IsGenerated);
+            foreach (var type in file.Types) {
+                rows.Local(type.Name, Tags(type.Mutable), placed);
+                rows.Bases(type.Name, type.Base is { } direct ? [direct] : null, [type.Name], [], []);
+                foreach (var use in type.Uses) {
+                    rows.Use(type.Name, use, placed);
+                }
+            }
+        }
+        foreach (var name in unplaced ?? []) {
+            rows.Unplaced(name);
+        }
+        return rows.Facts(files.Select(f => new FileFacts(f.Path, f.IsGenerated, f.Types.Count > 0)));
+    }
+
+    public static Api.IReadOnlyTagSet<Api.TypeTag> Tags(params Api.TypeTag[] traits) {
+        var tags = new Api.TagSet<Api.TypeTag>().Add(Api.TypeTag.Kind.Class).Add(Api.TypeTag.Visibility.Public);
+        foreach (var trait in traits) {
+            tags.Add(trait);
+        }
+        return tags.ToReadOnly();
+    }
+
+    static Api.IReadOnlyTagSet<Api.TypeTag> Tags(IReadOnlyList<string> mutable) => mutable.Count > 0
+        ? Tags(new Api.TypeTag.Sealed(), new Api.TypeTag.Mutable([.. mutable]))
+        : Tags(new Api.TypeTag.Sealed());
 }

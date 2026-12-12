@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Shop.Slices.Refund;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public readonly record struct RefundResponse(int Amount) : IResponse;

@@ -1,5 +1,5 @@
 namespace Relay.Slices.Pass;
 
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Messages.Contracts;
 
 public record RelayCommand<T>(T Value) : ICommand<string>;

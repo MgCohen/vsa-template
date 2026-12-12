@@ -35,22 +35,21 @@ sealed class HandlerSource {
             .SelectMany(pattern => MessageTypes.CloseFailures(o, pattern, message)))
         .Distinct()];
 
-    internal static bool HasTie(IReadOnlyList<RouteHandler> found) => NearestOf(found).Count > 1;
-
-    internal static IReadOnlyList<RouteHandler> Nearest(IReadOnlyList<RouteHandler> found, Type message) {
-        var nearest = NearestOf(found);
-        if (nearest.Count > 1) {
-            throw new InvalidOperationException(
-                $"{message.FullName} has two nearest handlers: "
+    internal static string? TieOf(IReadOnlyList<RouteHandler> responders, Type message) {
+        var nearest = NearestOf(responders);
+        return nearest.Count > 1
+            ? $"{message.FullName} has two nearest responders: "
                 + $"{nearest[0].Handler.FullName} for {nearest[0].Message.Name} "
                 + $"and {nearest[1].Handler.FullName} for {nearest[1].Message.Name}. "
-                + $"A pipeline with one handler runs one of them. Add a handler for {message.Name}, or remove one of them.");
-        }
-        return nearest;
+                + $"One responder gives the response. Add a responder for {message.Name}, or remove one of them."
+            : null;
     }
 
+    internal static IReadOnlyList<RouteHandler> Nearest(IReadOnlyList<RouteHandler> found, Type message) =>
+        TieOf(found, message) is { } tie ? throw new InvalidOperationException(tie) : NearestOf(found);
+
     static List<RouteHandler> NearestOf(IReadOnlyList<RouteHandler> found) => [.. MessageTypes.Narrowest(found, r => r.Message)
-        .GroupBy(r => r.Key)
+        .GroupBy(r => r.Handler)
         .Select(g => g.First())];
 
     IReadOnlyList<RouteHandler> Match(Type message) {

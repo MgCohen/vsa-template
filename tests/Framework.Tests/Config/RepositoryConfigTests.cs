@@ -3,20 +3,33 @@ using Tests.Shared;
 namespace Framework.Tests.Config;
 
 using Umpire.Config;
+using Umpire.IO;
 
 public sealed class RepositoryConfigTests {
-    const string OutputFolder = "artifacts";
-
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
+        ["src/architecture/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/check/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/engine/Versions/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Components/Messages/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Hosts/Console/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Hosts/Web/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Kernel/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/libraries/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/libraries/Config/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/libraries/Types/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/tooling/Files/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/packs/Vsa/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
-            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
+            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition",
         },
         ["tests/Fixtures/Built/OneLine/.umpireconfig"] = new() { ["umpire.UMP010101.max"] = "60" },
         ["tests/Fixtures/Built/Shop/.umpireconfig"] = [],
         ["tests/Fixtures/Notes/.umpireconfig"] = [],
         ["src/tooling/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/tooling/Templates/.umpireconfig"] = [],
+        ["src/tooling/Templates/App/Packs/SamplePack/.umpireconfig"] = [],
     };
 
     [Test]
@@ -30,7 +43,7 @@ public sealed class RepositoryConfigTests {
 
     static IEnumerable<string> Files() =>
         Directory.EnumerateFiles(Repo.Root, UmpireConfig.FileName, SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(Repo.Root, file).Replace('\\', '/'))
-            .Where(file => !file.Split('/').Any(part => part == OutputFolder || part.EndsWith('~')) && !file.StartsWith(".", StringComparison.Ordinal))
+            .Select(file => PathText.SlashOf(Repo.Root, file))
+            .Where(file => !IgnoredFolders.Default.Contains(file))
             .Order(StringComparer.Ordinal);
 }

@@ -1,59 +1,37 @@
 namespace Umpire.Architecture.Traits;
 
 public sealed record Static : Trait {
-    internal override string Text => "static";
-
-    internal override bool Fits(TypeFacts type) => type.IsStatic;
+    internal override TraitTerm Terms => TagTerm.Of<TypeTag.Static>();
 }
 
 public sealed record Abstract : Trait {
-    internal override string Text => "abstract";
-
-    internal override bool Fits(TypeFacts type) => type.IsAbstract && !type.IsInterface;
+    internal override TraitTerm Terms => AllOfTerm.ClassWith<TypeTag.Abstract>();
 }
 
 public sealed record Sealed : Trait {
-    internal override string Text => "sealed";
-
-    internal override bool Fits(TypeFacts type) => type.IsSealed;
+    internal override TraitTerm Terms => AllOfTerm.ClassWith<TypeTag.Sealed>();
 }
 
 public sealed record Record : Trait {
-    internal override string Text => "record";
-
-    internal override bool Fits(TypeFacts type) => type.IsRecord;
+    internal override TraitTerm Terms => TagTerm.Of<TypeTag.Record>();
 }
 
 public sealed record Struct : Trait {
-    internal override string Text => "struct";
-
-    internal override bool Fits(TypeFacts type) => type.IsStruct;
+    internal override TraitTerm Terms => TagTerm.Of(TypeTag.Kind.Struct);
 }
 
 public sealed record Interface : Trait {
-    internal override string Text => "interface";
-
-    internal override bool Fits(TypeFacts type) => type.IsInterface;
+    internal override TraitTerm Terms => TagTerm.Of(TypeTag.Kind.Interface);
 }
 
 public sealed record Enum : Trait {
-    internal override string Text => "enum";
-
-    internal override bool Fits(TypeFacts type) => type.IsEnum;
+    internal override TraitTerm Terms => TagTerm.Of(TypeTag.Kind.Enum);
 }
 
 public sealed record Delegate : Trait {
-    internal override string Text => "delegate";
-
-    internal override bool Fits(TypeFacts type) => type.IsDelegate;
+    internal override TraitTerm Terms => TagTerm.Of(TypeTag.Kind.Delegate);
 }
 
 public sealed record Immutable : Trait {
-    internal override string Text => "immutable";
-
-    internal override bool ReadsNestedTypes => true;
-
-    internal override bool Fits(TypeFacts type) => type.MutableMembers.Count == 0;
-
-    internal override string Miss(TypeFacts type) => $"it is not immutable ({string.Join(", ", type.MutableMembers)} can change)";
+    internal override TraitTerm Terms => new NotTerm(TagTerm.Of<TypeTag.Mutable>());
 }

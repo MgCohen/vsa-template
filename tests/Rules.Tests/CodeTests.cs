@@ -2,12 +2,12 @@ using System.Text.RegularExpressions;
 using Tests.Shared;
 using CodeCheck.Slices.CheckCode;
 using UmpireEngine;
+using Umpire.IO;
 
 namespace Rules.Tests;
 
 public sealed partial class CodeTests {
-    static readonly string[] CodeFiles = ["*.cs", "*.md", "*.globalconfig", "*.targets", "*.props", "*.template"];
-    static readonly string[] SkippedFolders = ["artifacts", "bin", "obj", ".git", ".claude", "proposals"];
+    static readonly string[] CodeFiles = ["*.cs", "*.globalconfig", "*.targets", "*.props", "*.template"];
     static readonly string[] BaseIds = [.. CodeRule.Notices.Select(notice => notice.Id), Descriptors.LoadCode];
     static readonly string[] RetiredIds = ["UMP010202", "UMP010203", "UMP010204", "UMP010205", "UMP010206", "UMP010207"];
 
@@ -61,7 +61,9 @@ public sealed partial class CodeTests {
 
     static IEnumerable<string> RepositoryFiles() => CodeFiles
         .SelectMany(pattern => Directory.EnumerateFiles(Repo.Root, pattern, SearchOption.AllDirectories))
-        .Where(file => !Path.GetRelativePath(Repo.Root, file).Split(Path.DirectorySeparatorChar).Any(SkippedFolders.Contains));
+        .Where(file => !IsSkipped(Path.GetRelativePath(Repo.Root, file)));
+
+    static bool IsSkipped(string relative) => IgnoredFolders.Default.Contains(relative);
 
     [GeneratedRegex(@"(?<![0-9A-Za-z])UMP(\d{4,5}|\d{7,})(?![0-9A-Za-z])")]
     private static partial Regex OldCode();

@@ -28,8 +28,8 @@ public sealed class From : Chain<From> {
         return count;
     }
 
-    public TraitRule Are(Trait condition) {
-        var rule = new TraitRule(Subjects(), condition);
+    public TraitRule Are(Trait trait) {
+        var rule = new TraitRule(Subjects(), trait);
         book.Traits.Add(rule);
         return rule;
     }

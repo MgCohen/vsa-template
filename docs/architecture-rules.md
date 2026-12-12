@@ -21,6 +21,8 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP010001` | Analyzers | Each option of each running rule has a valid value: from the config, or the default of its rule. |
 | `UMP010002` | Analyzers | The `.umpireconfig` file of the block is valid TOML. Else the Umpire rules do not run. |
 | `UMP010003` | Analyzers | The analyzer entry loads the engine and each DLL that it needs. Else the Umpire rules do not run. |
+| `UMP010004` | Analyzers | Info: the Umpire rules that `NoWarn`, `.editorconfig` or the `.umpireconfig` file turn off in the project. A `#pragma warning disable` in one file gives no line. |
+| `UMP010005` | Analyzers | Each `umpire.*` table of `.umpireconfig` is a section (`umpire.messages`, `umpire.paths`, `umpire.check`) or a rule code (`umpire.UMP010101`). |
 | `UMP010101` | Analyzers | A line has at most `max` characters. Formatting, warning. |
 | `UMP010102` | Analyzers | A method, constructor, accessor or local function has at most `max` lines. Formatting, warning. |
 | `UMP010103` | Analyzers | A file has at most `max` lines. Formatting, warning. |
@@ -33,7 +35,7 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP020303` | Architecture | Each type of a part has the traits that `Are` needs. See "Content of a part" in `architecture-engine.md`. |
 | `UMP03xxxx` | Engine | The engine run: a step throws or is skipped, the check entries, the projects of a block, a version, the load of the app. One table: "Engine codes" in `architecture-engine.md`. |
 
-Each ID is `UMP` and six digits: the area (2), the group (2) and the case (2). Area `01` is the code check of the engine: group `00` the base (`UMP010001`, `UMP010002`, `UMP010003`), `01` the kernel rules (`KernelRule`), `02` the VSA rules (`VsaRule`). Area `02` is the rule findings of the engine: `02` the settings of the check, `03` the traits. Area `03` is the engine run: group `00` the run, then one group for each step. `tests/Rules.Tests/CodeTests.cs` and `tests/Engine.Tests/CodeTests.cs` check the form.
+Each ID is `UMP` and six digits: the area (2), the group (2) and the case (2). Area `01` is the code check of the engine: group `00` the base (`UMP010001` to `UMP010005`), `01` the kernel rules (`KernelRule`), `02` the VSA rules (`VsaRule`). Area `02` is the rule findings of the engine: `02` the settings of the check, `03` the traits. Area `03` is the engine run: group `00` the run, then one group for each step. `tests/Rules.Tests/CodeTests.cs` and `tests/Engine.Tests/CodeTests.cs` check the form.
 
 Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP010206` and `UMP010207`. Do not use a retired ID again (`CodeTests`).
 
@@ -43,10 +45,10 @@ Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP01
 
 | Rule | Line | Code |
 |---|---|---|
-| A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Contracts.Requests>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
-| An event handler uses no request and no response | `For<Handlers.Events>().Denies<Contracts.Requests>()` | Not checked |
+| A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Requests.Contracts>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
+| An event handler uses no request and no response | `For<Events.Handlers>().Denies<Requests.Contracts>()` | Not checked |
 | A `Domain.Shared` type is immutable | `For<Domain.Shared>().Are<Immutable>()` | `UMP020303` |
-| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Handlers.Events>().Under<Kernel>()` | Not checked |
+| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Requests>().And<Events>().Under<Kernel>()` | Not checked |
 
 A presenter also does not use `Pipelines`: no rule lets `Presenters` use `KernelParts.Messages` (the bus of the kernel). `IBus` is in `MessagesParts.Contracts`, so each layer that publishes uses it. The old rule "a presenter does not publish events" was a rule on the type of the publisher. With one bus, it comes back later as a rule on the creation of event types. The marker `IHandler<T>` is in `MessagesParts.Contracts`, so a presenter can implement an event handler interface.
 
@@ -65,22 +67,19 @@ The deny lines check the part of the used type:
 
 ### Rules between the kernel layers
 
-`VsaDefinition.KernelRules` gives the uses between the VSA kernel layers. They are the project references of the kernel, with the references that these bring. A kernel part uses its own part and:
+`VsaDefinition.KernelRules` gives the uses between the VSA kernel layers. The kernel is one project (`Umpire.Vsa.csproj`), so no project reference enforces them. A kernel part uses its own part and:
 
 | Kernel part | Kernel parts that it uses |
 |---|---|
-| `Domain`, `Contracts.Requests`, `Contracts.Commands` | None |
-| `Contracts.Events` | None |
+| `Domain`, `Requests`, `Events`, `Commands` | None |
 | `Infrastructure` | `Domain` |
-| `Handlers.Requests`, `Handlers.Events`, `Handlers.Commands` | The contract part of the same kind |
-| `Presenters` | `Contracts.Requests`, `Contracts.Events`, `Handlers.Events` |
+| `Presenters` | `Requests`, `Events` |
 | `Views` | `Presenters` and the parts that `Presenters` uses |
-| `Composition` | `Presenters`, each handler part and each contract part |
 | The top of the kernel (`VsaKernel`) | Each kernel part |
 
 The rules do not limit the uses of `Core`, the uses to and from the top of the kernel, or a new top layer of a pack variant. A part below a VSA layer, or a record that derives from a VSA layer, has the rules of that layer.
 
-The check of `src/packs/Vsa/` uses `PackDefinition`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
+The check of `src/packs/Vsa/` uses `PackDefinition`, which permits each use between kernel parts and does not read these rules. So the kernel layer rules have no check until the engine use rule comes back (`RuleCodes.All`).
 
 ## Disabled rules
 
@@ -102,10 +101,7 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | A plugin module uses no feature module | Not checked |
 | The `Domain` of a plugin module uses no `Domain` of another plugin module | Not checked |
 | A module class uses the plugin modules | Not checked |
-| `Infrastructure` uses the `Handlers` and `Contracts` parts (the pipeline step bases), not their child parts | Not checked |
-| The module class of a plugin inherits `Plugin` (`For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`) | Not checked |
-| The module class of a feature module does not inherit `Plugin` (`For<Feature>(Depth.Self).Denies<Composition>()`) | Not checked |
-| A feature module has a `HubStep` type (`For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`). Move the step to a plugin module | Not checked |
+| `Infrastructure` uses the message kind parts `Requests`, `Events` and `Commands` (the pipeline step bases of the kernel and of a plugin module), not their role parts | Not checked |
 | A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
 
@@ -115,10 +111,10 @@ The app part `Host` is the folder `App/Host/` of the app, for custom host code o
 
 | Rule | Check |
 |---|---|
-| `Host` uses `Composition`, the core (`Core`, with `Hosts`) and `UmpireLibraries` | Not checked |
+| `Host` uses the top of the kernel (`Kernel`, `Depth.Self`: `VsaKernel`), the core (`Core`, with `Hosts`) and `UmpireLibraries` | Not checked |
 | `Host` uses the module class of a module (`For<Host>().Uses<Module>(Depth.Self)`), for example a module list in `FixedModules`, and no other part of a module | Not checked |
 | The top of a module folder holds only the module class: exactly one `Umpire.Kernels.Module` class, and at most one type (`For<Module>(Depth.Self).HasTypes<object>().AtMost(1)`). Move a helper into a layer folder | Not checked |
-| The `App` root (`Depth.Self`) uses `Host`, `Definition`, `Composition`, `Core`, `UmpireLibraries` and `Pack` | Not checked |
+| The `App` root (`Depth.Self`) uses `Host`, `Definition`, the top of the kernel (`Depth.Self`), `Core`, `UmpireLibraries` and `Pack` | Not checked |
 | `Views` uses the `Hosts` part of the kernel (`ViewsRoot` is in `Umpire.Hosts.Web`) | Not checked |
 
 The project references do not enforce the layers. The Umpire packages give each project the base of each layer, and the rule engine checks the trait rules after the build (see `architecture-engine.md`).
@@ -127,13 +123,13 @@ The host finds the module classes from the types, with no build records:
 
 | Fact | Source |
 |---|---|
-| Module class | A public, top-level class that inherits `Module` or `Plugin` |
+| Module class | A public, top-level class that inherits `Module` |
 | Module name | The last part of the namespace of the module class |
-| Plugin module | The module class inherits `Plugin` |
+| Plugin module | The module folder is in `Plugins/` |
 
 One assembly can have many modules. Two module classes in one module namespace stop startup. A nested or internal class that inherits `Module`, for example in a test, does not make a module class.
 
-The host configures the plugin modules first, then the other modules. In each group the order is by name. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
+The host configures all modules in one ordinal order of name: a plugin module has no place of its own. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
 
 ## Code check: the analyzer entry and `CodeRule`
 
@@ -215,9 +211,9 @@ The compiler owns some assemblies, for example Roslyn and `System.Collections.Im
 - `AnalyzerLoadTests` compiles a file with a real .NET 8 compiler (Roslyn 4.10, SCI 8.0), for example the one of a Unity 6 install, with the analyzer items and a `.umpireconfig`. If the computer has no .NET 8 compiler, the test is ignored. `UMPIRE_NET8_DOTNET_ROOT` selects a dotnet folder.
 - `SharedCompilerTests` checks that a deleted copy of an analyzer DLL on the compiler server does not stop the rules (`CS8032`).
 
-The Umpire packages ship no native style: no .NET rule severity, no `TreatWarningsAsErrors` and no `AnalysisLevel`. A consumer app sets its own style in its `.editorconfig`. The root `.editorconfig` and `Directory.Build.props` are the style of this repository only. `src/packages/SourceMode/Umpire.SourceMode.props` also sets `AnalysisLevel = latest-recommended` for the apps of this repository (the engine, the fixtures and the templates). `Directory.Build.targets` gives the framework projects the analyzer entry, with `UmpireFrameworkCode = true`: then only the rules about any code run (`IsModuleRule` is false), not the module rules.
+The Umpire packages ship no native style: no .NET rule severity, no `TreatWarningsAsErrors` and no `AnalysisLevel`. A consumer app sets its own style in its `.editorconfig`. The root `.editorconfig` and `Directory.Build.props` are the style of this repository only. `src/packages/SourceMode/Umpire.SourceMode.props` also sets `AnalysisLevel = latest-recommended` for the apps of this repository (the engine, the fixtures and the templates). `src/packages/SourceMode/Umpire.EngineAnalyzer.targets` has the one reference to the analyzer entry: `Directory.Build.targets` imports it for the framework projects, and `Umpire.SourceMode.targets` for each source mode project (`docs/build.md`). Each code rule runs on the framework code too, also the module rules (a VSA rule runs where its pack is selected).
 
-The analyzer of this repository is the analyzer build of the entry (`UmpireAnalyzerBuild=true`). The entry and the engine core build on the bundles, in the output folder `<config>-analyzer`, with no analyzer. The bundles get no analyzer (`UmpireNoAnalyzer`), because the analyzer builds on them, and the runtime projects check the same files. Thus each runtime project, the engine and the entry get the analyzer, and no project is a dependency of its own analyzer.
+The analyzer of this repository is the analyzer build of the entry (`UmpireAnalyzerBuild=true`, in the root `Directory.Build.props`). The entry and the engine core build on the bundles, in the output folder `<config>-analyzer`, with no analyzer and no check. The restore does not see the reference to the entry (`MSBuildIsRestoring`). The bundles get no analyzer (`UmpireNoAnalyzer`), because the analyzer builds on them, and the runtime projects check the same files. Thus each runtime project, the engine and the entry get the analyzer, and no project is a dependency of its own analyzer.
 
 The base makes the ID (`UMP01` + group + number). The entry makes the descriptors from the codes that the compile job gives at the stage `Load` (`CodeRule.All`, `CodeRule.Notices` and the codes of the check model), with the message format `{0}`. The entry owns `UMP010003`, because it reports this code when the engine does not load. Tests find a rule by its type, for example `new LineLengthRule().Id`.
 
@@ -225,7 +221,7 @@ A rule lists its options in `Options`, each with its default on the class. The l
 
 ## Formatting rules
 
-In this repository, the formatting rules are warnings, so a build does not fail on them (`WarningsNotAsErrors` in the root `Directory.Build.props`).
+In this repository, the formatting rules are warnings, so a build does not fail on them (`WarningsNotAsErrors` in the root `Directory.Build.props`). Six rules are off in this repository until the style cleanup: `IDE1006` and `CA1812` (root `.editorconfig`), and `UMP010101`, `UMP010104`, `UMP010105` and `UMP010106` (`NoWarn` in the root `Directory.Build.props`).
 
 | Rule | Checks | Option |
 |---|---|---|
@@ -289,18 +285,16 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 
 | ID | Rule | Line | Code |
 |---|---|---|---|
-| S1 | A slice has at least one handler or hook | `For<Slice>().Has<Handlers>().AtLeast(1)` | Not checked |
-| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handlers>().OfOneKind()` | Not checked |
-| S3a | A request handler handles a request of its own slice | `part.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()` in `Slice.Define` | Not checked |
-| S3b | Each request and each response of a feature has exactly one handler | `For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1)` | Not checked |
-| S3c, S3d | The same two lines for the commands | `Handlers.Commands`, `Contracts.Commands` | Not checked |
+| S1 | A slice has at least one handler or hook | `For<Slice>().Has<Handler>(Depth.Self).AtLeast(1)` | Not checked |
+| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handler>(Depth.Self).OfOneKind()`. It counts 4 kinds: `Requests.Handlers`, `Events.Handlers`, `Commands.Handlers`, `Hooks` | Not checked |
+| S3a | A request handler handles a request of its own slice | `part.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()` in `Slice.Define` | Not checked |
+| S3b | Each request and each response of a feature has exactly one handler | `For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)` | Not checked |
+| S3c, S3d | The same two lines for the commands | `Commands.Handlers`, `Commands.Contracts` | Not checked |
 | M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
-| M2 | A plugin module has exactly one `Plugin` class | `For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`, in the record `Plugin` | Not checked |
-| M3 | A feature module has no hub step: only the kernel and the plugin modules add hub steps | `For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`, in the record `Feature`. The finding is on the first hub step | Not checked |
 
-An event has zero or more handlers, so it has no line. A hook takes its command, so S3d counts `Handlers.Commands` with `Depth.Self`: the nested `Handlers.Commands.Hooks` part does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
+An event has zero or more handlers, so it has no line. S3d counts `Commands.Handlers` with `Depth.Self`, so a hook does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
 
-The hooks have their own parts: `Handlers.Commands.Hooks` (`BeforeCommandHook<>`, `AfterCommandHook<,>`) and `Handlers.Events.Hooks` (`BeforeEventHook<>`, `AfterEventHook<>`). Each hook part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook has each use of the handlers of its kind. In a slice, the hook parts are siblings of the handler parts in the slice folder. In a plugin module, `Handlers.Commands.Hooks` is a child of `Handlers.Commands` (and the same for the events), with `InParentFolder()`. Reason: a plugin has one folder for each layer, so its hooks are in `Handlers/Commands/`, and only a child part can share that folder. A sibling with `InParentFolder()` would be in `Handlers/`.
+The hooks have one part with no message kind: `Hooks` (`BeforeHook<>`, `AfterHook<>`), because a hook base fits each message kind. The part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook uses each handler part (`Hooks.Uses<Handler>()`). In a slice, the part `Hooks` is a sibling of the handler parts in the slice folder. In a plugin module, the part `Hooks` has its own folder `Hooks/`. The folder `Commands/` is the part `Commands`, and its role parts `Commands.Contracts` and `Commands.Handlers` are its children in the same folder (`InParentFolder()`). Each role part binds by its base type. The events and the requests have the same form. In the kernel, each kind folder is one part (`Requests`, `Events`, `Commands`) with no role parts, because the kernel drops the base types of its parts.
 
 A validator (`Validator<T>`) in a slice is the optional part `Slice.Validators`, next to the handler. No part uses it: the pipeline finds it by type. It uses the kernel and plugin handlers and contracts, the contracts of its own slice, `Slice.Shared` of its feature, `Domain` (internal) and `Domain.Shared`. It does not use the infrastructure or the contracts of another slice. It is not a handler, so S1 and S2 do not count it.
 
@@ -341,18 +335,32 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | Service | Default | Seed or replace |
 |---|---|---|
 | `IRepository<T, TId>` | `InMemoryRepository<T, TId>` | `Repository<T, TId>().With(...)` |
-| The events | `RecordedEvents` (`Events`): a hub step records each `IntegrationEvent` one time for each publish, and a step on each pipeline ends its run, so no event handler runs. `Events.RunHandlers = true` lets them run | `Mock<IBus>()` replaces the whole bus |
+| The events | `RecordedEvents` (`Events`): the reaction `RecordEvents` records each event one time for each publish. Each handler of each scanned module runs | `Mock<IBus>()` replaces the whole bus. Then `Events` records nothing |
 | `ILogger<T>` | Logging with no output | `services.AddLogging(...)` (the test base has ASP.NET Core) |
 | Other services | None | `Mock<T>()` |
 
 `Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<IBus>()` in `Configure`, and give the result of each command.
 
+If the test host cannot make a service of a reaction (for example an event handler), `Publish` gives a fault result, not a throw. If it cannot make a service of a responder (a request or command handler), the exception goes to the caller, unless the pipeline has `ThrowStop.LocalRun`.
+
+The reaction `RecordEvents` makes four differences between a unit test and the app (`tests/Rules.Tests/LampTests.cs`):
+
+| Case | Unit test | App |
+|---|---|---|
+| An event with no other handler | Success, and the event is recorded | The error `message.no_handler` |
+| An event with only a presenter | The event pipeline runs its validators and hooks | No event validator and no event hook run |
+| A hook of the scope `EachHandler` | It runs one more time, around `RecordEvents` | It runs one time |
+| A reject, a before hook | A rejected event is not recorded. The record holds the message after the before hooks | Not applicable |
+
 Add or replace services before the app starts. After the start, the test services are read-only, and a change fails.
 
 ## Add a rule
 
+Use a library first: the built-in .NET analyzers, Roslyn or NUnit. Tests use NUnit, so they also run in Unity.
+
 1. If a built-in .NET rule does the check, set its severity in the root `.editorconfig`. This is the style of this repository only: the Umpire packages ship no native style, and a consumer sets its own.
-2. If one file or one type shows the problem, write a rule of the code check operation of the engine: a class on `KernelRule` or `VsaRule` in `src/engine/App/Features/CodeCheck/Slices/CheckCode/`. Set the next free `Number` of its group, and the defaults of its options. If the rule needs a fact that the compile job does not have, add the fact to `App/Plugins/Facts/Domain/Shared/Compile/` and read it in the analyzer entry (`src/engine/Entries/Analyzer/Facts/`).
-3. Else change the rules of the VSA definition (`src/packs/Vsa/Definition/VsaDefinition.cs`).
-4. Add tests. For a code rule, use `tests/Rules.Tests/AnalyzerTests.cs` (the Roslyn analyzer test library on the analyzer entry). For the engine, add a case to `tests/Architecture.Tests` with the fixture apps in `tests/Fixtures/Architecture/`.
-5. Add the rule to the table in this file.
+2. If one file or one type shows the problem, write a rule of the code check operation of the engine: a class in `src/engine/App/Features/CodeCheck/Slices/CheckCode/` on a group base, `VsaRule` (group `02`) for a VSA rule, `KernelRule` (group `01`) for a rule about any code. The code check finds and runs it (`CodeRule.All`), and the analyzer entry reports its findings. The rule sets only its `Number` (the next free number of its group, never the number of a retired ID), its `Title` and its `Message`, and it overrides `Check(CodeFile, RuleOptions)` or `Check(CodeType, RuleOptions)`. The base makes the ID: `UMP01` + group + number. If the rule needs a fact that the compile job does not have, add it to the compile facts (`App/Plugins/Facts/Domain/Shared/Compile/`) and read it in the analyzer entry (`src/engine/Entries/Analyzer/Facts/`): the entry gives the facts, and the engine checks them. Each value that a rule uses (a limit, a list, an order) is an option: list it in `Options` with its default, for example `RuleOption.Number(MaxKey, 120)`, and read it from the `RuleOptions` of `Check`. A consumer changes a value in `.umpireconfig`. An option with no default and no value gives `UMP010001`, and so does a value that is not valid. A rule with a maximum inherits `LimitRule` and sets `DefaultMax`. A `KernelRule` is about any code. A `VsaRule` runs in each compilation that selects the VSA pack, the framework code too.
+3. Else change the rules of the VSA definition (`src/packs/Vsa/Definition/VsaDefinition.cs`). Add a use rule (`Uses`, `Denies`), a count (`Has<T>()`, or `HasTypes<T>()` for the types that inherit a runtime type), a match (`Takes<T>()` or `TakenBy<T>()` on a part in `Define`), a trait (`Are<T>()`), a type place (`Type<T>().OnlyIn<S>()`: disabled, the export writes no place rules, see F12 in `docs/t3-findings.md`) or a name (`NameEndsWith`, `NameStartsWith`, `NamedAfterGroup` in `Define`). The rule engine checks only the trait rules (`UMP020303`). No check examines the other rule forms. A new kind of engine finding is a model rule in `src/engine/App/Features/Model/Domain/Rules/` (`AreCheck`, `DataCheck`): a class on `ArchCheck`, with its code in `RuleCodes` (a rule finding) or `DataCodes` (a data finding) and a `Code` with its own title in `Codes`. `ModelModule` finds each `ArchCheck` class of the assembly and registers it. `DataCheck` and `AreCheck` run first, then the others by name. See `docs/architecture-engine.md`.
+4. Write a message that gives what is wrong, the type names, and the fix.
+5. Add tests in `tests/Rules.Tests/`. For a code rule, use the Roslyn analyzer test library on the analyzer entry (`AnalyzerTests.cs`). For the architecture engine, add a case to `tests/Architecture.Tests/` with the fixture apps in `tests/Fixtures/Architecture/`.
+6. Add the rule to the table in this file.

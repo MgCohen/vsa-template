@@ -11,7 +11,7 @@ public sealed class DerivedRulesTests {
         var vsa = Rules(new VsaDefinition());
 
         Assert.That(app.Take(vsa.Count), Is.EqualTo(vsa));
-        Assert.That(app.Skip(vsa.Count), Does.Contain(new Rule("Presenters", "Contracts.Events", Permission.Deny)));
+        Assert.That(app.Skip(vsa.Count), Does.Contain(new Rule("Presenters", "Events.Contracts", Permission.Deny)));
     }
 
     static List<Rule> Rules(Definition definition) =>
@@ -21,7 +21,7 @@ public sealed class DerivedRulesTests {
 
     sealed class RulesDefinition : VsaDefinition {
         protected override void Rules(RuleBook rules) {
-            rules.For<Concepts.Presenters>().Denies<Concepts.Contracts.Events>();
+            rules.For<Concepts.Presenters>().Denies<Concepts.Events.Contracts>();
         }
     }
 }

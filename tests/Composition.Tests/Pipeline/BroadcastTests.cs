@@ -4,8 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 
 public sealed class BroadcastTests {
     [Test]
@@ -45,11 +44,11 @@ public sealed class BroadcastTests {
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<PingLog>();
         services.AddEventHandlers();
-        services.AddPipeline(new PipelineBuilder<Pinged>().CallsTestHandlers().Handlers(handlers));
+        services.AddPipeline(new PipelineBuilder<Pinged>().Handlers(handlers));
         return services.BuildServiceProvider();
     }
 
-    static Task<Result<Unit>> Publish(IServiceProvider services, Pinged pinged, CancellationToken ct = default) =>
+    static Task<Result> Publish(IServiceProvider services, Pinged pinged, CancellationToken ct = default) =>
         services.GetRequiredService<IBus>().Publish(pinged, ct);
 
     public sealed record Pinged : IntegrationEvent;
@@ -59,31 +58,35 @@ public sealed class BroadcastTests {
     }
 
     sealed class ThrowingPing(PingLog log) : IntegrationEventHandler<Pinged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Pinged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<Pinged> envelope) {
             log.Lines.Add("throwing");
             throw new InvalidOperationException("broken");
         }
     }
 
     sealed class CountingPing(PingLog log) : IntegrationEventHandler<Pinged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Pinged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<Pinged> envelope) {
             log.Lines.Add("counting");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
     sealed class CancelledPing(PingLog log) : IntegrationEventHandler<Pinged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Pinged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<Pinged> envelope) {
             envelope.Cancellation.ThrowIfCancellationRequested();
             log.Lines.Add("cancelled");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
     sealed class AuditPing(PingLog log) : IIntegrationEventHandler<IntegrationEvent> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IntegrationEvent> envelope) {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
+        public Task<Result> HandleAsync(IEnvelope<IntegrationEvent> envelope) {
             log.Lines.Add("audit");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 }

@@ -1,18 +1,18 @@
 namespace Umpire.Engine.Versions;
 
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Linq;
-using Umpire.Utility;
+using Umpire.Config;
+using Umpire.Files;
+using Umpire.IO;
 
 public static class VersionSlots {
     public const string CorePackage = "Umpire";
     public const string PackagePrefix = "Umpire.";
     public const string RemovedSdk = "Umpire.Sdk";
     public const string RemovedWebSdk = "Umpire.Sdk.Web";
-    const string CentralFile = "Directory.Packages.props";
     const LoadOptions KeepLayout = LoadOptions.PreserveWhitespace | LoadOptions.SetLineInfo;
     static readonly JsonDocumentOptions JsonAsDotnetReadsIt = new() {
         CommentHandling = JsonCommentHandling.Skip,
@@ -26,7 +26,7 @@ public static class VersionSlots {
         var projects = ProjectFiles(root)
             .Select(file => new ProjectDocument(file, XDocument.Load(Path.Combine(root, file), KeepLayout)))
             .ToList();
-        var central = CentralVersions(projects.Select(project => project.Document).Concat(CentralAbove(root)));
+        var central = PinnedVersions(projects.Select(project => project.Document).Concat(CentralAbove(root)));
         return [.. projects.Select(project => ProjectFile(root, project, central))];
     }
 
@@ -63,16 +63,13 @@ public static class VersionSlots {
         string.Equals(name, RemovedSdk, StringComparison.OrdinalIgnoreCase)
         || string.Equals(name, RemovedWebSdk, StringComparison.OrdinalIgnoreCase);
 
-    public static IReadOnlyList<string> ProjectFiles(string root) =>
-        [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
+    public static IReadOnlyList<string> ProjectFiles(string root) {
+        var ignored = RootConfig.IgnoredIn(root);
+        return [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
             .Concat(Directory.EnumerateFiles(root, "Directory.*.props", SearchOption.AllDirectories))
-            .Select(file => RelativePath.Of(root, file).Replace('\\', '/'))
-            .Where(file => !Folders(file).Any(BuildOutput.IsIgnored))
+            .Select(file => PathText.SlashOf(root, file))
+            .Where(file => !ignored.Contains(file))
             .Order(StringComparer.Ordinal)];
-
-    static IEnumerable<string> Folders(string file) {
-        var segments = file.Split('/');
-        return segments.Take(segments.Length - 1);
     }
 
     static bool NamesRemovedSdk(XElement element) =>
@@ -88,15 +85,7 @@ public static class VersionSlots {
         }
     }
 
-    static string? GlobalJsonAbove(string root) {
-        for (var folder = new DirectoryInfo(Path.GetFullPath(root)); folder is not null; folder = folder.Parent) {
-            var file = Path.Combine(folder.FullName, "global.json");
-            if (File.Exists(file)) {
-                return file;
-            }
-        }
-        return null;
-    }
+    static string? GlobalJsonAbove(string root) => FolderWalk.FindFile(root, "global.json");
 
     static JsonNode? Json(string file) => JsonNode.Parse(File.ReadAllText(file), documentOptions: JsonAsDotnetReadsIt);
 
@@ -131,17 +120,11 @@ public static class VersionSlots {
         }
     }
 
-    static IEnumerable<XDocument> CentralAbove(string root) {
-        for (var folder = Directory.GetParent(Path.GetFullPath(root)); folder is not null; folder = folder.Parent) {
-            var file = Path.Combine(folder.FullName, CentralFile);
-            if (File.Exists(file)) {
-                return [XDocument.Load(file)];
-            }
-        }
-        return [];
-    }
+    static IEnumerable<XDocument> CentralAbove(string root) =>
+        Directory.GetParent(Path.GetFullPath(root)) is { } parent
+            && CentralVersions.PackagesFileAbove(parent.FullName) is { } file ? [XDocument.Load(file)] : [];
 
-    static Dictionary<string, string> CentralVersions(IEnumerable<XDocument> documents) =>
+    static Dictionary<string, string> PinnedVersions(IEnumerable<XDocument> documents) =>
         documents.SelectMany(document => document.Descendants())
             .Where(element => element.Name.LocalName == "PackageVersion" && Id(element) is not null)
             .Where(element => VersionAttribute(element) is not null)
@@ -149,17 +132,8 @@ public static class VersionSlots {
             .ToDictionary(
                 group => group.Key, group => VersionAttribute(group.First())!.Value, StringComparer.OrdinalIgnoreCase);
 
-    static void Save(XDocument document, string path) {
-        var content = TextContent.Read(path);
-        var settings = new XmlWriterSettings {
-            OmitXmlDeclaration = document.Declaration is null,
-            Encoding = new UTF8Encoding(content.Bom),
-            NewLineChars = content.Text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n",
-            NewLineHandling = NewLineHandling.Replace,
-        };
-        using var writer = XmlWriter.Create(path, settings);
-        document.Save(writer);
-    }
+    static void Save(XDocument document, string path) =>
+        new TextFile(Path.GetFileName(path), XmlFile.Text(document)).Write(Path.GetDirectoryName(path)!);
 
     static bool IsUmpire(string id) =>
         string.Equals(id, CorePackage, StringComparison.OrdinalIgnoreCase)
@@ -176,9 +150,4 @@ public static class VersionSlots {
     static int? Line(XElement element) => element is IXmlLineInfo info && info.HasLineInfo() ? info.LineNumber : null;
 
     sealed record ProjectDocument(string File, XDocument Document);
-
-    sealed record TextContent(string Text, bool Bom) {
-        public static TextContent Read(string path) =>
-            new(File.ReadAllText(path), File.ReadAllBytes(path) is { Length: >= 3 } bytes && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF);
-    }
 }

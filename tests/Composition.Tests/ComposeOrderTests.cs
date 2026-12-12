@@ -1,8 +1,10 @@
 namespace Composition.Tests;
 
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class ComposeOrderTests {
     [Test]
@@ -17,12 +19,26 @@ public sealed class ComposeOrderTests {
     }
 
     [Test]
+    public void A_feature_module_uses_a_service_of_a_plugin_module_that_installs_after_it() {
+        var plugin = new Zeta.ZetaPlugin();
+        var feature = new Alpha.AlphaModule();
+        var services = new TestApp(plugin, feature).Compose(new ServiceCollection());
+
+        using var provider = services.BuildServiceProvider();
+
+        var report = services.ToList().FindIndex(service => service.ServiceType == typeof(Alpha.Report));
+        var tool = services.ToList().FindIndex(service => service.ServiceType == typeof(Zeta.Tool));
+        Assert.That(report, Is.LessThan(tool));
+        Assert.That(provider.GetRequiredService<Alpha.Report>().Tool, Is.SameAs(provider.GetRequiredService<Zeta.Tool>()));
+    }
+
+    [Test]
     public void The_kernel_installs_the_core_before_the_architecture_layers() {
         var services = new TestApp().Compose(new ServiceCollection());
 
         var types = services.ToList().FindIndex(service => service.ServiceType == typeof(AppTypes));
         var stop = services.ToList().FindIndex(service => service.ServiceType == typeof(AppStop));
-        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
+        var requests = services.ToList().FindIndex(IsRequestPipeline);
 
         Assert.That(types, Is.LessThan(requests));
         Assert.That(stop, Is.LessThan(requests));
@@ -34,11 +50,14 @@ public sealed class ComposeOrderTests {
         var types = new AppTypes(new FixedModules(), typeof(ComposeOrderTests).Assembly);
         new Composer(new VariantKernel(), types, HostArguments.Empty, []).Compose(services);
 
-        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
+        var requests = services.ToList().FindIndex(IsRequestPipeline);
         var variant = services.ToList().FindIndex(s => s.ImplementationInstance is Step { Name: "variant" });
 
         Assert.That(requests, Is.LessThan(variant));
     }
+
+    static bool IsRequestPipeline(ServiceDescriptor service) =>
+        service.ImplementationInstance is PipelineDefinition { Message: var message } && message == typeof(IRequest<>);
 
     public sealed record Step(string Name);
 

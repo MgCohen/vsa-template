@@ -1,0 +1,105 @@
+{
+  "data": {
+    "version": 10,
+    "name": "PackDefinition",
+    "tags": ["same-concept:uses"],
+    "types": [
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+      "Umpire.Architecture.Definition@Umpire.Architecture",
+      "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "Umpire.Kernels.PackDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.PackParts+Tests@Umpire.Kernels.Definition",
+      "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Presenters@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "Tests",
+        "id": "App:PackParts.Tests",
+        "folder": "Tests"
+      },
+      {
+        "concept": "Blocks.Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      },
+      {
+        "concept": "Blocks.Kernel",
+        "id": "Kernel",
+        "tags": ["block", "kernel-root"],
+        "folder": "Kernel"
+      },
+      {
+        "concept": "Domain",
+        "id": "Kernel:Domain",
+        "folder": "Domain"
+      },
+      {
+        "concept": "Infrastructure",
+        "id": "Kernel:Infrastructure",
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": "Presenters",
+        "id": "Kernel:Presenters",
+        "folder": "Presenters"
+      },
+      {
+        "concept": "Requests",
+        "id": "Kernel:Requests",
+        "folder": "Requests"
+      },
+      {
+        "concept": "Events",
+        "id": "Kernel:Events",
+        "folder": "Events"
+      },
+      {
+        "concept": "Commands",
+        "id": "Kernel:Commands",
+        "folder": "Commands"
+      },
+      {
+        "concept": "Views",
+        "id": "Kernel:Views",
+        "folder": "Views"
+      }
+    ],
+    "rules": [
+      {
+        "selection": "Blocks.Definition",
+        "verb": "use Blocks.Kernel"
+      },
+      {
+        "selection": "Tests",
+        "verb": "use Blocks.Definition Blocks.Kernel"
+      },
+      {
+        "selection": "Blocks.Kernel",
+        "verb": "use Blocks.Kernel"
+      },
+      {
+        "selection": "Blocks.Definition",
+        "verb": "countTypes Architecture.Definition atLeast:1"
+      },
+      {
+        "selection": "Blocks.Kernel depth:self",
+        "verb": "countTypes Kernels.Kernel atMost:1"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.PackDefinition"
+}

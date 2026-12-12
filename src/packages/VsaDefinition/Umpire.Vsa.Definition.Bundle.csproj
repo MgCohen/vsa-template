@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Umpire.Vsa.Definition.dll: the definition of the VSA pack (VsaDefinition, the layers, the module kinds). It is
+       check-time code: a definition project references it, and the runtime package Umpire.Vsa does not hold it. It names
+       the layer bases of the VSA kernel, so the package depends on Umpire.Vsa. The source project of the VSA definition has
+       the name Umpire.Vsa.Definition, and a solution cannot hold two projects with one name, so this project has the name
+       Umpire.Vsa.Definition.Bundle. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Umpire.Vsa.Definition</AssemblyName>
+    <PackageId>Umpire.Vsa.Definition</PackageId>
+    <Description>The Umpire VSA definition: the VSA layers and rules.</Description>
+  </PropertyGroup>
+</Project>

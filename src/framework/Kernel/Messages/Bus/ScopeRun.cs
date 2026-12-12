@@ -5,9 +5,9 @@ using Umpire.Messages.Contracts;
 sealed record ScopeRun(
     Pipeline Pipeline,
     object Message,
-    Func<Bus, IReadOnlyList<RouteHandler>> HandlersOf,
-    IReadOnlyList<string> CloseFailures) {
+    IReadOnlyList<RouteHandler> Handlers,
+    RouteHandler? Responder) {
     internal Task<Envelope> RunInAsync(Bus target) =>
         target.InOwnContext(() => Pipeline.RunAsync(
-            Message, target.Services, CancellationToken.None, HandlersOf(target), [], CloseFailures));
+            Message, target.Services, CancellationToken.None, Handlers, Responder));
 }

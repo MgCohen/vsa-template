@@ -1,5 +1,5 @@
 namespace PackVariant.Packs.Ecs.Kernel;
 
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class EcsKernel : VsaKernel;

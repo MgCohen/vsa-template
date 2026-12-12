@@ -2,7 +2,7 @@ namespace Model.Slices.BundleFacts;
 
 using Umpire.CheckModel.Export;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class BundleFactsHandler : CommandHandler<BundleFactsCommand, BundleFactsResult> {
     public override Task<Result<BundleFactsResult>> HandleAsync(IEnvelope<BundleFactsCommand> envelope) {

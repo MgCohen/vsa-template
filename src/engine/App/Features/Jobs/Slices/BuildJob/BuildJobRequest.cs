@@ -1,8 +1,8 @@
 namespace Jobs.Slices.BuildJob;
 
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 // Project is optional: Unity runs the job with only --bin and --block (T6). Bin has a default only because a C# optional
 // value cannot come before a required one; the job fails with no bin. Findings: the path of the findings file, else
@@ -18,7 +18,11 @@ public sealed record BuildJobRequest(
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
     string State = "",
-    string Findings = "")
-    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State) {
+    string Findings = "",
+    string LibraryRoot = "",
+    string Definitions = "")
+    : JobRequest<BuildJobReport>(
+        Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State, LibraryRoot,
+        Definitions) {
     public static string Name => "build";
 }

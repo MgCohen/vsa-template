@@ -2,6 +2,7 @@ namespace EngineCore.Tests;
 
 using Facts.Infrastructure;
 using Umpire.Architecture;
+using Umpire.IO;
 
 public sealed class SourceFilesTests {
     const string Generator = "obj/Debug/net10.0/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator";
@@ -56,5 +57,5 @@ public sealed class SourceFilesTests {
         Assert.That(sources.Keys, Has.None.EqualTo("Validation.ValidatableTypeAttribute"));
     }
 
-    string Relative(Source source) => Path.GetRelativePath(project.Root, source.File).Replace('\\', '/');
+    string Relative(Source source) => PathText.SlashOf(project.Root, source.File);
 }

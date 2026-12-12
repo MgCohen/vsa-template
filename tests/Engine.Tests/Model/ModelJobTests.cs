@@ -2,18 +2,18 @@ namespace CheckModel.Tests;
 
 using Engine.Tests;
 using Jobs.Slices.CheckJob;
-using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ModelJobTests {
     const string Name = "Sample.Definition.LayersDefinition";
-    static readonly FileFacts screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
-    static readonly FileFacts store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12)));
+    static readonly SampleFile screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
+    static readonly SampleFile store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen")));
 
     [Test]
     public async Task A_clean_app_gives_no_line_and_the_exit_code_0() {
@@ -24,19 +24,6 @@ public sealed class ModelJobTests {
 
         Assert.That(result.ExitCode, Is.Zero, string.Join("\n", result.Lines));
         Assert.That(result.Lines, Has.None.Contains("UMP"));
-    }
-
-    [Test]
-    [Ignore("T3 PR 1: the facts have no lines (K11); the check finds a line in the source file, and this test has no file (F3). See docs/t3-findings.md.")]
-    public async Task A_finding_is_a_line_with_the_file_the_line_and_the_code() {
-        using var temp = new TempState();
-        Save(temp, Samples.Layers, screen, store);
-
-        var result = await Run(temp.Block);
-
-        Assert.That(result.ExitCode, Is.EqualTo(1));
-        Assert.That(result.Lines, Has.Some.StartsWith(
-            $"{Path.Combine(temp.Block, "Data", "Store.cs")}(12,9): error UMP020101: Store in Data (Data) uses Screen in Ui (Ui): "));
     }
 
     [Test]
@@ -69,7 +56,7 @@ public sealed class ModelJobTests {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen, store);
         var file = FactsFileOf(temp.Block);
-        SaveFacts(file, ProjectFacts.Of("Sample", [screen with { Path = "Gone/" + screen.Path }, store with { Path = "Gone/" + store.Path }]));
+        SaveFacts(file, Samples.Rows("Sample", [screen with { Path = "Gone/" + screen.Path }, store with { Path = "Gone/" + store.Path }]));
 
         var result = await Run(temp.Block);
 
@@ -113,16 +100,16 @@ public sealed class ModelJobTests {
         Assert.That((await Run(temp.Block, state)).ExitCode, Is.Zero);
 
         File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"),
-            $"{RootConfig.StatePathKey} = \"Library/Umpire\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
+            $"umpire.paths.state = \"Library/Umpire\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
 
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }
 
     // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
-    internal static void Save(TempState temp, SampleDefinition definition, params FileFacts[] files) =>
+    internal static void Save(TempState temp, SampleDefinition definition, params SampleFile[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
-    static void Save(TempState temp, SampleDefinition definition, string state, params FileFacts[] files) {
+    static void Save(TempState temp, SampleDefinition definition, string state, params SampleFile[] files) {
         var config = Path.Combine(temp.Block, ".umpireconfig");
         if (!File.Exists(config)) {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
@@ -132,7 +119,7 @@ public sealed class ModelJobTests {
             Directory.CreateDirectory(Path.Combine(temp.Block, folder));
         }
         SaveFacts(new StateLayout(state).FactsFile("Sample", null, null),
-            ProjectFacts.Of("Sample", files) with { Root = temp.Block });
+            Samples.Rows("Sample", files) with { Root = temp.Block });
     }
 
     static void SaveDefinition(string block, SampleDefinition definition, string? state = null) {
@@ -144,10 +131,7 @@ public sealed class ModelJobTests {
     static string FactsFileOf(string block) =>
         new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).FactsFile("Sample", null, null);
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
-        using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
-        await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         var check = new CheckJobRequest(block, block, block, mode, Model: true, State: state);
-        return ConsoleReport.Of((await requests.Publish(check, default)).Value);
+        return ConsoleReport.Of((await EngineTestApp.Publish(check)).Value);
     }
 }

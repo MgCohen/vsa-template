@@ -1,0 +1,152 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Components.Binding"},
+  "projectFile": "Binding/Umpire.Components.Binding.csproj",
+  "references": ["Microsoft.Extensions.DependencyInjection.Abstractions", "netstandard"],
+  "types": [
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.BindPlan",
+      "paths": ["Binding/BindPlan.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'plans' System.Collections.Generic.Dictionary`2@netstandard System.Type@netstandard Umpire.Binding.BindPlan",
+        "expose:public:'Invoke(Object,Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:internal:'.ctor(Type,MethodInfo)' System.Reflection.MethodInfo@netstandard System.Type@netstandard",
+        "expose:internal:'bind' System.Reflection.MethodInfo@netstandard",
+        "expose:internal:'Find(Type)' System.Type@netstandard Umpire.Binding.BindPlan",
+        "expose:public:'Of(Type)' System.Type@netstandard Umpire.Binding.BindPlan",
+        "expose:public:'Target' System.Type@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Exception@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MethodBase@netstandard",
+        "use System.Reflection.TargetInvocationException@netstandard",
+        "use System.Runtime.ExceptionServices.ExceptionDispatchInfo@netstandard",
+        "use System.String@netstandard",
+        "use Umpire.Binding.IBindable`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.Binder",
+      "paths": ["Binding/Binder.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Binding.IBinder",
+        "expose:public:'.ctor(IServiceProvider,FactoryRegistry)' System.IServiceProvider@netstandard Umpire.Binding.FactoryRegistry",
+        "expose:public:'Bind(Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:public:'Bind(Object,Object)' System.Object@netstandard System.Void@netstandard",
+        "use System.Func`2@netstandard",
+        "use System.Func`3@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.String@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Binding.BindPlan"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions",
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'AddFactory(IServiceCollection,FactoryRegistry,Func`2<IServiceProvider,T>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`2@netstandard System.IServiceProvider@netstandard System.Void@netstandard Umpire.Binding.FactoryRegistry",
+        "expose:internal:'AddProduct(IServiceCollection,Type)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'Registry(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Binding.FactoryRegistry",
+        "expose:public:'AddBinding(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddFactory(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddFactory(IServiceCollection,Func`2<IServiceProvider,T>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`2@netstandard System.IServiceProvider@netstandard",
+        "expose:public:'AddFactory(IServiceCollection,Func`2<TService,T>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`2@netstandard",
+        "expose:public:'AddFactory(IServiceCollection,Func`3<IServiceProvider,TArg,T>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`3@netstandard System.IServiceProvider@netstandard",
+        "expose:internal:'EnsureNoDisposableTransient(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.IDisposable@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.String@netstandard",
+        "use Umpire.Binding.Binder",
+        "use Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1",
+        "use Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2",
+        "use Umpire.Binding.IBinder",
+        "use Umpire.Binding.IFactory`1",
+        "use Umpire.Binding.IFactory`2"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1",
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Binding.IFactory`1",
+        "expose:public:'.ctor(IServiceProvider,Func`2<IServiceProvider,T>,IBinder)' System.Func`2@netstandard System.IServiceProvider@netstandard Umpire.Binding.IBinder"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2",
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Binding.IFactory`2",
+        "expose:public:'.ctor(IServiceProvider,Func`3<IServiceProvider,TArg,T>,IBinder)' System.Func`3@netstandard System.IServiceProvider@netstandard Umpire.Binding.IBinder"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.FactoryRegistry",
+      "paths": ["Binding/FactoryRegistry.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'argumentCreators' System.Collections.Generic.Dictionary`2@netstandard System.Func`3@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard",
+        "expose:internal:'creators' System.Collections.Generic.Dictionary`2@netstandard System.Func`2@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard",
+        "expose:public:'Add(Type,Func`2<IServiceProvider,Object>)' System.Func`2@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard System.Void@netstandard",
+        "expose:public:'Creator(Type)' System.Func`2@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard",
+        "expose:public:'Add(Type,Func`3<IServiceProvider,Object,Object>)' System.Func`3@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard System.Void@netstandard",
+        "expose:public:'ArgumentCreator(Type)' System.Func`3@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Type@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.IBindable`1",
+      "paths": ["Binding/IBindable.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Bind(T)' System.Void@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.IBinder",
+      "paths": ["Binding/IBinder.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Bind(Object)' System.Object@netstandard System.Void@netstandard",
+        "expose:public:'Bind(Object,Object)' System.Object@netstandard System.Void@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Binding.IFactory`1",
+      "paths": ["Binding/IFactory.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Binding.IFactory`2",
+      "paths": ["Binding/IFactory.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    }
+  ]
+}

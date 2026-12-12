@@ -7,6 +7,7 @@
        the bundles (_UmpireUseBundle), in its own output folder, with no analyzer. RS1035: the fact readers hash the source
        files of a mapped tree. RS1030: the reference reader takes the semantic model of each declaration. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>Umpire.Engine.Analyzer</AssemblyName>
     <RootNamespace>UmpireEngine</RootNamespace>
     <IsRoslynComponent>true</IsRoslynComponent>
@@ -16,6 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Umpire.Vsa" Version="$(UmpireVersion)" />
+    <PackageReference Include="Umpire.Definition" Version="$(UmpireVersion)" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="$(UmpireAnalyzerRoslynVersion)" PrivateAssets="all" />
     <ProjectReference Include="../../Engine.csproj" />
   </ItemGroup>

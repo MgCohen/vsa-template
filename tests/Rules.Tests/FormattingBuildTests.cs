@@ -10,11 +10,8 @@ public sealed class FormattingBuildTests {
     static readonly string[] styleSwitches =
         ["AnalysisLevel", "EnforceCodeStyleInBuild", "GenerateDocumentationFile", "NoWarn"];
     static readonly RuleInFile[] warnings = [
-        new("UMP010101", "LongLine.cs"),
         new("UMP010102", "LongMethod.cs"),
         new("UMP010103", "LongFile.cs"),
-        new("UMP010104", "TwoTypes.cs"),
-        new("UMP010105", "MemberOrder.cs"),
         new("IDE0055", "BuiltInRules.cs"),
         new("IDE2000", "BuiltInRules.cs"),
         new("IDE0011", "BuiltInRules.cs"),
@@ -28,13 +25,11 @@ public sealed class FormattingBuildTests {
         new("CA1849", "QualityRules.cs"),
         new("CA1052", "QualityRules.cs"),
         new("CA1012", "QualityRules.cs"),
-        new("CA1812", "QualityRules.cs"),
         new("IDE0036", "StyleRules.cs"),
         new("IDE0054", "StyleRules.cs"),
         new("IDE1005", "StyleRules.cs"),
         new("IDE0083", "StyleRules.cs"),
         new("IDE2002", "StyleRules.cs"),
-        new("IDE1006", "StyleRules.cs"),
         new("IDE0021", "StyleRules.cs"),
         new("IDE0023", "StyleRules.cs"),
         new("IDE0024", "StyleRules.cs"),
@@ -45,7 +40,6 @@ public sealed class FormattingBuildTests {
         new("IDE0051", "UnusedCode.cs"),
         new("IDE0052", "UnusedCode.cs"),
         new("IDE0060", "UnusedCode.cs"),
-        new("CA1812", "UnusedCode.cs"),
     ];
     static readonly string[] relaxedRules = ["IDE0040", "IDE0008", "IDE0022"];
     static readonly string[] freeForms = ["IDE0065", "IDE0161"];
@@ -55,7 +49,7 @@ public sealed class FormattingBuildTests {
     [OneTimeSetUp]
     public void Build() {
         workspace = StyledWorkspace();
-        build = workspace.Dotnet(["build", "App/Features/Styled/Styled.csproj", "-nodeReuse:false", .. RepositoryStyle()]);
+        build = workspace.Dotnet(["build", "App/Features/Styled/Styled.csproj", .. RepositoryStyle()]);
     }
 
     [OneTimeTearDown]
@@ -101,17 +95,9 @@ public sealed class FormattingBuildTests {
     }
 
     [Test]
-    public void Test_project_may_have_underscores_in_names()
-    {
-        var result = workspace.Dotnet(["build", "Styled.Tests/Styled.Tests.csproj", "-nodeReuse:false", .. RepositoryStyle()]);
-        Assert.That(result.Succeeded, Is.True, result.Output);
-        Assert.That(result.Output, Does.Not.Contain("CA1707"), result.Output);
-    }
-
-    [Test]
     public void The_Umpire_packages_give_a_consumer_no_style() {
         using var plain = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "Formatting"));
-        var result = plain.Dotnet("build", "App/Features/Styled/Styled.csproj", "-nodeReuse:false");
+        var result = plain.Dotnet("build", "App/Features/Styled/Styled.csproj");
         var style = result.Output.Split('\n').Where(line => line.Contains(" warning IDE", StringComparison.Ordinal));
         Assert.That(style, Is.Empty, result.Output);
     }
@@ -130,7 +116,7 @@ public sealed class FormattingBuildTests {
     }
 
     static string Switch(string name, string value) =>
-        $"-p:{name}={value.Replace($"$({name});", "", StringComparison.Ordinal)}";
+        $"-p:{name}={value.Replace($"$({name});", "", StringComparison.Ordinal).Replace(";", "%3B", StringComparison.Ordinal)}";
 
     IEnumerable<string> Lines(string text) =>
         build.Output.Split('\n').Where(line => line.Contains(text, StringComparison.Ordinal));

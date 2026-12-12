@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddCommand;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record AddCommandRequest(string Name, string? Module)
@@ -16,9 +16,4 @@ sealed record AddCommandRequest(string Name, string? Module)
     };
 
     public static string MissingModule => Form.Missing(ModuleOption);
-
-    public static AddCommandRequest From(ToolCall call) {
-        var input = call.Input(Form);
-        return new(input.Name, input.Value(ModuleOption));
-    }
 }

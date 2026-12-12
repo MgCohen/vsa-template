@@ -33,13 +33,8 @@ public sealed class PortableTargetTests {
             .Except(PortableProjects.OtherNetstandard20Projects);
 
         Assert.That(netstandardProjects, Is.SubsetOf(PortableProjects.Names),
-            "Add the project to PortableProjects and to docs/unity.md, or remove it from UmpirePortableLayer. "
+            "Add the project to PortableProjects and to docs/unity.md, or change the TargetFramework of the project. "
             + "If the project is not a portable layer, add it to PortableProjects.OtherNetstandard20Projects.");
-    }
-
-    [Test]
-    public void The_markers_target_netstandard2_0() {
-        Assert.That(BuiltAssembly.OfSingleTarget("Umpire.Markers").TargetFramework, Is.EqualTo(Netstandard20));
     }
 
     static Dictionary<string, string> EvaluatedFrameworks() {

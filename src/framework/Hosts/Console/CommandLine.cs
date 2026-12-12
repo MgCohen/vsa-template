@@ -1,26 +1,23 @@
 namespace Umpire.Hosts.Console;
 
+using System.Text.Json.Nodes;
 using Umpire.Kernels;
+using Umpire.Utility;
 
 static class CommandLine {
     internal static string[] Options(string[] args) => [.. args.SkipWhile(IsWord)];
 
-    internal static IReadOnlyList<string> Words(string[] args) => [.. args.TakeWhile(IsWord)];
+    internal static string? KeyOf(string[] args) {
+        var words = args.TakeWhile(IsWord).Take(2).ToList();
+        return words.Count == 0 ? null : string.Join("/", words);
+    }
 
-    internal static Operation OperationOf(IReadOnlyCollection<string> names, string[] args, HostArguments arguments) {
-        var words = Words(args);
-        var candidates = words.Count switch {
-            0 => names.Count == 1 ? [.. names] : [],
-            1 => names.Where(n => n == words[0] || n.EndsWith("/" + words[0], StringComparison.Ordinal)).ToList(),
-            _ => names.Where(n => n == $"{words[0]}/{words[1]}").ToList(),
-        };
-        if (candidates.Count == 1) {
-            return new Operation(candidates[0], arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase));
+    internal static JsonObject ValuesOf(HostArguments arguments) {
+        var values = new JsonObject();
+        foreach (var pair in arguments.All) {
+            values[KebabCase.ToPascal(pair.Key)] = pair.Value;
         }
-        var listed = string.Join(", ", names.Select(n => n.Replace('/', ' ')).OrderBy(n => n, StringComparer.Ordinal));
-        throw new InvalidOperationException(names.Count == 0
-            ? "The console host found no request. Add a request and its handler, and give the app a kernel that registers an operation converter."
-            : $"Name one request on the command line: {listed}.");
+        return values;
     }
 
     static bool IsWord(string arg) => !arg.StartsWith("-", StringComparison.Ordinal);

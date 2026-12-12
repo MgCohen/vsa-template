@@ -1,30 +1,36 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Analyzers/**;Definition/**;Markers/**" />
-    <None Remove="Analyzers/**;Definition/**;Markers/**" />
+    <Compile Remove="Definition/**" />
+    <None Remove="Definition/**" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="System.Text.Json" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="System.Reflection.Metadata" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="Markers/Umpire.Markers.csproj" />
     <ProjectReference Include="../Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
-    <ProjectReference Include="../Components/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../../libraries/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../../libraries/Types/Umpire.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Umpire.Vsa.Composition" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Handlers.Commands" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Handlers.Events" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Handlers.Requests" />
+    <InternalsVisibleTo Include="Umpire.Vsa" />
     <InternalsVisibleTo Include="Umpire.Hosts.Web" />
     <InternalsVisibleTo Include="Umpire.Hosts.Console" />
+    <InternalsVisibleTo Include="Umpire.Cli" />
+    <InternalsVisibleTo Include="Umpire.Engine" />
     <InternalsVisibleTo Include="Framework.Tests" />
     <InternalsVisibleTo Include="Composition.Tests" />
+    <InternalsVisibleTo Include="Bus.Tests" />
     <InternalsVisibleTo Include="Engine.Tests" />
+    <InternalsVisibleTo Include="Cli.Tests" />
+    <InternalsVisibleTo Include="Tests.Apps" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

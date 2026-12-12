@@ -1,9 +1,10 @@
 namespace Umpire.Cli.Host;
 
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
+using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Hosts.Console;
 using Umpire.Kernels;
+using Umpire.Messages.Contracts;
 
 public sealed class ToolHost : ConsoleHost {
     IReadOnlyList<string> line = [];
@@ -21,11 +22,15 @@ public sealed class ToolHost : ConsoleHost {
     protected override void Configure(IServiceCollection services, AppTypes types) {
         base.Configure(services, types);
         commands = ToolCommands.Of(types.Declared());
-        services.Replace(ServiceDescriptor.Singleton<IOperationConverter>(new ToolConverter(commands)));
     }
 
-    protected override Operation OperationOf(IReadOnlyCollection<string> names, string[] args, HostArguments arguments) =>
-        commands.OperationOf(line);
+    protected override Result<object> RequestOf(IServiceProvider provider) {
+        try {
+            return commands.Request(line, provider);
+        } catch (Exception e) {
+            return new Error(UmpireException.Code, e.Message);
+        }
+    }
 
-    protected override bool CancelsOnSignal(Operation operation) => commands.CancelsOnSignal(line);
+    protected override bool CancelsOnSignal(object request) => commands.CancelsOnSignal(line);
 }

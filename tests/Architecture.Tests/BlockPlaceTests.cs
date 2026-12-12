@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
@@ -24,10 +26,10 @@ public sealed class BlockPlaceTests {
     string block = "";
 
     [SetUp]
-    public void CreateBlock() => block = Directory.CreateTempSubdirectory("umpire-places-").FullName;
+    public void CreateBlock() => block = TempFolder.Create();
 
     [TearDown]
-    public void DeleteBlock() => Directory.Delete(block, recursive: true);
+    public void DeleteBlock() => TempFolder.Delete(block);
 
     [Test]
     public void A_type_in_an_inner_block_binds_to_its_place_and_not_to_the_outer_parts() {
@@ -70,10 +72,9 @@ public sealed class BlockPlaceTests {
 
     static ResolvedDefinition Resolved() => new(new PlaceDefinition());
 
-    Bindings Place(TypeFacts[] types, IReadOnlyList<string> inner) => Resolved().Place(types, block, inner);
+    Bindings Place(SourceType[] types, IReadOnlyList<string> inner) => Resolved().Place(types, block, inner);
 
-    TypeFacts Fact(string folder, string name) =>
-        new($"App.{name}", name, "App", new Source(Path.Combine(block, folder, name + ".cs"), 1), [], [], [], []);
+    SourceType Fact(string folder, string name) => TestTypes.Of($"App.{name}", "App", Path.Combine(block, folder, name + ".cs"));
 
     IReadOnlyList<string> Inner(params string[] folders) => [.. folders.Select(f => Path.Combine(block, f))];
 

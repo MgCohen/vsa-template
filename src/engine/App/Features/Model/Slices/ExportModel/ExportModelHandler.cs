@@ -8,8 +8,7 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
-using Data = Umpire.CheckModel;
+using Umpire.Vsa.Commands;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class ExportModelHandler(RunOptions options)
@@ -26,7 +25,7 @@ sealed class ExportModelHandler(RunOptions options)
         var block = app.Blocks.Current.Folder;
         var config = UmpireConfig.Find(block);
         var aliases = FolderAliasConfig.Of(config, block);
-        var checkConfig = CheckConfig.Of(command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn) with {
+        var checkConfig = CheckConfig.Of(command.Mode) with {
             Severities = StateModel.Severities(config.Values()),
         };
         var state = StateFiles.Of(block, command.State);

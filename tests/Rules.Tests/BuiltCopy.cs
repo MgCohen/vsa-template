@@ -32,18 +32,9 @@ sealed class BuiltCopy {
         Copy(folder, workspace.Src);
     }
 
-    static void Copy(string from, string to) {
-        Directory.CreateDirectory(to);
-        foreach (var file in Directory.EnumerateFiles(from)) {
-            var target = Path.Combine(to, Path.GetFileName(file));
-            File.Copy(file, target);
-            File.SetLastWriteTimeUtc(target, File.GetLastWriteTimeUtc(file));
-        }
-        foreach (var dir in Directory.EnumerateDirectories(from)) {
-            var name = Path.GetFileName(dir);
-            if (Path.GetFileName(from) != "artifacts" || !buildOutputs.Contains(name)) {
-                Copy(dir, Path.Combine(to, name));
-            }
-        }
-    }
+    static void Copy(string from, string to) => TempFolder.Copy(from, to, IsBuildOutput, keepTimes: true);
+
+    static bool IsBuildOutput(string folder) =>
+        Path.GetFileName(Path.GetDirectoryName(folder)) == "artifacts"
+        && buildOutputs.Contains(Path.GetFileName(folder));
 }

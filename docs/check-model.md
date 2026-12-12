@@ -16,12 +16,14 @@ flowchart LR
 
 ## Projects
 
+The check model keeps the namespace `Umpire.CheckModel`, so the analyzer uses the same names, and the queries keep `Umpire.Architecture`: they are the exceptions to the namespace rule.
+
 | Part | Folder | Contains |
 |---|---|---|
-| Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the file records (`FactsDocument`, `FactsId`, `FactsEntry`) and `FactsWriter`, which makes a facts document: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
+| Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the file records (`FactsDocument`, `FactsId`, `FactsEntry`), `FactsWriter`, which copies the rows of `ProjectFacts` into a facts document, and `FactsRows`, the builder that the analyzer fills from the symbols to make the rows: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
 | Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the check config (`CheckConfig`), the architecture, the report and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the architecture asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
-| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsText` (the read and the write of the facts JSON, with System.Text.Json), `FactsFile` (the reader and the writer of a facts file, through `SafeFile`), `StampScope` (the inputs of the stamp of a block) and `StampFiles` (the stamp files). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
-| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
+| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsText` (the read and the write of the facts JSON, with System.Text.Json) and `FactsFile` (the reader and the writer of a facts file, through `SafeFile`). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
+| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the path prefix of the library facts (`LibraryExport.MappedRoot`). The analyzer makes the library rows (`IModelFacts.Library`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
 | CheckBlock operation | `src/engine/App/Features/Model/Slices/CheckBlock/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
 | Compile load | `src/engine/App/Features/Model/Infrastructure/` | `ArchitectureLoader` (the architecture of a compile project from `State/`), `CompileLoad` (its result) and `CompileChecks` (one load for each project, and the compile checks of one type) |
@@ -47,7 +49,7 @@ The reader gets each option from the first level that sets it: the rule entry, t
 
 The reader gets the base types of each concept from an `IConceptChains`. Thus a rule of a base concept applies to the parts of its derived concepts. The check reads the chains from the facts files in `State/Facts/`, then from the library facts that the engine ships, then from the definition that the job loaded (the build job) or from the compilation (the analyzer). A concept with no chain gives a `UMP030802` warning "no facts of concept X", and it matches only itself. The analyzer does not check the types of a project if a concept has no chain (`UMP030807`, info). The build job checks them.
 
-Each rule form of the definition API has a form as data. A trait is data of `TypeTag` names: `TraitExport` maps each trait of the definition API to them. A new trait needs a line in `TraitExport`, and the export fails until then. If the trait needs a new type fact, add a `TypeTag` record and write it in the facts.
+Each rule form of the definition API has a form as data. A trait is data of `TypeTag` names: each trait of the definition API gives its terms (`Trait.Terms`, a `TraitTerm` of `Umpire.Architecture`), and the export writes them. A new trait gives its terms, or it does not compile. If the trait needs a new type fact, add a `TypeTag` record and write it in the facts.
 
 ### Facts file
 
@@ -138,7 +140,7 @@ An editor compile reads `State/` of the last build (`ArchitectureLoader.Load`):
 
 The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
-In source mode, the compile of each `Umpire.*` project saves its facts next to its DLL (`UmpireLibrary`), with the source paths under `/_/`. The project `src/packages/BundleFacts/` runs the job `jobs bundle` after these projects: it merges their facts into one `<Bundle>.facts.json` for each bundle DLL, in that folder, and the files are in git. Each bundle package ships its file next to its DLL (`lib/<tfm>/`), and the build of a consumer copies it into the bin (`_UmpireCopyBundleFacts`). No bundle compiles twice.
+In source mode, the compile of each `Umpire.*` project saves its facts next to its DLL (`UmpireLibrary`), with the source paths under `/_/`. The pack of each bundle runs the job `jobs bundle` after these projects (`UmpireBundleFacts` in `src/packages/Directory.Build.targets`): it merges their facts into one `<Bundle>.facts.json` for each bundle DLL, in the obj folder of the bundle. A build does not run it, and git holds no bundle facts. Pack the packages with the pack solution (`dotnet run solution.cs -- pack <file> src`, then `dotnet pack <file>`), as `tests/Shared/LocalFeed.cs` and CI do: it restores each project that the merge builds. Each bundle package ships its file next to its DLL (`lib/<tfm>/`), and the build of a consumer copies it into the bin (`_UmpireCopyBundleFacts`). No bundle compiles twice.
 
 | Code | Meaning |
 |---|---|
@@ -150,12 +152,14 @@ In source mode, the compile of each `Umpire.*` project saves its facts next to i
 | `UMP030806` | Two projects have the same assembly name, so the facts file is not saved (an error) |
 | `UMP030807` | The compile saves no facts file by design: the compilation does not use Umpire, or all its source folders are in ignored folders (an info) |
 | `UMP030808` | A type fits two parts that share one folder. Give each part a different type (a warning) |
+| `UMP030809` | The job did not check a block: the block has no `State/` folder, or `State/` has no facts of its projects (a warning in each mode) |
+| `UMP030810` | A definition file in `State/Definitions/` has another version, so the check does not use it. Build its block again, or delete the file (a warning) |
 
 The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors` (`src/packages/Umpire/build/Umpire.Codes.props`), so `TreatWarningsAsErrors` makes no error of a warning.
 
 ## Check job with the model
 
-`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
+`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning. The job writes the findings file as the other jobs do: to the `--findings` path, else to `findings.sarif` in `--bin`.
 
 | Exit code | Meaning |
 |---|---|
@@ -166,7 +170,7 @@ A check that does not come to its end gives `UMP030801`: a warning in the mode `
 
 ## Compile facts and DLL facts
 
-The model gets the type facts of a project from one of two sources. `Rules.Tests/ParityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
+The model gets the type facts of a project from one of two sources. `Rules.Tests/SeverityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
 
 | Source | Made by | Used for |
 |---|---|---|

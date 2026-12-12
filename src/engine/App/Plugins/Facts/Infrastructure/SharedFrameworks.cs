@@ -11,7 +11,7 @@ public static class SharedFrameworks {
     // The web framework of the same version as the runtime. A machine can have other majors (for example a .NET 11 preview
     // next to .NET 10), and a web framework of another major does not resolve against this runtime.
     public static string? Web() {
-        var runtime = PlatformPolyfills.TrimEndingDirectorySeparator(Runtime());
+        var runtime = Path.TrimEndingDirectorySeparator(Runtime());
         var shared = Path.GetDirectoryName(Path.GetDirectoryName(runtime));
         var web = shared is null ? null : Path.Combine(shared, AspNetCore);
         return web is not null && Directory.Exists(web) ? Matching(Directory.GetDirectories(web), VersionOf(runtime)) : null;

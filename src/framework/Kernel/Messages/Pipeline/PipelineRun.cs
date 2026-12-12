@@ -1,61 +1,62 @@
 namespace Umpire.Messages.Handlers;
 
-using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 
-sealed class PipelineRun(
-    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran,
-    IReadOnlyList<string> closeFailures) {
+sealed class PipelineRun(Pipeline pipeline, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone) {
     internal const string NoHandlerCode = "message.no_handler";
+
+    readonly ThrowStop throwStop = pipeline.Definition.ThrowStop ?? ThrowStop.Handler;
+    bool threwInLocalRun;
+    bool responded;
 
     internal async Task ExecuteAsync(Envelope envelope) {
         CurrentEnvelope.Value = envelope;
         envelope.State = EnvelopeState.Running;
         var fault = new FirstFault(envelope);
+        IReadOnlyList<IAfterCall> wideAfterHooks = [];
         try {
-            await UntilHandledAsync(envelope);
+            var scoped = pipeline.ScopedOf(envelope);
+            var wideLists = alone ? scoped.AloneWide : scoped.At(TriggerScope.EachPipeline);
+            var wide = RunBehaviours.Of(wideLists, envelope, made => wideAfterHooks = made);
+            var narrow = RunBehaviours.Of(scoped.At(TriggerScope.EachHandler), envelope, _ => { });
+            await UntilHandledAsync(envelope, wide, narrow, fault);
         } catch (Exception e) {
             fault.Add(e);
         }
         envelope.Stage = EnvelopeStage.AfterHooks;
-        await EachAfterAsync(route.AfterHooks, envelope, fault);
-        envelope.Stage = EnvelopeStage.AfterSteps;
-        await EachAfterAsync(route.AfterSteps, envelope, fault);
+        await EachAfterAsync(wideAfterHooks, envelope, fault);
         envelope.Stage = EnvelopeStage.Done;
         fault.ThrowIfAny();
     }
 
-    async Task UntilHandledAsync(Envelope envelope) {
-        envelope.Stage = EnvelopeStage.BeforeSteps;
-        if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeValidationSteps, envelope), envelope)) {
-            return;
-        }
+    async Task UntilHandledAsync(Envelope envelope, RunBehaviours wide, RunBehaviours narrow, FirstFault fault) {
         envelope.Stage = EnvelopeStage.Validate;
-        foreach (var validator in Instances<IValidation>(route.Validators, envelope)) {
-            if (validator.Validate(envelope) is { } error) {
-                envelope.Reject(error);
-                return;
-            }
-            if (envelope.EndedRun) {
-                return;
-            }
-        }
-        envelope.Stage = EnvelopeStage.BeforeSteps;
-        if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeSteps, envelope), envelope)) {
+        if (!Passes(wide.Validators, envelope)) {
             return;
         }
         envelope.Stage = EnvelopeStage.BeforeHooks;
-        if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeHooks, envelope), envelope)) {
+        if (!await BeforeAsync(wide.BeforeHooks, envelope)) {
             return;
         }
-        envelope.Stage = EnvelopeStage.Handle;
-        envelope.Accept(await HandleAsync(envelope));
+        if (await HandleAsync(envelope, narrow, fault) is { } outcome) {
+            Accept(envelope, outcome, responded);
+        }
     }
 
-    static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
+    internal static bool Passes(IEnumerable<IValidation> validators, Envelope envelope) {
+        foreach (var validator in validators) {
+            if (validator.Validate(envelope) is { } error) {
+                envelope.Reject(error);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    internal static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
         foreach (var call in calls) {
             var message = await call.CallAsync(envelope);
-            if (envelope.State == EnvelopeState.Rejected || envelope.EndedRun) {
+            if (envelope.State == EnvelopeState.Rejected) {
                 return false;
             }
             envelope.Replace(message);
@@ -63,61 +64,89 @@ sealed class PipelineRun(
         return true;
     }
 
-    async Task<IMessageResult> HandleAsync(Envelope envelope) {
-        if (pipeline.Single) {
-            if (handlers.Count == 0) {
-                return (Result<Unit>)new Error(NoHandlerCode, NoHandlerText(envelope));
+    async Task<IMessageResult?> HandleAsync(Envelope envelope, RunBehaviours narrow, FirstFault fault) {
+        var type = envelope.Message.GetType();
+        IMessageResult? response = null;
+        var result = EnvelopeResults.Done(type);
+        foreach (var handler in ByPriority(envelope)) {
+            var handled = await AroundAsync(handler, envelope, narrow, fault);
+            if (handled is null) {
+                return null;
             }
-            var handler = handlers[0];
-            ran.Add(handler.Key);
-            return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
-        }
-        IMessageResult result = (Result<Unit>)Unit.Value;
-        foreach (var handler in handlers.Where(h => ran.Add(h.Key))) {
-            var handled = await OneOfManyAsync(handler, envelope);
-            if (!handled.IsSuccess && result.IsSuccess) {
-                result = handled;
+            if (threwInLocalRun) {
+                responded = handler.Route == responder;
+                return responded ? handled : EnvelopeResults.Failed(type, handled.Error!);
+            }
+            if (handler.Route == responder) {
+                response = handled;
+            } else if (!handled.IsSuccess && result.IsSuccess) {
+                result = EnvelopeResults.Failed(type, handled.Error!);
             }
         }
-        return result;
+        responded = response is not null;
+        return response ?? result;
     }
 
-    string NoHandlerText(Envelope envelope) {
-        var message = envelope.Message.GetType();
-        return closeFailures.Count > 0
-            ? $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. "
-                + string.Join(" ", closeFailures)
-                + " Change the message, or change the constraints of the open handler."
-            : $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. Add one handler for it: "
-                + $"a class that implements IHandler<{message.Name}>, directly or through a handler base.";
+    static void Accept(Envelope envelope, IMessageResult outcome, bool ofResponder) {
+        if (ofResponder) {
+            envelope.AcceptResponse(outcome);
+        } else {
+            envelope.Accept(outcome);
+        }
     }
 
-    async Task<IMessageResult> OneOfManyAsync(RouteHandler handler, Envelope envelope) {
+    IEnumerable<PlacedHandler> ByPriority(Envelope envelope) =>
+        RunBehaviours.HighestFirst(handlers.Select(h => PlacedHandler.Of(h, envelope)));
+
+    async Task<IMessageResult?> AroundAsync(
+        PlacedHandler handler, Envelope envelope, RunBehaviours narrow, FirstFault fault) {
+        IMessageResult? handled = null;
         try {
-            return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
+            envelope.Stage = EnvelopeStage.Validate;
+            if (Passes(narrow.Validators, envelope)) {
+                envelope.Stage = EnvelopeStage.BeforeHooks;
+                if (await BeforeAsync(narrow.BeforeHooks, envelope)) {
+                    envelope.Stage = EnvelopeStage.Handle;
+                    handled = ThrowsToCaller(handler)
+                        ? await pipeline.CallAsync(handler.Route, handler.Resolved, envelope)
+                        : await OneOfManyAsync(handler, envelope);
+                    if (narrow.AfterHooks.Count > 0) {
+                        Accept(envelope, handled, handler.Route == responder);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            fault.Add(e);
+        }
+        if (narrow.AfterHooks.Count > 0) {
+            envelope.Stage = EnvelopeStage.AfterHooks;
+            await EachAfterAsync(narrow.AfterHooks, envelope, fault);
+        }
+        return envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted ? null : handled;
+    }
+
+    async Task<IMessageResult> OneOfManyAsync(PlacedHandler handler, Envelope envelope) {
+        try {
+            return await pipeline.CallAsync(handler.Route, handler.Resolved, envelope);
         } catch (Exception e)
             when (e is not OperationCanceledException || !envelope.Cancellation.IsCancellationRequested) {
             envelope.AddHandlerException(e);
-            return (Result<Unit>)new Error(EnvelopeResults.FaultCode, $"{handler.Handler.Name} failed: {e.Message}");
+            threwInLocalRun = throwStop == ThrowStop.LocalRun;
+            return EnvelopeResults.Failed(
+                envelope.Message.GetType(), new Error(EnvelopeResults.FaultCode, $"{handler.Route.Handler.Name} failed: {e.Message}"));
         }
     }
 
-    static async Task EachAfterAsync(IReadOnlyList<Type> calls, Envelope envelope, FirstFault fault) {
+    bool ThrowsToCaller(PlacedHandler handler) =>
+        throwStop == ThrowStop.Publish || (throwStop == ThrowStop.Handler && handler.Route == responder);
+
+    internal static async Task EachAfterAsync(IEnumerable<IAfterCall> calls, Envelope envelope, FirstFault fault) {
         foreach (var call in calls) {
             try {
-                await Resolve<IAfterCall>(call, envelope).CallAsync(envelope);
+                await call.CallAsync(envelope);
             } catch (Exception e) {
                 fault.Add(e);
             }
         }
     }
-
-    static object Resolve(RouteHandler handler, Envelope envelope) =>
-        handler.Instance ?? Resolve<IHandler>(handler.Handler, envelope);
-
-    static List<T> Instances<T>(IReadOnlyList<Type> types, Envelope envelope) =>
-        [.. types.Select(type => Resolve<T>(type, envelope))];
-
-    static T Resolve<T>(Type type, Envelope envelope) =>
-        (T)ActivatorUtilities.GetServiceOrCreateInstance(envelope.Services, type);
 }

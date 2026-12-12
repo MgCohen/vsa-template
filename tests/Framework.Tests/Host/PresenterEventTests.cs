@@ -1,5 +1,6 @@
 namespace Framework.Tests.Host;
 
+using System.Collections.Concurrent;
 using Cached;
 using Gauges;
 using Gauges.Domain.Shared;
@@ -14,8 +15,7 @@ using Signals.Slices.Ring;
 using Umpire.Markers;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class PresenterEventTests {
@@ -105,6 +105,32 @@ public sealed class PresenterEventTests {
         using var second = app.Services.CreateScope();
         first.ServiceProvider.JoinRouter();
         second.ServiceProvider.JoinRouter();
+        var one = first.ServiceProvider.GetRequiredService<BellPresenter>();
+        var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
+        var changedOne = 0;
+        var changedTwo = 0;
+        var reachedOne = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var reachedTwo = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        one.Changed += () => { Interlocked.Increment(ref changedOne); reachedOne.TrySetResult(); };
+        two.Changed += () => { Interlocked.Increment(ref changedTwo); reachedTwo.TrySetResult(); };
+
+        await Publish(first, "door");
+
+        await Task.WhenAll(reachedOne.Task, reachedTwo.Task).WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.That(one.Last, Is.EqualTo("door"));
+        Assert.That(two.Last, Is.EqualTo("door"));
+        Assert.That(changedOne, Is.EqualTo(1));
+        Assert.That(changedTwo, Is.EqualTo(1));
+        Assert.That(app.Services.GetRequiredService<RingLog>().Bells, Is.EqualTo(new[] { "door" }));
+    }
+
+    [Test]
+    public async Task InJoinedScopesTheEventHooksThatAreNotPresentersRunOneTimeInTheEventPipeline() {
+        using var app = await Start();
+        using var first = app.Services.CreateScope();
+        using var second = app.Services.CreateScope();
+        first.ServiceProvider.JoinRouter();
+        second.ServiceProvider.JoinRouter();
         var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
         var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         two.Changed += () => reached.TrySetResult();
@@ -112,9 +138,11 @@ public sealed class PresenterEventTests {
         await Publish(first, "door");
 
         await reached.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        var log = app.Services.GetRequiredService<RingLog>();
+        Assert.That(log.Bells, Is.EqualTo(new[] { "door" }));
+        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted" }));
         Assert.That(first.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.EqualTo("door"));
         Assert.That(two.Last, Is.EqualTo("door"));
-        Assert.That(app.Services.GetRequiredService<RingLog>().Bells, Is.EqualTo(new[] { "door" }));
     }
 
     [Test]
@@ -125,13 +153,20 @@ public sealed class PresenterEventTests {
         first.ServiceProvider.JoinRouter();
         second.ServiceProvider.JoinRouter();
         var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
-        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        two.Changed += () => reached.TrySetResult();
+        var bells = new ConcurrentQueue<string?>();
+        var door = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        two.Changed += () => {
+            bells.Enqueue(two.Last);
+            if (two.Last == "door") {
+                door.TrySetResult();
+            }
+        };
 
         await Publish(first, "silent");
+        await Publish(first, "door");
 
-        Assert.That(await Task.WhenAny(reached.Task, Task.Delay(200)), Is.Not.SameAs(reached.Task));
-        Assert.That(two.Last, Is.Null);
+        await door.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.That(bells, Is.EqualTo(new[] { "door" }));
     }
 
     [Test]

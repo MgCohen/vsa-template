@@ -9,7 +9,7 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuery, BinFacts> bins)
     : CommandHandler<FindBlocksCommand, FindBlocksResult> {
@@ -20,10 +20,13 @@ sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuer
     }
 
     Result<FindBlocksResult> Find(FindBlocksCommand command, string project, IReadOnlyDictionary<string, ProjectSources> projects) {
-        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin)) is { } newer) {
-            return new Error(BlocksCodes.NewerRuntime, NewerRuntime(newer));
+        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin), options.Definitions) is { } newer) {
+            return new Error(FindBlocksCommand.NewerRuntime, NewerRuntime(newer));
         }
-        var read = new ReadOptions(options.References, options.IgnoredFolders) { Projects = projects };
+        var read = new ReadOptions(options.References, options.IgnoredFolders) {
+            Projects = LibrarySources.With(projects, Path.GetFullPath(command.Bin), command.LibraryRoot),
+            Definitions = options.Definitions,
+        };
         using var facts = bins.Read(new BinQuery(Path.GetFullPath(command.Bin), read));
         var bin = facts.Index;
         var above = EntryFiles.Above(BlockSearch.IsDeclared(command.Declared) ? Path.GetFullPath(command.Declared) : project);
