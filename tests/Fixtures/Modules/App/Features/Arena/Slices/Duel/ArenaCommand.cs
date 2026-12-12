@@ -1,5 +1,5 @@
 namespace Arena.Slices.Duel;
 
-using Umpire.Vsa.Commands;
+using Umpire.Messages.Contracts;
 
 public abstract record ArenaCommand<TResult> : ArenaMove, ICommand<TResult>;
