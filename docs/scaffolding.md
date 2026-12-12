@@ -54,7 +54,7 @@ flowchart LR
     A[Command line] --> H[ToolHost]
     H -->|form| V[Values: the name and the options of the form]
     V -->|serializer| R[Request]
-    R --> X[Hub and handler]
+    R --> X[Bus and handler]
 ```
 
 Each request declares its `CommandForm` (the words, the summary, the place in the usage, the name and the options). `ToolCommands` selects the form and parses the line with `CommandInput`: the name goes in the value `name`, and each option goes in a value with its long name (`--configuration` gives `Configuration`, `--dry-run` gives `DryRun`; an option with only a short name uses that name; an option with `Many` gives a list). The serializer binds the values to the parameters of the request, so a parameter has the long name of its option. An error of the line gives an error result. A form selects the command line that starts with its words. The form of `version` selects only `--version`. A command line that no form selects goes to `help`, and `help` gives the error with the usage. The base handler `ToolHandler<,>` changes an `UmpireException` into the error `umpire: <message>` with exit code 1. Another exception gives `umpire: ` and the full exception text, with exit code 1. An error of the command line (for example no name) gives the same form. The tool uses no module settings (no settings provider).

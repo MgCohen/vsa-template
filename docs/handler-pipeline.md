@@ -129,6 +129,13 @@ A pipeline is a `PipelineBuilder<TMessage>`, or a `PipelineBuilder(typeof(TBase<
 
 `TKind` is `IHandler`, `IValidation`, `IBeforeCall`, `IAfterCall`, `IBehaviour` (each kind) or `IMessage`. A pipeline with no filter for a kind is a catch for that kind. A match wins over a catch. Two pipelines of one type need different filters.
 
+`Where<TKind>(type)` refuses a type that is not a filter of that kind, with an `ArgumentException` that names the fix. A filter type is one of these:
+
+- A type that implements `TKind`, a marker interface or a base class that is not sealed.
+- An open generic base of `TKind` with the message as its first type parameter. A handler base can have one more type parameter, the response.
+
+An open generic marker type, for example `IMarker<>` that does not implement `TKind`, is refused.
+
 ### Which pipeline takes a handler
 
 Each handler goes to one pipeline, the owner. The bus selects it in this order:
@@ -137,7 +144,7 @@ Each handler goes to one pipeline, the owner. The bus selects it in this order:
 2. The nearest type: a candidate stays if no other candidate has a narrower type.
 3. A pipeline of a class type wins over a pipeline of an interface.
 4. A match wins over a catch.
-5. If more than one candidate stays, the start stops with an error that names them. Two unrelated types are a tie.
+5. If more than one candidate stays, the start stops with an error that names them. Two unrelated types of the same sort (two classes, or two interfaces) are a tie.
 
 If no candidate is left, the handler goes to the default pipeline. Validators and hooks have no owner: each one runs in each reached pipeline whose filters accept it.
 
@@ -178,14 +185,16 @@ flowchart TD
 
 | Rule | Detail |
 |---|---|
-| Nearest responder | A responder stays if no other handled type of the message is narrower. Two responders of unrelated types are a tie: the start stops, and a publish of a type that the start did not see throws |
+| Nearest responder | A responder stays if no other handled type of the message is narrower. Two responders of unrelated types are a tie, also a class and an interface: the start stops, and a publish of a type that the start did not see throws. For two pipelines, a class wins over an interface (step 3 of "Which pipeline takes a handler") |
 | One response type | A message type has one response type. Two response types through two bases stop the start |
 | Reactions | All of them run. A message with a response and only reactions does not run: the publish gives `message.no_handler` |
 | No handler | The publish gives the error `message.no_handler`, for each kind of message |
-| Order of pipelines | Highest pipeline priority, then the narrower type, then the order of `AddPipeline`. The default pipeline is last |
+| Order of pipelines | The default pipeline always runs last, also with a higher priority. The other pipelines: highest priority, then the narrower type, then the order of `AddPipeline` |
 | Default pipeline | If the message reaches another pipeline, the default pipeline runs only the responder, if the responder is there. The reactions of the default pipeline do not run |
 | Validators and hooks | Each reached pipeline runs the validators and hooks of the message that its filters accept. The default pipeline runs them too, also around a responder that is only there |
 | Order of handlers | In a pipeline, highest priority first |
+| Order in a scope | The validators of a scope run first. No behaviour of a scope runs before its validators |
+| No run | A publish with no handler or with a tie runs no behaviour. An `EachPublish` hook does not run for it |
 
 ### The envelope and the message
 
@@ -196,6 +205,8 @@ A handler that publishes starts a full inner run inside its own run. The inner e
 ### A reject
 
 A validator or a before hook rejects the message with an error (`envelope.Reject(error)` in a hook). The reject ends the publish, and the publish returns the error. The after hooks of each scope that started still run.
+
+A reject is the only way to stop a message before its handler. No behaviour ends a run with success before the handler. To skip a handler, use a filter of the pipeline or a condition in the handler.
 
 ### A throw
 
@@ -265,7 +276,7 @@ public sealed class ArenaModule : Module {
 | `.Scope(TriggerScope)` | The trigger scope of the validators and hooks of this pipeline that set none |
 | `.SetPriority(int)` | The priority of the pipeline. Default 0 |
 | `.StopOnThrow(ThrowStop)` | What a throw stops in this pipeline. Default: the setting of the bus |
-| `.FromOriginal()` | The run gets the original message, not the current message |
+| `.FromOriginal()` | The run gets the original message, not the message that a before hook of an earlier pipeline replaced. Default: the current message |
 | `.AcrossScopes()` | After the run in the scope of the publish, the router runs this pipeline in each other joined scope, with no wait (`docs/presenter-events.md`, "Scopes"). Not a filter |
 | `.Runner<TRunner>()` | The runner. Default: `InlineRunner` |
 | `.Handlers(typeof(A), typeof(B))` | These handlers join the pipeline. On a pipeline of `Build`, only they run |
@@ -274,9 +285,9 @@ public sealed class ArenaModule : Module {
 
 | Bus setting | Use |
 |---|---|
-| `services.StopOnThrow(ThrowStop)` | The default throw setting. Default: `ThrowStop.Handler` |
-| `services.AddDefaultPipeline(builder)` | Replaces the default pipeline |
-| `services.WithoutDefaultPipeline()` | No default pipeline |
+| `services.StopOnThrow(ThrowStop)` | The throw setting of each pipeline that sets none. Default: `ThrowStop.Handler` |
+| `services.AddDefaultPipeline(builder)` | Replaces the default pipeline. Its type must be `IMessage`, else `ArgumentException`. It still runs last |
+| `services.WithoutDefaultPipeline()` | No default pipeline. A behaviour that no pipeline accepts stops the start |
 
 ### Runners
 
