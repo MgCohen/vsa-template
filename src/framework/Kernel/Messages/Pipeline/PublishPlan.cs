@@ -30,8 +30,11 @@ sealed class PublishPlan {
         }
         var hasResponse = MessageTypes.ResponseOf(message) is not null;
         if (placed.Count == 0 || (hasResponse && !placed.Exists(p => p.Handler == responder))) {
-            return new([], fallback.Definition.Removed && found.Count > 0
-                ? NoPipelineText(message, found)
+            List<RouteHandler> orphans = fallback.Definition.Removed
+                ? [.. chosen.Where(h => ownerOf(h) == fallback && (!hasResponse || h == responder))]
+                : [];
+            return new([], orphans.Count > 0
+                ? NoPipelineText(message, orphans)
                 : NoHandlerText(message, found, closeFailures), null);
         }
         List<Pipeline> reached = [.. placed.Select(p => p.Pipeline).Distinct()];

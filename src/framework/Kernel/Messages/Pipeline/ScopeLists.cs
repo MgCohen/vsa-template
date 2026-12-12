@@ -13,7 +13,7 @@ sealed record ScopeLists(
         new(Append(Validators, other.Validators), Append(BeforeHooks, other.BeforeHooks), Append(AfterHooks, other.AfterHooks));
 
     static List<ScopedType> Append(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) =>
-        [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];
+        [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type))).OrderByDescending(s => s.Priority)];
 
     static List<ScopedType> Union(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) {
         List<ScopedType> all = [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];

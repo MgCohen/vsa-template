@@ -64,8 +64,9 @@ public static class PipelineServiceCollectionExtensions {
     }
 
     public static IServiceCollection AddBus(this IServiceCollection services) {
+        SettingsOf(services);
         services.TryAddSingleton(provider => new Pipelines(
-            provider, provider.GetServices<PipelineDefinition>(), provider.GetService<BusSettings>() ?? new BusSettings()));
+            provider, provider.GetServices<PipelineDefinition>(), provider.GetRequiredService<BusSettings>()));
         services.TryAddScoped<ScopeContext>();
         services.TryAddScoped<Bus>();
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());

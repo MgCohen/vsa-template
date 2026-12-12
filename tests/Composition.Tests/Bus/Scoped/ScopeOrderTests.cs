@@ -29,6 +29,16 @@ public sealed class ScopeOrderTests {
     }
 
     [Test]
+    public async Task A_pipeline_run_alone_puts_an_each_publish_hook_of_a_higher_priority_before_an_each_pipeline_hook() {
+        using var services = Services();
+        var pipeline = new PipelineBuilder<Bow>().Build(services);
+
+        await pipeline.SendAsync(new Bow());
+
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "publish:5", "pipe:0", "ok" }));
+    }
+
+    [Test]
     public async Task The_validator_runs_first_and_the_hooks_of_each_stage_run_highest_priority_first_not_in_the_registration_order() {
         using var services = Services(new PipelineBuilder<Knell>());
 

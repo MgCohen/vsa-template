@@ -70,6 +70,30 @@ public sealed class HumTyped(ScopeLines lines) : AfterHook<Hum, Unit> {
     }
 }
 
+public sealed record Bow : IMessage;
+
+public sealed class BowOk(ScopeLines lines) : LoggedReaction<Bow>(lines, "ok");
+
+public sealed class BowPipe(ScopeLines lines) : BeforeHook<Bow> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task<Bow> BeforeAsync(IEnvelope<Bow> envelope) {
+        lines.Lines.Add("pipe:0");
+        return Task.FromResult(envelope.Message);
+    }
+}
+
+public sealed class BowPublish(ScopeLines lines) : BeforeHook<Bow> {
+    public override TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public override int Priority => 5;
+
+    public override Task<Bow> BeforeAsync(IEnvelope<Bow> envelope) {
+        lines.Lines.Add("publish:5");
+        return Task.FromResult(envelope.Message);
+    }
+}
+
 public sealed record Knell : IMessage;
 
 public sealed class KnellOk(ScopeLines lines) : LoggedReaction<Knell>(lines, "ok");

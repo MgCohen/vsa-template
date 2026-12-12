@@ -20,7 +20,7 @@ sealed record PipelineDefinition(
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal static PipelineDefinition Default() =>
-        new(typeof(IMessage), [], [], [], [], typeof(InlineRunner));
+        new(typeof(IMessage), [], [], [typeof(BeforeHook<>), typeof(AfterHook<>)], [typeof(Validator<>)], typeof(InlineRunner));
 
     internal IReadOnlyList<Type> HandlerBases =>
         [.. Filters.Where(f => f.AppliesTo(typeof(IHandler))).Select(f => f.Base).OfType<Type>()];
