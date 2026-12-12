@@ -107,7 +107,7 @@ public sealed class HookTests {
     }
 
     [Test]
-    public async Task An_error_of_a_reaction_in_a_wider_pipeline_is_the_result_of_the_publish() {
+    public async Task An_after_hook_gets_the_outcome_of_its_local_run_and_the_error_of_a_wider_pipeline_is_the_result() {
         using var app = HopApp();
         await using var scope = app.Services.CreateAsyncScope();
 

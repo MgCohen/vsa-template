@@ -194,11 +194,11 @@ public sealed class Pipelines {
     async Task RunEachAsync(IReadOnlyList<LocalRun> runs, PublishRun run, Bus bus) {
         var envelope = run.Envelope;
         foreach (var local in runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, false, local == runs[0]);
+            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
             if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
+                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
             }
-            if (local.HasResponder) {
+            if (local.Responder is not null) {
                 run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
             }
             if (envelope.Error is { } error) {
@@ -249,6 +249,9 @@ public sealed class Pipelines {
         }
         if (run.FirstError is { } failed) {
             return ((Result<TResponse>)failed).On(envelope);
+        }
+        if (envelope.EndedRun && typeof(TResponse) == typeof(Unit)) {
+            return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
         }
         return new Error(NoValueCode,
             $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "

@@ -2,7 +2,8 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Messages.Contracts;
 
-sealed class PipelineRun(Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, bool alone, bool first) {
+sealed class PipelineRun(
+    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone, bool first) {
     internal const string NoHandlerCode = "message.no_handler";
 
     internal async Task ExecuteAsync(Envelope envelope) {
@@ -74,15 +75,14 @@ sealed class PipelineRun(Pipeline pipeline, MessageRoute route, IReadOnlyList<Ro
 
     async Task<IMessageResult?> HandleAsync(Envelope envelope, RunBehaviours narrow, FirstFault fault) {
         var type = envelope.Message.GetType();
-        var hasResponse = EnvelopeResults.HasResponse(type);
         IMessageResult? response = null;
         var result = EnvelopeResults.Done(type);
         foreach (var handler in ByPriority(envelope)) {
-            var handled = await AroundAsync(handler, envelope, narrow, fault, hasResponse);
+            var handled = await AroundAsync(handler, envelope, narrow, fault);
             if (handled is null) {
                 return null;
             }
-            if (hasResponse && MessageTypes.IsResponderOf(handler.Route)) {
+            if (handler.Route == responder) {
                 response = handled;
             } else if (!handled.IsSuccess && result.IsSuccess) {
                 result = EnvelopeResults.Failed(type, handled.Error!);
@@ -95,7 +95,7 @@ sealed class PipelineRun(Pipeline pipeline, MessageRoute route, IReadOnlyList<Ro
         RunBehaviours.HighestFirst(handlers.Select(h => PlacedHandler.Of(h, envelope)));
 
     async Task<IMessageResult?> AroundAsync(
-        PlacedHandler handler, Envelope envelope, RunBehaviours narrow, FirstFault fault, bool hasResponse) {
+        PlacedHandler handler, Envelope envelope, RunBehaviours narrow, FirstFault fault) {
         IMessageResult? handled = null;
         try {
             envelope.Stage = EnvelopeStage.Validate;
@@ -103,7 +103,7 @@ sealed class PipelineRun(Pipeline pipeline, MessageRoute route, IReadOnlyList<Ro
                 envelope.Stage = EnvelopeStage.BeforeHooks;
                 if (await BeforeAsync(narrow.BeforeHooks, envelope)) {
                     envelope.Stage = EnvelopeStage.Handle;
-                    handled = hasResponse && MessageTypes.IsResponderOf(handler.Route)
+                    handled = handler.Route == responder
                         ? await pipeline.CallAsync(handler.Route, handler.Resolved, envelope)
                         : await OneOfManyAsync(handler, envelope);
                     if (narrow.AfterHooks.Count > 0) {
