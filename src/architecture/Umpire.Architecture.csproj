@@ -15,6 +15,6 @@
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>
-    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ApiDefinition, Umpire.Kernels.Definition" />
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ApiDefinition, Umpire.Architecture" />
   </ItemGroup>
 </Project>
