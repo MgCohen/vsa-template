@@ -248,10 +248,10 @@ A module defines its requests, commands, events, handlers and presenters one tim
 | Transport | Views (`ViewsRoot`): Razor components | No | No | No | Yes |
 
 ```
-Presenter → IBus.Publish(request) → hub → RequestHandler<,>                       every host
-API client → HTTP /api/{group}/{name} → Serialized → ISerializer → hub → RequestHandler<,>          web host
-Command line → {group} {name} --arg value → Serialized → ISerializer → hub → RequestHandler<,>   console host
-Caller → host.SendAsync(request) → hub → RequestHandler<,>                           local host
+Presenter → IBus.Publish(request) → bus → RequestHandler<,>                       every host
+API client → HTTP /api/{group}/{name} → Serialized → ISerializer → bus → RequestHandler<,>          web host
+Command line → {group} {name} --arg value → Serialized → ISerializer → bus → RequestHandler<,>   console host
+Caller → host.SendAsync(request) → bus → RequestHandler<,>                           local host
 ```
 
 A request is the message that comes from outside the app. A command is the message between features, so a host does not expose commands. Each host reads its own input with the serializer (`ISerializer`, `src/framework/Kernel/Serialization/`): the key (the route tail or the command line words) and the values go in a `Serialized(Key, Content)`, and `serializer.FromJson<IRequest>` finds the request type by its key `{group}/{name}` or `{name}` and binds the values. Then the host publishes the request on the bus of the scope. The core registers the serializer (`AddSerializer` in `Core`, which scans the converters), with `RequestConverter`, a `Converter<IRequest>` that takes only the requests with a handler. The hosts read only the serializer, so they know no VSA type. `ConsoleHost` has the protected virtual `Exposes(Type request)`, a filter of the requests that it exposes: `EngineConsoleHost` exposes only a `JobRequest`. `ToolHost` reads the positional command line. The exit code of `ConsoleHost` comes from the protected virtual `ExitCodeOf(result)`.
@@ -487,7 +487,7 @@ The checks read the registered types. They do not find types.
 | Error of the handler | A problem response: 404 if the code ends with `.not_found`, else 400 |
 | Value that does not bind | A problem response, 400, title `value.not_valid` |
 
-Each hub step runs for each HTTP request.
+Each `EachPublish` validator and hook runs one time for each HTTP request.
 
 If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteractiveServerComponents()` and maps `MapRazorComponents<TRoot>()` (#204). `Umpire.Vsa.Views` has only the presenter components (`PresenterWatcher`, `PresenterComponent<T>`).
 
@@ -507,7 +507,7 @@ src/framework/Kernel/                      Umpire.Kernels
   Scan/                                AppTypes, ModuleRoot, MarkedTypes
   Markers/                             namespace Umpire.Markers: AutoRegister, AutoClose
   Utility/                             Umpire.Utility: KebabCase
-  Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
+  Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, InlineRunner, Validator, BeforeHook, AfterHook, AddPipeline
 src/architecture/                          Umpire.Architecture: Definition
 src/libraries/Types/                       Umpire.Types: LoadedTypes, ClosedBase (Umpire.Utility); OpenGenerics, ConstraintTypeArguments, ServiceImplementation (Umpire.Kernels)
 src/framework/Components/Messages/

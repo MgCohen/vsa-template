@@ -25,7 +25,7 @@ Umpire: a framework and a rule engine that check the architecture of an app. Its
 | The kinds of block and their entries | `docs/blocks.md` |
 | Modules, slices, commands between modules, the roots of an app | `docs/slice-layout.md` |
 | The app class, `AppBuilder<TApp>`, the hosts, the `Composer`, modules, settings, open generics | `docs/composition.md` |
-| The message bus, pipelines, handlers, validators, hooks and steps | `docs/handler-pipeline.md` |
+| The message bus, pipelines, handlers, validators and hooks | `docs/handler-pipeline.md` |
 | Presenters, views and scopes | `docs/presenter-events.md` |
 | Persistence, tags, the JsInterop plugin | `docs/persistence.md`, `docs/tags.md`, `docs/js-interop.md` |
 | Unity limits and the rules for the `netstandard2.0` projects | `docs/unity.md` |
