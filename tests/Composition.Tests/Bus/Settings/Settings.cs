@@ -69,9 +69,9 @@ public sealed record Lone : IMessage;
 
 public sealed class LoneHandler(ScopeLines lines) : LoggedReaction<Lone>(lines, "lone");
 
-public sealed class LoneTag(ScopeLines lines) : BeforeStep {
-    public override Task<object> BeforeAsync(Envelope envelope) {
+public sealed class LoneTagRunner(ScopeLines lines) : IRunner {
+    public Task RunAsync(Envelope envelope, Func<Envelope, Task> run) {
         lines.Lines.Add("tag");
-        return Task.FromResult(envelope.Message);
+        return run(envelope);
     }
 }

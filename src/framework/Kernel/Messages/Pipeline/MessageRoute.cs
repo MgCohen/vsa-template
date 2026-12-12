@@ -12,12 +12,9 @@ sealed class MessageRoute {
 
     internal Type Message { get; }
     internal Func<object, Envelope?, IServiceProvider, CancellationToken, Envelope> Create { get; }
-    internal IReadOnlyList<Type> BeforeValidationSteps { get; init; } = [];
     internal IReadOnlyList<Type> Validators { get; init; } = [];
-    internal IReadOnlyList<Type> BeforeSteps { get; init; } = [];
     internal IReadOnlyList<Type> BeforeHooks { get; init; } = [];
     internal IReadOnlyList<Type> AfterHooks { get; init; } = [];
-    internal IReadOnlyList<Type> AfterSteps { get; init; } = [];
 
     static TDelegate Typed<TDelegate>(string method, Type message) where TDelegate : Delegate =>
         (TDelegate)typeof(MessageRoute)

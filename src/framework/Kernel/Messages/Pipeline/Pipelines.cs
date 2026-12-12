@@ -9,12 +9,9 @@ using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
 public sealed class Pipelines {
-    internal const string NoValueCode = "message.no_value";
-
     static readonly MethodInfo untyped = typeof(Pipelines).GetMethod(nameof(UntypedAsync), BindingFlags.NonPublic | BindingFlags.Instance)!;
 
     readonly IServiceProvider root;
-    readonly HubSteps hubSteps;
     readonly IReadOnlyList<Pipeline> pipelines;
     readonly Pipeline fallback;
     readonly ConcurrentDictionary<Type, PublishPlan> plans = new();
@@ -26,16 +23,12 @@ public sealed class Pipelines {
     readonly ConcurrentDictionary<Type, ScopeLists> eachPublish = new();
 
     internal Pipelines(
-        IServiceProvider root, IEnumerable<PipelineDefinition> definitions, IEnumerable<HubStepEntry> hubSteps,
-        IEnumerable<AfterHandledCall> afterHandled, IEnumerable<AddedStep> addedSteps, BusSettings settings) {
+        IServiceProvider root, IEnumerable<PipelineDefinition> definitions, BusSettings settings) {
         this.root = root;
-        this.hubSteps = new HubSteps(hubSteps);
         this.settings = settings;
-        List<AddedStep> added = [.. addedSteps];
-        List<PipelineDefinition> all = [.. definitions.Select(d => WithBusDefaults(d, added))];
-        List<AfterHandledCall> after = [.. afterHandled];
-        pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
-        fallback = new Pipeline(WithBusDefaults(settings.Fallback(), added), root, after);
+        List<PipelineDefinition> all = [.. definitions.Select(WithBusDefaults)];
+        pipelines = [.. all.Select(d => new Pipeline(d, root))];
+        fallback = new Pipeline(WithBusDefaults(settings.Fallback()), root);
         var types = root.GetService<AppTypes>();
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
@@ -46,16 +39,14 @@ public sealed class Pipelines {
 
     internal ScopeRouter Router { get; }
 
-    PipelineDefinition WithBusDefaults(PipelineDefinition definition, List<AddedStep> added) =>
-        definition.With(added) with { ThrowStop = definition.ThrowStop ?? settings.ThrowStop };
+    PipelineDefinition WithBusDefaults(PipelineDefinition definition) =>
+        definition with { ThrowStop = definition.ThrowStop ?? settings.ThrowStop };
 
-    internal Task<Result<TResponse>> PublishAsync<TResponse>(IMessage<TResponse> message, Bus bus, CancellationToken ct) {
+    internal async Task<Result<TResponse>> PublishAsync<TResponse>(IMessage<TResponse> message, Bus bus, CancellationToken ct) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
-        return hubSteps.RunAsync(message, bus.Services, ct,
-            async () => Typed<TResponse>(await RunPublishAsync(message, bus, ct)),
-            error => (Result<TResponse>)error);
+        return Typed<TResponse>(await RunPublishAsync(message, bus, ct));
     }
 
     internal Task<Result> PublishAsync(IMessage message, Bus bus, CancellationToken ct) {
@@ -65,10 +56,11 @@ public sealed class Pipelines {
         if (EnvelopeResults.HasResponse(message.GetType())) {
             return WithNoValueAsync(PublishObjectAsync(message, bus, ct));
         }
-        return hubSteps.RunAsync(message, bus.Services, ct,
-            async () => Untyped(await RunPublishAsync(message, bus, ct)),
-            error => (Result)error);
+        return WithoutResponseAsync(message, bus, ct);
     }
+
+    async Task<Result> WithoutResponseAsync(IMessage message, Bus bus, CancellationToken ct) =>
+        Untyped(await RunPublishAsync(message, bus, ct));
 
     static async Task<Result> WithNoValueAsync(Task<IMessageResult> typed) {
         var result = await typed;
@@ -207,18 +199,18 @@ public sealed class Pipelines {
     async Task RunEachAsync(IReadOnlyList<LocalRun> runs, PublishRun run, Bus bus) {
         var envelope = run.Envelope;
         foreach (var local in runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
+            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false);
             if (local.Pipeline.Definition.AcrossScopes) {
                 var message = local.Pipeline.Definition.FromOriginal ? envelope.OriginalMessage : envelope.Message;
                 Router.Route(new ScopeRun(local.Pipeline, message, local.Handlers, local.Responder), bus);
             }
             if (local.Responder is not null) {
-                run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun, envelope.OutcomeOfResponder);
+                run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.OutcomeOfResponder);
             }
             if (envelope.Error is { } error) {
                 run.Fail(error);
             }
-            if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted || envelope.EndedRun) {
+            if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted) {
                 return;
             }
         }
@@ -261,9 +253,6 @@ public sealed class Pipelines {
         if (run.Response is { } response) {
             return response switch {
                 Result<TResponse> value => value.On(envelope),
-                _ when run.ResponderEnded => new Error(NoValueCode,
-                    $"{message.FullName} returns {typeof(TResponse).Name}, and a step ended its run with EndRun(), "
-                    + "so the publish has no value. To stop a message with a value, use Reject(error)."),
                 { Error: { } error } => ((Result<TResponse>)error).On(envelope),
                 _ => throw new InvalidOperationException(
                     $"The responder of {message.Name} returned {response.GetType().Name}, "
@@ -276,9 +265,9 @@ public sealed class Pipelines {
         if (typeof(TResponse) == typeof(Unit)) {
             return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
         }
-        return new Error(NoValueCode,
-            $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "
-            + "so the publish has no value. To stop a message with a value, use Reject(error).");
+        return new Error(EnvelopeResults.FaultCode,
+            $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder with no error, "
+            + "for example a runner swallowed a fault, so the publish has no value.");
     }
 
     PublishPlan PlanOf(Type message) => plans.GetOrAdd(message, m => PublishPlan.Of(

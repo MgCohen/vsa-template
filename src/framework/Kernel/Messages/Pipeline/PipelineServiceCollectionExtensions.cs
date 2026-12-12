@@ -28,39 +28,6 @@ public static class PipelineServiceCollectionExtensions {
         return services;
     }
 
-    public static IServiceCollection AddHubStep<TStep>(this IServiceCollection services, int priority = 0) where TStep : HubStep {
-        if (services.Any(d => d.ImplementationInstance is HubStepEntry entry && entry.Step == typeof(TStep))) {
-            throw new InvalidOperationException($"{typeof(TStep).FullName} is already a hub step. Add each hub step one time.");
-        }
-        services.AddSingleton(new HubStepEntry(typeof(TStep), priority));
-        services.AddBus();
-        return services;
-    }
-
-    public static IServiceCollection AddPipelineStep<TStep>(this IServiceCollection services, int priority = Pipeline.ValidationPriority)
-        where TStep : class {
-        var step = typeof(TStep);
-        if (!typeof(BeforeStep).IsAssignableFrom(step) && !typeof(AfterStep).IsAssignableFrom(step)) {
-            throw new ArgumentException($"{step.FullName} is not a before step or an after step.", nameof(TStep));
-        }
-        if (services.Any(d => d.ImplementationInstance is AddedStep added && added.Step.Step == step)) {
-            throw new InvalidOperationException($"{step.FullName} is already a step of each pipeline. Add each step one time.");
-        }
-        services.AddSingleton(new AddedStep(new PipelineStep(step, priority), typeof(BeforeStep).IsAssignableFrom(step)));
-        services.AddBus();
-        return services;
-    }
-
-    public static IServiceCollection AddAfterHandled<THandler>(this IServiceCollection services, Action<THandler> call)
-        where THandler : class {
-        if (call is null) {
-            throw new ArgumentNullException(nameof(call));
-        }
-        services.AddSingleton(new AfterHandledCall(typeof(THandler), call, handler => call((THandler)handler)));
-        services.AddBus();
-        return services;
-    }
-
     public static IServiceCollection StopOnThrow(this IServiceCollection services, ThrowStop throwStop) {
         SettingsOf(services).ThrowStop = throwStop;
         return services.AddBus();
@@ -99,9 +66,7 @@ public static class PipelineServiceCollectionExtensions {
     public static IServiceCollection AddBus(this IServiceCollection services) {
         SettingsOf(services);
         services.TryAddSingleton(provider => new Pipelines(
-            provider, provider.GetServices<PipelineDefinition>(), provider.GetServices<HubStepEntry>(),
-            provider.GetServices<AfterHandledCall>(), provider.GetServices<AddedStep>(),
-            provider.GetRequiredService<BusSettings>()));
+            provider, provider.GetServices<PipelineDefinition>(), provider.GetRequiredService<BusSettings>()));
         services.TryAddScoped<ScopeContext>();
         services.TryAddScoped<Bus>();
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());

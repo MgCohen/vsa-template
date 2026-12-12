@@ -38,6 +38,15 @@ public sealed class ScopeOrderTests {
         Assert.That(LinesOf(services), Is.EqualTo(new[] { "publish:5", "pipe:0", "ok" }));
     }
 
+    [Test]
+    public async Task The_validator_runs_first_and_the_hooks_of_each_stage_run_highest_priority_first_not_in_the_registration_order() {
+        using var services = Services(new PipelineBuilder<Knell>());
+
+        await Bus(services).Publish(new Knell());
+
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "check", "before:5", "before:0", "ok", "after:5", "after:0" }));
+    }
+
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {
         var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(new ScopedModule())))

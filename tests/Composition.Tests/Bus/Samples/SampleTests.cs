@@ -74,24 +74,12 @@ public sealed class SampleTests {
     public async Task A_later_pipeline_gets_no_handler_exception_of_an_earlier_pipeline_and_the_caller_gets_all() {
         using var services = Services(
             new PipelineBuilder<Spill>().Where<IHandler, SpillThrows>(),
-            new PipelineBuilder<ISpill>().Where<IHandler, SpillSeen>().AfterStep<SpillCount>());
+            new PipelineBuilder<ISpill>().Where<IHandler, SpillSeen>());
 
         var result = await Bus(services).Publish(new Spill());
 
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "seen", "exceptions:0:True", "record:Spill" }));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "exceptions:1:True", "seen", "exceptions:0:True", "record:Spill" }));
         Assert.That(result.Envelope!.HandlerExceptions.Select(e => e.Message), Is.EqualTo(new[] { "spill" }));
-    }
-
-    [Test]
-    public async Task An_end_of_the_run_before_the_responder_of_a_unit_command_gives_a_unit_success() {
-        using var services = Services(
-            new PipelineBuilder(typeof(ICommand<>)),
-            new PipelineBuilder<Paused>().Where<IHandler, PausedSeen>().BeforeStep<PauseStep>());
-
-        var result = await Bus(services).Publish(new Paused());
-
-        Assert.That(result.IsSuccess, Is.True);
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "record:Paused" }));
     }
 
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {

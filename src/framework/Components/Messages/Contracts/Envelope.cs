@@ -23,7 +23,6 @@ public abstract class Envelope : IEnvelope {
     public IDictionary<string, object?> Items { get; } = new Dictionary<string, object?>();
     public Error? Error { get; private set; }
     public IMessageResult? Result { get; private set; }
-    public bool EndedRun { get; private set; }
     public Exception? Exception { get; private set; }
     public IReadOnlyList<Exception> HandlerExceptions =>
         localRunStart == 0 ? handlerExceptions : handlerExceptions.GetRange(localRunStart, handlerExceptions.Count - localRunStart);
@@ -38,23 +37,11 @@ public abstract class Envelope : IEnvelope {
     public void Reject(Error error) {
         if (Stage > EnvelopeStage.BeforeHooks) {
             throw new InvalidOperationException(
-                $"Envelope {Id} is in stage {Stage}. Reject it in a validator, a before step or a Before hook.");
+                $"Envelope {Id} is in stage {Stage}. Reject it in a validator or a Before hook.");
         }
         Error = error ?? throw new ArgumentNullException(nameof(error));
         State = EnvelopeState.Rejected;
     }
-
-    public void EndRun() {
-        if (Stage > EnvelopeStage.BeforeHooks) {
-            throw new InvalidOperationException(
-                $"Envelope {Id} is in stage {Stage}. End the run in a validator, a before step or a Before hook.");
-        }
-        Accept(HasResponse ? (Result<Unit>)Unit.Value : Umpire.Messages.Contracts.Result.Success);
-        EndedRun = true;
-    }
-
-    bool HasResponse => Message.GetType().GetInterfaces()
-        .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IMessage<>));
 
     internal bool OutcomeOfResponder { get; private set; }
 
@@ -120,7 +107,7 @@ public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMe
 
     internal override void Replace(object message) =>
         Message = message as TMessage ?? throw new InvalidOperationException(
-            $"A before step or a Before hook returned {message?.GetType().Name ?? "null"} "
+            $"A Before hook returned {message?.GetType().Name ?? "null"} "
             + $"for {typeof(TMessage).Name}. "
             + $"Return a {typeof(TMessage).Name}: the same message, or a copy made with 'with'.");
 }

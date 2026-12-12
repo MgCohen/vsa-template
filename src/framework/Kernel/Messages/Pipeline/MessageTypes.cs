@@ -59,8 +59,6 @@ static class MessageTypes {
         };
     }
 
-    internal static Type OfStep(Type step, Type typedStepBase) => ArgumentOf(step, typedStepBase) ?? typeof(object);
-
     internal static bool DerivesFrom(Type type, Type baseType) =>
         baseType.IsAssignableFrom(type)
         || ClosedBase.OfSelfOrBase(type, baseType) is not null
@@ -128,6 +126,4 @@ static class MessageTypes {
     }
 
     static Type DefinitionOf(Type type) => type.IsConstructedGenericType ? type.GetGenericTypeDefinition() : type;
-
-    static Type? ArgumentOf(Type type, Type genericBase) => ClosedBase.OfSelfOrBase(type, genericBase)?.GetGenericArguments()[0];
 }
