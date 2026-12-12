@@ -135,15 +135,15 @@ public sealed class BaseHandlerTests {
     }
 
     [Test]
-    public async Task An_event_runs_the_handler_of_an_interface_that_it_implements() {
+    public async Task An_event_runs_the_handler_of_an_interface_that_it_implements_in_registration_order() {
         var pipeline = new PipelineBuilder<IntegrationEvent>()
             .Handlers(typeof(ItemChangedHandler), typeof(StampHandler))
             .Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new StampedItem());
+        await pipeline.SendAsync(new StampedItem());
 
-        Assert.That(Log.Lines, Is.EqualTo(new[] { "stamp", "item" }));
+        Assert.That(Log.Lines, Is.EqualTo(new[] { "item", "stamp" }));
     }
 
     [Test]
@@ -162,7 +162,7 @@ public sealed class BaseHandlerTests {
         var error = Assert.ThrowsAsync<InvalidOperationException>(
             () => pipeline.SendAsync<string>(new DoubleWrap()));
 
-        Assert.That(error!.Message, Does.Contain("two nearest handlers")
+        Assert.That(error!.Message, Does.Contain("two nearest responders")
             .And.Contain("WrapHandler`1[[System.Int32").And.Contain("WrapHandler`1[[System.String"));
     }
 
@@ -171,7 +171,7 @@ public sealed class BaseHandlerTests {
         var pipeline = new PipelineBuilder<IntegrationEvent>().Handlers(typeof(WrapAudit<>)).Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new DoubleWrapped());
+        await pipeline.SendAsync(new DoubleWrapped());
 
         Assert.That(Log.Lines, Is.EquivalentTo(new[] { "wrap:Int32", "wrap:String" }));
     }
@@ -220,7 +220,7 @@ public sealed class BaseHandlerTests {
             Task.FromResult<Result<string>>($"round:{envelope.Message.GetType().Name}");
     }
 
-    public sealed class PaintedHandler : ITestHandler<IPainted, string> {
+    public abstract class PaintedHandler : ITestHandler<IPainted, string> {
         public Task<Result<string>> HandleAsync(IEnvelope<IPainted> envelope) =>
             Task.FromResult<Result<string>>("painted");
     }
@@ -306,14 +306,14 @@ public sealed class BaseHandlerTests {
         }
     }
 
-    public interface IStamped : IMessage<Unit>;
+    public interface IStamped : IMessage;
 
     public sealed record StampedItem : ItemChanged, IStamped;
 
-    public sealed class StampHandler(Calls calls) : ITestHandler<IStamped, Unit> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IStamped> envelope) {
+    public sealed class StampHandler(Calls calls) : ITestReaction<IStamped> {
+        public Task<Result> HandleAsync(IEnvelope<IStamped> envelope) {
             calls.Lines.Add("stamp");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
@@ -335,19 +335,23 @@ public sealed class BaseHandlerTests {
 
     public sealed record DoubleWrap : Call, IWrap<int>, IWrap<string>;
 
-    public sealed class WrapHandler<T> : CommandHandler<IWrap<T>, string> {
+    public abstract class WrapHandler<T> : CommandHandler<IWrap<T>, string> {
         public override Task<Result<string>> HandleAsync(IEnvelope<IWrap<T>> envelope) =>
             Task.FromResult<Result<string>>(typeof(T).Name);
     }
 
-    public interface IWrapped<T> : IMessage<Unit>;
+    public interface IWrapped<T> : IMessage;
 
     public sealed record DoubleWrapped : IntegrationEvent, IWrapped<int>, IWrapped<string>;
 
-    public sealed class WrapAudit<T>(Calls calls) : ITestHandler<IWrapped<T>, Unit> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IWrapped<T>> envelope) {
+    public sealed class WrapAudit<T>(Calls calls) : IHandler<IWrapped<T>> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
+        public Task<Result> HandleAsync(IEnvelope<IWrapped<T>> envelope) {
             calls.Lines.Add($"wrap:{typeof(T).Name}");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 

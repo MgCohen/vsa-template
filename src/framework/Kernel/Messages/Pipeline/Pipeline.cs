@@ -29,8 +29,6 @@ public sealed class Pipeline {
 
     internal Type Message => Definition.Message;
 
-    internal bool Single => Definition.SingleHandler;
-
     public async Task<Result<TResult>> SendAsync<TResult>(object message, CancellationToken ct = default) =>
         EnvelopeResults.Of<TResult>(await RunOwnAsync(message, ct));
 
@@ -41,10 +39,20 @@ public sealed class Pipeline {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
+        CheckReaches(message);
         var source = own ??= OwnHandlers();
-        var found = source.For(message.GetType());
-        var handlers = Single ? HandlerSource.Nearest(MessageTypes.ForOneHandler(found, message.GetType()), message.GetType()) : found;
-        return await RunAsync(message, services, ct, handlers, [], source.CloseFailures(message.GetType()));
+        var type = message.GetType();
+        var handlers = PublishPlan.Chosen(type, source.For(type), out var tie);
+        if (tie is not null) {
+            throw new InvalidOperationException(tie);
+        }
+        if (handlers.Count == 0 || (MessageTypes.ResponseOf(type) is not null && !handlers.Any(MessageTypes.IsResponderOf))) {
+            var missing = routes.GetOrAdd(type, Route).Create(message, CurrentEnvelope.Value, services, ct);
+            missing.Accept(EnvelopeResults.Failed(type,
+                new Error(PipelineRun.NoHandlerCode, PublishPlan.NoHandlerText(type, handlers, source.CloseFailures(type)))));
+            return missing;
+        }
+        return await RunAsync(message, services, ct, handlers, []);
     }
 
     internal static Pipeline Standalone(PipelineDefinition definition, IServiceProvider services) {
@@ -54,18 +62,26 @@ public sealed class Pipeline {
 
     internal async Task<Envelope> RunAsync(
         object message, IServiceProvider scope, CancellationToken ct, IReadOnlyList<RouteHandler> handlers,
-        HashSet<object> ran, IReadOnlyList<string> closeFailures) {
+        HashSet<object> ran) {
+        CheckReaches(message);
+        var envelope = routes.GetOrAdd(message.GetType(), Route).Create(message, CurrentEnvelope.Value, scope, ct);
+        await RunAsync(envelope, handlers, ran);
+        return envelope;
+    }
+
+    void CheckReaches(object message) {
         if (!MessageTypes.Reaches(message.GetType(), Definition.Message)) {
             throw new ArgumentException(
                 $"{message.GetType().FullName} is not a {Definition.Message.Name}, "
                 + "so this pipeline cannot run it.",
                 nameof(message));
         }
-        var route = routes.GetOrAdd(message.GetType(), Route);
-        var envelope = route.Create(message, CurrentEnvelope.Value, scope, ct);
-        var run = new PipelineRun(this, route, handlers, ran, closeFailures);
+    }
+
+    internal async Task RunAsync(Envelope envelope, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran) {
+        envelope.Restart();
+        var run = new PipelineRun(this, routes.GetOrAdd(envelope.Message.GetType(), Route), handlers, ran);
         await runner.RunAsync(envelope, run.ExecuteAsync);
-        return envelope;
     }
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {

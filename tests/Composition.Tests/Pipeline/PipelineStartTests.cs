@@ -8,14 +8,14 @@ using Umpire.Messages.Handlers;
 
 public sealed class PipelineStartTests {
     [Test]
-    public void The_start_check_skips_a_one_handler_pipeline_whose_message_filter_refuses_the_type() {
-        using var services = Services(new PipelineBuilder<IGated>().SingleHandler().Where<IMessage, IOpen>());
+    public void The_start_check_gives_the_no_handler_finding_for_a_type_that_the_message_filter_refuses() {
+        using var services = Services(new PipelineBuilder<IGated>().Where<IMessage, IOpen>().Handlers(typeof(IGatedReaction)));
         List<string> reports = [];
 
         services.GetRequiredService<Pipelines>().CheckStart(new MessageChecks(), (_, text) => reports.Add(text));
 
-        Assert.That(reports, Has.Exactly(1).StartsWith($"{typeof(Opened).FullName} has no handler in the pipeline of IGated"));
-        Assert.That(reports, Has.None.Contains(typeof(Shut).FullName!));
+        Assert.That(reports, Has.Exactly(1).StartsWith($"{typeof(Shut).FullName} has no handler."));
+        Assert.That(reports, Has.None.Contains(typeof(Opened).FullName!));
     }
 
     [Test]

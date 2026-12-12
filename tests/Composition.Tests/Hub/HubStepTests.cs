@@ -151,13 +151,13 @@ public sealed class HubStepTests {
     }
 
     [Test]
-    public async Task A_message_with_no_value_and_no_handler_gives_unit() {
+    public async Task A_message_with_a_unit_response_and_no_handler_gives_the_no_handler_error() {
         using var services = Services(_ => { });
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(new Unknown());
 
-        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
     }
 
     [Test]

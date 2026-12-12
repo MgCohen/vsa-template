@@ -15,7 +15,6 @@ public class PipelineBuilder {
     bool singleHandler;
     bool endsRun;
     bool acrossScopes;
-    bool noHooks;
     int priority;
 
     public PipelineBuilder(Type message) {
@@ -34,11 +33,6 @@ public class PipelineBuilder {
 
     public PipelineBuilder AcrossScopes() {
         acrossScopes = true;
-        return this;
-    }
-
-    internal PipelineBuilder NoHooks() {
-        noHooks = true;
         return this;
     }
 
@@ -137,7 +131,7 @@ public class PipelineBuilder {
         List<Type> validatorBases = [.. filters
             .Where(f => f.Kind == typeof(IValidation) && f.Base is { IsGenericTypeDefinition: true })
             .Select(f => f.Base!)];
-        return new(message, [.. filters], [.. handlers], noHooks ? [] : [typeof(BeforeHook<>), typeof(AfterHook<>)],
+        return new(message, [.. filters], [.. handlers], [typeof(BeforeHook<>), typeof(AfterHook<>)],
             validatorBases.Count > 0 ? validatorBases : [typeof(Validator<>)], runner,
             [.. beforeSteps], [.. afterSteps], [.. afterHandled]) {
             SingleHandler = singleHandler,

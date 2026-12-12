@@ -60,6 +60,13 @@ public abstract class Envelope : IEnvelope {
         State = EnvelopeState.Accepted;
     }
 
+    internal void Restart() {
+        State = EnvelopeState.Listed;
+        Stage = EnvelopeStage.Waiting;
+        Result = null;
+        Error = null;
+    }
+
     internal void AddHandlerException(Exception exception) => handlerExceptions.Add(exception);
 
     internal void Fault(Exception exception) {

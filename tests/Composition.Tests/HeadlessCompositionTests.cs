@@ -26,7 +26,7 @@ public sealed class HeadlessCompositionTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
 
-        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:"));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two nearest responders:"));
     }
 
     [Test]

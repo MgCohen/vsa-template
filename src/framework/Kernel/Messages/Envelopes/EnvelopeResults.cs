@@ -16,6 +16,12 @@ static class EnvelopeResults {
             $"Envelope {envelope.Id} is {envelope.State}, so it has no result."),
     };
 
+    internal static IMessageResult? OutcomeOf(Envelope envelope) => envelope.State switch {
+        EnvelopeState.Rejected or EnvelopeState.Faulted => Untyped(envelope),
+        EnvelopeState.Accepted => envelope.Result,
+        _ => null,
+    };
+
     internal static Result OfReactions(Envelope envelope) => Untyped(envelope) switch {
         { Error: { } error } => ((Result)error).On(envelope),
         _ => Result.Success.On(envelope),

@@ -17,11 +17,11 @@ public sealed class Pipelines {
     readonly HubSteps hubSteps;
     readonly IReadOnlyList<Pipeline> pipelines;
     readonly Pipeline fallback;
-    readonly ConcurrentDictionary<Type, Chain> chains = new();
+    readonly ConcurrentDictionary<Type, PublishPlan> plans = new();
+    readonly ConcurrentDictionary<Type, Func<object, Envelope?, IServiceProvider, CancellationToken, Envelope>> creators = new();
     readonly ConcurrentDictionary<HandlerKey, IReadOnlyList<Pipeline>> owners = new();
     readonly ConcurrentDictionary<Type, Func<object, Bus, CancellationToken, Task<IMessageResult>>> untypedRuns = new();
     readonly HandlerSource appTypes;
-    readonly ConcurrentDictionary<Type, Routed> routed = new();
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, IEnumerable<HubStepEntry> hubSteps,
@@ -49,7 +49,7 @@ public sealed class Pipelines {
             throw new ArgumentNullException(nameof(message));
         }
         return hubSteps.RunAsync(message, bus.Services, ct,
-            async () => Combine<TResponse>(await RunChainAsync(message, bus, ct)),
+            async () => Typed<TResponse>(await RunPublishAsync(message, bus, ct)),
             error => (Result<TResponse>)error);
     }
 
@@ -61,7 +61,7 @@ public sealed class Pipelines {
             return WithNoValueAsync(PublishObjectAsync(message, bus, ct));
         }
         return hubSteps.RunAsync(message, bus.Services, ct,
-            async () => CombineReactions(await RunChainAsync(message, bus, ct)),
+            async () => Untyped(await RunPublishAsync(message, bus, ct)),
             error => (Result)error);
     }
 
@@ -79,65 +79,59 @@ public sealed class Pipelines {
     }
 
     internal void CheckStart(MessageChecks checks, Action<MessageCheckLevel, string> report) {
-        var errors = new List<string>();
         var types = root.GetRequiredService<AppTypes>();
-        foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
-            foreach (var message in MessageTypes.OfHandler(handler)) {
-                if (MessageTypes.ResponseOf(message) is { } response && response != typeof(Unit)
-                    && !ChainOf(message).HasSingle) {
-                    errors.Add(
-                        $"{handler.FullName} handles {message.Name}, which returns {response.Name}, and no pipeline "
-                        + $"with one handler runs {message.Name}, so a publish cannot get its value. "
-                        + "Add a pipeline with SingleHandler() for its message kind.");
-                }
-            }
+        var known = MessageScan.Messages(types).ToList();
+        ThrowIfAny(ShapeErrors(types, known));
+        ThrowIfAny(PlanErrors(known, checks, report));
+    }
+
+    static void ThrowIfAny(List<string> errors) {
+        if (errors.Count > 0) {
+            throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
         }
-        var tied = new HashSet<RouteHandler>();
+    }
+
+    List<string> ShapeErrors(AppTypes types, List<Type> known) {
+        var errors = new List<string>();
         foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
                 try {
                     OwnersOf(new RouteHandler(message, handler));
                 } catch (InvalidOperationException tie) {
-                    tied.Add(new RouteHandler(message, handler));
                     errors.Add(tie.Message);
                 }
             }
         }
-        var exact = appTypes.Closed
-            .Where(h => MessageScan.InModule(types, h))
-            .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))
-            .Where(r => !tied.Contains(r))
-            .Where(r => MessageTypes.ResponseOf(r.Message) is null || MessageTypes.IsResponderOf(r))
-            .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => new OwnedHandler(p, r)))
-            .GroupBy(e => new PipelineMessage(e.Pipeline, e.Handler.Message))
-            .Where(g => g.Select(e => e.Handler.Handler).Distinct().Count() > 1);
-        foreach (var two in exact) {
-            var names = two.Select(e => e.Handler.Handler.FullName).Distinct().ToList();
-            errors.Add(
-                $"{two.Key.Message.FullName} has two handlers: {names[0]} and {names[1]}. "
-                + $"The pipeline of {two.Key.Pipeline.Message.Name} runs one handler. Remove one of them.");
+        foreach (var message in known) {
+            try {
+                MessageTypes.ResponseOf(message);
+            } catch (InvalidOperationException twoResponses) {
+                errors.Add(twoResponses.Message);
+            }
         }
-        if (errors.Count > 0) {
-            throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
-        }
-        foreach (var message in MessageScan.Messages(types)) {
-            var route = RoutedOf(message);
-            if (route.HasTie) {
+        return errors;
+    }
+
+    List<string> PlanErrors(List<Type> known, MessageChecks checks, Action<MessageCheckLevel, string> report) {
+        var errors = new List<string>();
+        foreach (var message in known) {
+            var plan = PlanOf(message);
+            if (plan.Tie is { } tie) {
+                errors.Add(tie);
                 continue;
             }
-            var final = route.Final(message);
-            foreach (var single in ChainOf(message).Order.Where(p => p.Single && final.Of(p).Count == 0)) {
-                report(checks.NoHandler,
-                    $"{message.FullName} has no handler in the pipeline of {single.Message.Name}, "
-                    + $"so each publish of it gives the error {PipelineRun.NoHandlerCode}. Add one handler for it.");
+            if (plan.NoHandler is { } text) {
+                report(checks.NoHandler, $"{text} Each publish of it gives the error {PipelineRun.NoHandlerCode}.");
+                continue;
             }
-            if (final.All.Count > 0 && final.All.All(h => final.Of(fallback).Contains(h))) {
+            if (plan.Runs.All(r => r.Pipeline == fallback)) {
                 report(checks.OnlyDefault,
                     $"{message.FullName} has handlers only in the default pipeline: "
-                    + string.Join(", ", final.All.Select(h => h.Handler.Name).Distinct())
+                    + string.Join(", ", plan.Runs.SelectMany(r => r.Handlers).Select(h => h.Handler.Name).Distinct())
                     + ". Its kind has no pipeline of its own.");
             }
         }
+        return errors;
     }
 
     async Task<IMessageResult> UntypedAsync<TResponse>(object message, Bus bus, CancellationToken ct) =>
@@ -158,92 +152,71 @@ public sealed class Pipelines {
             .CreateDelegate(typeof(Func<object, Bus, CancellationToken, Task<IMessageResult>>), this);
     }
 
-    async Task<ChainRun> RunChainAsync(object message, Bus bus, CancellationToken ct) {
+    async Task<PublishRun> RunPublishAsync(object message, Bus bus, CancellationToken ct) {
         var type = message.GetType();
-        var chain = ChainOf(type);
-        var handlers = RoutedOf(type).Final(type);
+        var plan = PlanOf(type);
+        if (plan.Tie is { } tie) {
+            throw new InvalidOperationException(tie);
+        }
+        var envelope = creators.GetOrAdd(type, t => new MessageRoute(t).Create)(message, CurrentEnvelope.Value, bus.Services, ct);
+        var run = new PublishRun(envelope);
+        if (plan.NoHandler is { } text) {
+            envelope.Accept(EnvelopeResults.Failed(type, new Error(PipelineRun.NoHandlerCode, text)));
+            run.Fail(envelope.Error!);
+            return run;
+        }
         var ran = new HashSet<object>();
-        var envelopes = new Envelope?[chain.Order.Count];
-        var continued = new bool[chain.Order.Count];
-        var handled = chain.Order.Any(p => p.Single && handlers.Of(p).Count > 0);
-        for (var i = 0; i < chain.Order.Count; i++) {
-            if (chain.Before[i].Length > 0 && !chain.Before[i].Any(b => continued[b])) {
-                continue;
+        foreach (var local in plan.Runs) {
+            await local.Pipeline.RunAsync(envelope, local.Handlers, ran);
+            if (local.Pipeline.Definition.AcrossScopes) {
+                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
             }
-            var pipeline = chain.Order[i];
-            var own = handlers.Of(pipeline);
-            if (pipeline == fallback && own.Count == 0) {
-                continue;
+            if (local.HasResponder) {
+                run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
             }
-            if (pipeline.Single && own.Count == 0 && handled) {
-                continued[i] = true;
-                continue;
+            if (envelope.Error is { } error) {
+                run.Fail(error);
             }
-            var envelope = await pipeline.RunAsync(message, bus.Services, ct, own, ran, handlers.CloseFailures);
-            if (pipeline.Definition.AcrossScopes) {
-                var across = pipeline;
-                Router.Route(new ScopeRun(across, message,
-                    _ => handlers.Of(across), handlers.CloseFailures), bus);
+            if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted || envelope.EndedRun) {
+                break;
             }
-            envelopes[i] = envelope;
-            continued[i] = envelope.State == EnvelopeState.Accepted && !envelope.EndedRun && !pipeline.Definition.EndsRun;
         }
-        return new ChainRun(chain, envelopes, type);
+        return run;
     }
 
-    static Result CombineReactions(ChainRun run) {
-        var ran = run.Envelopes.OfType<Envelope>().ToList();
-        if (ran.Find(e => e.Error is not null) is { } failed) {
-            return ((Result)failed.Error!).On(failed);
-        }
-        return ran.Count > 0 ? Result.Success.On(ran[0]) : Result.Success;
+    static Result Untyped(PublishRun run) {
+        var envelope = run.Envelope;
+        return run.FirstError is { } error ? ((Result)error).On(envelope) : Result.Success.On(envelope);
     }
 
-    static Result<TResponse> Combine<TResponse>(ChainRun run) {
-        var chain = run.Chain;
-        var envelopes = run.Envelopes;
-        var message = run.Message;
-        var ran = envelopes.OfType<Envelope>().ToList();
-        if (ran.Find(e => e.Error is not null) is { } failed) {
-            return ((Result<TResponse>)failed.Error!).On(failed);
+    static Result<TResponse> Typed<TResponse>(PublishRun run) {
+        var envelope = run.Envelope;
+        var message = envelope.Message.GetType();
+        if (envelope.State == EnvelopeState.Rejected) {
+            return ((Result<TResponse>)envelope.Error!).On(envelope);
         }
-        for (var i = 0; i < envelopes.Length; i++) {
-            if (chain.Order[i].Single && envelopes[i] is { } single) {
-                return single.EndedRun && single.Result is not Result<TResponse>
-                    ? new Error(NoValueCode,
-                        $"{message.FullName} returns {typeof(TResponse).Name}, and a step ended its run with EndRun(), "
-                        + "so the publish has no value. To stop a message with a value, use Reject(error).")
-                    : EnvelopeResults.Of<TResponse>(single);
-            }
+        if (run.Response is { } response) {
+            return response switch {
+                Result<TResponse> value => value.On(envelope),
+                _ when run.ResponderEnded => new Error(NoValueCode,
+                    $"{message.FullName} returns {typeof(TResponse).Name}, and a step ended its run with EndRun(), "
+                    + "so the publish has no value. To stop a message with a value, use Reject(error)."),
+                { Error: { } error } => ((Result<TResponse>)error).On(envelope),
+                _ => throw new InvalidOperationException(
+                    $"The responder of {message.Name} returned {response.GetType().Name}, "
+                    + $"and the sender expects Result<{typeof(TResponse).Name}>."),
+            };
         }
-        if (Unit.Value is TResponse unit) {
-            Result<TResponse> done = unit;
-            return ran.Count > 0 ? done.On(ran[0]) : done;
+        if (run.FirstError is { } failed) {
+            return ((Result<TResponse>)failed).On(envelope);
         }
         return new Error(NoValueCode,
-            $"{message.FullName} returns {typeof(TResponse).Name}, and no pipeline with one handler ran it, "
-            + "so the publish has no value. Add a pipeline with SingleHandler() for its message kind, and a handler.");
+            $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "
+            + "so the publish has no value. To stop a message with a value, use Reject(error).");
     }
 
-    Chain ChainOf(Type message) => chains.GetOrAdd(message, m => Chain.Of(m, pipelines, fallback));
-
-    Routed RoutedOf(Type message) =>
-        routed.GetOrAdd(message, m => new Routed(Distribute(appTypes.For(m)), appTypes.CloseFailures(m)));
-
-    Dictionary<Pipeline, List<RouteHandler>> Distribute(IEnumerable<RouteHandler> handlers) {
-        var byPipeline = new Dictionary<Pipeline, List<RouteHandler>>();
-        foreach (var handler in handlers) {
-            foreach (var pipeline in OwnersOf(handler)) {
-                if (!byPipeline.TryGetValue(pipeline, out var list)) {
-                    byPipeline[pipeline] = list = [];
-                }
-                if (!list.Exists(h => h.Handler == handler.Handler)) {
-                    list.Add(handler);
-                }
-            }
-        }
-        return byPipeline;
-    }
+    PublishPlan PlanOf(Type message) => plans.GetOrAdd(message, m => PublishPlan.Of(
+        m, appTypes.For(m), appTypes.CloseFailures(m), h => OwnersOf(h)[0], pipelines, fallback));
 
     IReadOnlyList<Pipeline> OwnersOf(RouteHandler handler) => owners.GetOrAdd(
         new HandlerKey(handler.Handler, handler.Message),

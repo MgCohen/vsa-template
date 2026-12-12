@@ -63,6 +63,7 @@
         "expose:public:'UntypedMessage' System.Object@netstandard",
         "expose:public:'Cancellation' System.Threading.CancellationToken@netstandard",
         "expose:internal:'Accept(IMessageResult)' System.Void@netstandard Umpire.Messages.Contracts.IMessageResult",
+        "expose:internal:'Restart()' System.Void@netstandard",
         "expose:public:'EndRun()' System.Void@netstandard",
         "expose:public:'Reject(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error",
         "expose:public:'Parent' Umpire.Messages.Contracts.Envelope",

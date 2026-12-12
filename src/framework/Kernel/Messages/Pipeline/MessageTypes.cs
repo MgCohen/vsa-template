@@ -25,9 +25,6 @@ static class MessageTypes {
     internal static bool IsResponderOf(RouteHandler handler) =>
         ResponseOfHandler(handler.Handler, handler.Message) is not null;
 
-    internal static IReadOnlyList<RouteHandler> ForOneHandler(IReadOnlyList<RouteHandler> found, Type message) =>
-        ResponseOf(message) is null ? found : [.. found.Where(IsResponderOf)];
-
     internal static Type? ResponseOfHandler(Type handler, Type message) {
         var contracts = HandlerContracts(handler).Where(i => i.GetGenericArguments()[0] == message).ToList();
         return contracts.Count > 0
@@ -79,8 +76,7 @@ static class MessageTypes {
     internal static List<T> NearestFirst<T>(IEnumerable<T> items, Func<T, Type> messageOf) {
         var list = items.ToList();
         return [.. list
-            .OrderByDescending(item => list.Count(other => IsNarrower(messageOf(item), messageOf(other))))
-            .ThenBy(item => messageOf(item).FullName, StringComparer.Ordinal)];
+            .OrderByDescending(item => list.Count(other => IsNarrower(messageOf(item), messageOf(other))))];
     }
 
     internal static IEnumerable<T> NearestPerDefinition<T>(

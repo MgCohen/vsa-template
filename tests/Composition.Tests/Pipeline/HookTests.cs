@@ -42,14 +42,14 @@ public sealed class HookTests {
     }
 
     [Test]
-    public async Task A_typed_after_hook_of_a_request_with_no_handler_gets_the_error() {
+    public async Task A_request_with_no_handler_runs_no_hook_and_gives_the_no_handler_error() {
         using var app = new TestApp(new HookedModule()).Build();
         await using var scope = app.Services.CreateAsyncScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Unanswered(), default);
 
         Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
-        Assert.That(app.Services.GetRequiredService<HookLog>().Lines, Is.EqualTo(new[] { "after:Unanswered:message.no_handler" }));
+        Assert.That(app.Services.GetRequiredService<HookLog>().Lines, Is.Empty);
     }
 
     [Test]
@@ -85,17 +85,17 @@ public sealed class HookTests {
         var scanned = new PipelineBuilder<Twice>().Build(scope.ServiceProvider);
         var log = app.Services.GetRequiredService<HookLog>();
 
-        await listed.SendAsync<Unit>(new Twice());
+        await listed.SendAsync(new Twice());
         var fromListed = log.Lines.ToList();
         log.Lines.Clear();
-        await scanned.SendAsync<Unit>(new Twice());
+        await scanned.SendAsync(new Twice());
 
         Assert.That(fromListed, Is.EqualTo(new[] { "first" }));
         Assert.That(log.Lines, Is.EquivalentTo(new[] { "first", "second" }));
     }
 
     [Test]
-    public async Task A_handler_of_a_wider_pipeline_gets_the_message_without_the_change_of_a_before_hook() {
+    public async Task A_handler_of_a_wider_pipeline_gets_the_message_with_the_change_of_a_before_hook() {
         using var app = HopApp();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -103,11 +103,11 @@ public sealed class HookTests {
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
-            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:1" }));
+            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:2" }));
     }
 
     [Test]
-    public async Task An_after_hook_runs_before_the_handlers_of_a_wider_pipeline_with_the_outcome_of_the_narrowest() {
+    public async Task An_error_of_a_reaction_in_a_wider_pipeline_is_the_result_of_the_publish() {
         using var app = HopApp();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -115,7 +115,7 @@ public sealed class HookTests {
 
         Assert.That(result.Error?.Code, Is.EqualTo(MovedHandler.TripCode));
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
-            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:1" }));
+            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:2" }));
     }
 
     static TestBuild HopApp() => new TestApp(new HookedModule())
