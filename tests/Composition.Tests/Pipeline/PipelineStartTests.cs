@@ -34,13 +34,13 @@ public sealed class PipelineStartTests {
     public void A_tie_names_each_pipeline_with_its_filters_and_gives_the_fix_for_a_narrower_type() {
         using var services = Services(
             new PipelineBuilder<ILeftGate>().Handlers(typeof(IFirstGateReaction)),
-            new PipelineBuilder<IRightGate>().Handlers(typeof(IFirstGateReaction)).Except(typeof(IOpen)));
+            new PipelineBuilder<IRightGate>().Handlers(typeof(IFirstGateReaction)).Where<IMessage>(typeof(IRightGate)));
 
         var error = Assert.Throws<InvalidOperationException>(() => MessageStart.Check(services));
 
         Assert.That(error!.Message, Is.EqualTo(
             $"{typeof(IFirstGateReaction).FullName} matches 2 pipelines: pipeline 1 of ILeftGate (no filter); "
-            + "pipeline 2 of IRightGate (Except(IOpen)). So it has no one pipeline for BothGates. "
+            + "pipeline 2 of IRightGate (Where<IMessage>(IRightGate)). So it has no one pipeline for BothGates. "
             + "Add new PipelineBuilder<BothGates>(), or make all but one of these pipelines refuse it with Where or Filter."));
     }
 

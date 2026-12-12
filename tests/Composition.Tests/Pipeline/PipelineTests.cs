@@ -91,7 +91,7 @@ public sealed class PipelineTests {
 
     [Test]
     public async Task A_fault_that_the_runner_catches_gives_a_failed_result() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>)).Runner<CatchRunner>()
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>)).Runner<CatchRunner>()
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new FailCommand());
@@ -103,7 +103,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_synchronous_run_completes_at_once() {
-        var inline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
+        var inline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
 
         var sent = inline.SendAsync<int>(new StrikeCommand(3));
 
@@ -114,7 +114,7 @@ public sealed class PipelineTests {
     [Test]
     public async Task A_custom_pipeline_with_no_handler_for_the_message_falls_back() {
         using var app = new TestApp(new ArenaModule())
-            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().SingleHandler().EndsRun().HandlersOf(typeof(FinisherHandler<>))))
+            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().Where<IHandler>(typeof(FinisherHandler<>))))
             .Build();
         await using var appScope = app.Services.CreateAsyncScope();
 
@@ -127,24 +127,13 @@ public sealed class PipelineTests {
 
     [Test]
     public async Task A_pipeline_runs_the_hooks_of_its_message_type_with_no_hook_base() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
 
         Assert.That(result.Value, Is.EqualTo(4));
         Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:arena", "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted" }));
-    }
-
-    [Test]
-    public void A_step_is_added_one_time() {
-        var builder = new PipelineBuilder<ArenaMove>().SingleHandler().BeforeStep<TagStep>().AfterStep<AuditStep>();
-
-        var before = Assert.Throws<InvalidOperationException>(() => builder.BeforeStep<TagStep>());
-        var after = Assert.Throws<InvalidOperationException>(() => builder.AfterStep<AuditStep>());
-
-        Assert.That(before!.Message, Does.StartWith("Arena.Slices.Duel.TagStep is already a before step"));
-        Assert.That(after!.Message, Does.StartWith("Arena.Slices.Duel.AuditStep is already an after step"));
     }
 
     [Test]
@@ -190,7 +179,7 @@ public sealed class PipelineTests {
     public void A_second_pipeline_for_the_same_message_type_fails() {
         var error = Assert.Throws<InvalidOperationException>(() => new TestApp(new ArenaModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).SingleHandler()))
+                new PipelineBuilder(typeof(ICommand<>))))
             .Build());
 
         Assert.That(error!.Message, Does.Contain("with the same filters"));
@@ -200,7 +189,7 @@ public sealed class PipelineTests {
     public async Task A_second_command_pipeline_that_takes_each_command_handler_runs_a_command_of_no_nearer_pipeline() {
         using var app = new TestApp(new ArenaModule(), new ResourcesModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).HandlersOf(typeof(CommandHandler<,>)).BeforeStep<CommandTagStep>()))
+                new PipelineBuilder(typeof(ICommand<>)).Where<IHandler>(typeof(CommandHandler<,>))))
             .Build();
         await using var appScope = app.Services.CreateAsyncScope();
         var bus = appScope.ServiceProvider.GetRequiredService<IBus>();
@@ -210,13 +199,11 @@ public sealed class PipelineTests {
 
         Assert.That(change.Value?.Changed, Is.True);
         Assert.That(feint.Value, Is.EqualTo(1));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Has.Exactly(1).EqualTo("command:ChangeResourceCommand"));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Has.None.EqualTo("command:FeintCommand"));
     }
 
     [Test]
     public void A_pipeline_rejects_a_message_that_is_not_of_its_base() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
+        var pipeline = new PipelineBuilder<ArenaMove>().Where<IHandler>(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var error = Assert.ThrowsAsync<ArgumentException>(() => pipeline.SendAsync<int>(new AnswerRequest(null)));
@@ -226,7 +213,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_message_base_has_one_pipeline_for_each_filter() {
-        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler());
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
 
         var error = Assert.Throws<InvalidOperationException>(
             () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).AcrossScopes()));
@@ -236,7 +223,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_second_pipeline_of_a_message_base_with_another_filter_is_added() {
-        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler());
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
 
         Assert.DoesNotThrow(
             () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).Where<IHandler>(typeof(CommandHandler<,>))));
@@ -244,7 +231,7 @@ public sealed class PipelineTests {
 
     static TestBuild FinisherApp() => new TestApp(new ArenaModule())
         .With(services => services.AddPipeline(
-            new PipelineBuilder<FinisherMove>().SingleHandler().HandlersOf(typeof(FinisherHandler<>))))
+            new PipelineBuilder<FinisherMove>().Where<IHandler>(typeof(FinisherHandler<>))))
         .Build();
 
     sealed class CatchRunner : IRunner {

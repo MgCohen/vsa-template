@@ -13,14 +13,12 @@ public sealed class EventPipelineTests {
         services.AddSingleton(new AppTypes(new FixedModules(), typeof(EventPipelineTests).Assembly));
         services.AddSingleton<EventLog>();
         services.AddEventHandlers();
-        services.AddPipelineStep<SeenStep>();
-        services.AddPipelineStep<DoneStep>();
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
         await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Heard());
 
-        Assert.That(provider.GetRequiredService<EventLog>().Lines, Is.EqualTo(new[] { "seen", "handler", "done" }));
+        Assert.That(provider.GetRequiredService<EventLog>().Lines, Is.EqualTo(new[] { "handler" }));
     }
 
     public sealed class EventLog {
@@ -28,20 +26,6 @@ public sealed class EventPipelineTests {
     }
 
     public sealed record Heard : IntegrationEvent;
-
-    public sealed class SeenStep(EventLog log) : BeforeStep<IntegrationEvent> {
-        public override Task<IntegrationEvent> BeforeAsync(IEnvelope<IntegrationEvent> envelope) {
-            log.Lines.Add("seen");
-            return Task.FromResult(envelope.Message);
-        }
-    }
-
-    public sealed class DoneStep(EventLog log) : AfterStep<IntegrationEvent> {
-        public override Task AfterAsync(IEnvelope<IntegrationEvent> envelope) {
-            log.Lines.Add("done");
-            return Task.CompletedTask;
-        }
-    }
 
     public sealed class Listener(EventLog log) : IIntegrationEventHandler<Heard> {
         public TriggerScope? Scope => TriggerScope.EachPublish;

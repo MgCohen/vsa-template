@@ -54,8 +54,8 @@ public sealed class PresenterCallTests {
     [Test]
     public void APresenterGoesToThePresenterPipelineAndAnEventHandlerToTheEventPipeline() {
         using var services = Services();
-        List<Pipeline> pipelines = [.. services.GetServices<PipelineDefinition>().Select(d => new Pipeline(d, services, []))];
-        var fallback = new Pipeline(PipelineDefinition.Default(), services, []);
+        List<Pipeline> pipelines = [.. services.GetServices<PipelineDefinition>().Select(d => new Pipeline(d, services))];
+        var fallback = new Pipeline(PipelineDefinition.Default(), services);
 
         var presenterOwner = HandlerPlacement.OwnerOf(typeof(BeepPresenter), typeof(Beeped), pipelines, fallback);
         var handlerOwner = HandlerPlacement.OwnerOf(typeof(BeepHandler), typeof(Beeped), pipelines, fallback);

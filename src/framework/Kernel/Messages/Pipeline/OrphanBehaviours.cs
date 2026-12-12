@@ -56,11 +56,6 @@ sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines,
             + "Do one of these:" + Environment.NewLine
             + $"- To give {name} its own pipeline: add new PipelineBuilder<{name}>(), "
             + "and handle the message with a handler." + Environment.NewLine;
-        if (kind != typeof(IValidation)) {
-            var step = kind == typeof(IBeforeCall) ? "BeforeStep" : "AfterStep";
-            text += $"- To run it for each message that is a {name}: derive it from {step}<{name}>, "
-                + $"and call services.AddPipelineStep<{found.Implementation.Name}>()." + Environment.NewLine;
-        }
         return text + KeepDefault;
     }
 

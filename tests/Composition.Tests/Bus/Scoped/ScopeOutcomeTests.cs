@@ -40,16 +40,6 @@ public sealed class ScopeOutcomeTests {
     }
 
     [Test]
-    public async Task A_typed_after_hook_does_not_run_after_an_end_of_the_run() {
-        using var services = Services(new PipelineBuilder(typeof(ICommand<>)).Handlers(typeof(PluckResponder)));
-
-        var result = await Bus(services).Publish(new Pluck());
-
-        Assert.That(result.Error?.Code, Is.EqualTo("message.no_value"));
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "end" }));
-    }
-
-    [Test]
     public async Task A_request_runs_its_validator_its_handler_and_its_typed_after_hook() {
         using var services = Services(new PipelineBuilder(typeof(IRequest<>)).Handlers(typeof(TuneHandler)));
 
@@ -99,7 +89,7 @@ public sealed class ScopeOutcomeTests {
     [Test]
     public async Task A_swallowed_fault_before_the_responder_of_a_unit_command_gives_a_unit_success() {
         using var services = Services(
-            new PipelineBuilder<Mute>().Where<IHandler, MuteReaction>().BeforeStep<MuteFault>().Runner<SwallowRunner>(),
+            new PipelineBuilder<Mute>().Where<IHandler, MuteReaction>().Runner<SwallowRunner>(),
             new PipelineBuilder<IMuted>().Where<IHandler, MuteResponder>());
 
         var result = await Bus(services).Publish(new Mute());
@@ -109,19 +99,8 @@ public sealed class ScopeOutcomeTests {
     }
 
     [Test]
-    public async Task A_pipeline_with_ends_run_does_not_stop_a_reaction_of_a_wider_pipeline() {
-        using var services = Services(
-            new PipelineBuilder<Toll>().Where<IHandler, TollFirst>().EndsRun(),
-            new PipelineBuilder<IToll>().Where<IHandler, TollWide>());
-
-        await Bus(services).Publish(new Toll());
-
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "first", "wide" }));
-    }
-
-    [Test]
-    public async Task A_pipeline_with_single_handler_runs_each_of_its_reactions() {
-        using var services = Services(new PipelineBuilder<Toll>().SingleHandler());
+    public async Task A_pipeline_runs_each_of_its_reactions() {
+        using var services = Services(new PipelineBuilder<Toll>());
 
         await Bus(services).Publish(new Toll());
 

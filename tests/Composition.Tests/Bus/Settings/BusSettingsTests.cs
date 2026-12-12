@@ -68,7 +68,7 @@ public sealed class BusSettingsTests {
     [Test]
     public async Task A_default_pipeline_of_the_consumer_replaces_the_default_pipeline_of_the_bus() {
         using var services = Services(s => s
-            .AddDefaultPipeline(new PipelineBuilder<IMessage>().BeforeStep<LoneTag>())
+            .AddDefaultPipeline(new PipelineBuilder<IMessage>().Runner<LoneTagRunner>())
             .AddPipeline(new PipelineBuilder<IShelf>()));
 
         await Bus(services).Publish(new Lone());
@@ -100,8 +100,6 @@ public sealed class BusSettingsTests {
             + $"and the bus has no default pipeline, so it never runs.{newLine}"
             + $"Do one of these:{newLine}"
             + $"- To give ICoinChange its own pipeline: add new PipelineBuilder<ICoinChange>(), and handle the message with a handler.{newLine}"
-            + $"- To run it for each message that is a ICoinChange: derive it from AfterStep<ICoinChange>, "
-            + $"and call services.AddPipelineStep<CoinAudit>().{newLine}"
             + "- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
         Assert.That(error.Message, Does.Contain($"{typeof(CoinCounter).FullName} is a handler of CoinSpent, and no pipeline takes it"));
         Assert.That(error.Message, Does.Contain($"{typeof(CoinCheck).FullName} is a validator of ICoinChange, and no pipeline accepts it"));
@@ -111,7 +109,7 @@ public sealed class BusSettingsTests {
     public void Without_a_default_pipeline_a_validator_of_a_derived_validator_base_starts() {
         using var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(new DerivedValidatorModule())))
-            .AddPipeline(new PipelineBuilder<IPassing>().ValidatorsOf(typeof(GateValidator<>)))
+            .AddPipeline(new PipelineBuilder<IPassing>().Where<IValidation>(typeof(GateValidator<>)))
             .WithoutDefaultPipeline()
             .BuildServiceProvider();
 

@@ -60,32 +60,7 @@ public sealed class SpillSeen(SampleLines lines) : ITestReaction<ISpill> {
     }
 }
 
-public sealed class SpillCount(SampleLines lines) : AfterStep {
-    public override Task AfterAsync(Envelope envelope) {
-        lines.Lines.Add($"exceptions:{envelope.HandlerExceptions.Count}:{envelope.Exception is null}");
-        return Task.CompletedTask;
-    }
-}
 
-public sealed record Paused : ICommand<Unit>, ISample;
 
-public sealed class PausedResponder(SampleLines lines) : ITestHandler<Paused, Unit> {
-    public Task<Result<Unit>> HandleAsync(IEnvelope<Paused> envelope) {
-        lines.Lines.Add("responder");
-        return Task.FromResult<Result<Unit>>(Unit.Value);
-    }
-}
 
-public sealed class PausedSeen(SampleLines lines) : ITestReaction<Paused> {
-    public Task<Result> HandleAsync(IEnvelope<Paused> envelope) {
-        lines.Lines.Add("seen");
-        return Task.FromResult(Result.Success);
-    }
-}
 
-public sealed class PauseStep : BeforeStep {
-    public override Task<object> BeforeAsync(Envelope envelope) {
-        envelope.EndRun();
-        return Task.FromResult(envelope.Message);
-    }
-}

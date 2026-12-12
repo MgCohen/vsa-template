@@ -2,18 +2,14 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Messages.Contracts;
 
-sealed record PipelineFilter(Type Kind, Type? Base, Func<Type, bool>? Test, bool Refuses = false) {
+sealed record PipelineFilter(Type Kind, Type? Base, Func<Type, bool>? Test) {
     internal static readonly IReadOnlyList<Type> BehaviourKinds =
         [typeof(IHandler), typeof(IValidation), typeof(IBeforeCall), typeof(IAfterCall)];
 
     internal bool AppliesTo(Type kind) => Kind == kind || (Kind == typeof(IBehaviour) && kind != typeof(IMessage));
 
     internal static Acceptance Of(IEnumerable<PipelineFilter> filters, Type kind, Type type) {
-        List<PipelineFilter> all = [.. filters.Where(f => f.AppliesTo(kind))];
-        if (all.Exists(f => f.Refuses && f.Base is { } refused && MessageTypes.DerivesFrom(type, refused))) {
-            return Acceptance.Refuse;
-        }
-        List<PipelineFilter> own = [.. all.Where(f => !f.Refuses)];
+        List<PipelineFilter> own = [.. filters.Where(f => f.AppliesTo(kind))];
         if (own.Count == 0) {
             return Acceptance.Catch;
         }
@@ -24,8 +20,7 @@ sealed record PipelineFilter(Type Kind, Type? Base, Func<Type, bool>? Test, bool
     }
 
     internal string Text =>
-        Refuses ? $"Except({TypeText.Of(Base!)})"
-        : Base is { } type ? $"Where<{Kind.Name}>({TypeText.Of(type)})"
+        Base is { } type ? $"Where<{Kind.Name}>({TypeText.Of(type)})"
         : $"Filter<{Kind.Name}>";
 
     internal static Type CheckKind(Type kind) =>

@@ -38,14 +38,12 @@
         "kind:class",
         "visibility:public",
         "abstract",
-        "mutable:members:'lastId':'localRunStart':'State':'Stage':'Error':'Result':'EndedRun':'Exception':'OutcomeOfResponder'"
+        "mutable:members:'lastId':'localRunStart':'State':'Stage':'Error':'Result':'Exception':'OutcomeOfResponder'"
       ],
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IEnvelope",
-        "expose:internal:'HasResponse' System.Boolean@netstandard",
         "expose:internal:'OutcomeOfResponder' System.Boolean@netstandard",
-        "expose:public:'EndedRun' System.Boolean@netstandard",
         "expose:public:'Items' System.Collections.Generic.IDictionary`2@netstandard System.Object@netstandard System.String@netstandard",
         "expose:public:'HandlerExceptions' System.Collections.Generic.IReadOnlyList`1@netstandard System.Exception@netstandard",
         "expose:internal:'handlerExceptions' System.Collections.Generic.List`1@netstandard System.Exception@netstandard",
@@ -70,7 +68,6 @@
         "expose:internal:'EndLocalRuns()' System.Void@netstandard",
         "expose:internal:'Restart()' System.Void@netstandard",
         "expose:internal:'RestoreOriginal()' System.Void@netstandard",
-        "expose:public:'EndRun()' System.Void@netstandard",
         "expose:public:'Reject(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error",
         "expose:public:'Parent' Umpire.Messages.Contracts.Envelope",
         "expose:public:'Stage' Umpire.Messages.Contracts.EnvelopeStage",
@@ -80,13 +77,7 @@
         "use System.ArgumentNullException@netstandard",
         "use System.Collections.Generic.Dictionary`2@netstandard",
         "use System.InvalidOperationException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Threading.Interlocked@netstandard",
-        "use System.Type@netstandard",
-        "use Umpire.Messages.Contracts.IMessage`1",
-        "use Umpire.Messages.Contracts.Result",
-        "use Umpire.Messages.Contracts.Result`1",
-        "use Umpire.Messages.Contracts.Unit"
+        "use System.Threading.Interlocked@netstandard"
       ]
     },
     {
@@ -99,9 +90,7 @@
         "implements System.IConvertible@netstandard",
         "implements System.IFormattable@netstandard",
         "expose:public:'AfterHooks' Umpire.Messages.Contracts.EnvelopeStage",
-        "expose:public:'AfterSteps' Umpire.Messages.Contracts.EnvelopeStage",
         "expose:public:'BeforeHooks' Umpire.Messages.Contracts.EnvelopeStage",
-        "expose:public:'BeforeSteps' Umpire.Messages.Contracts.EnvelopeStage",
         "expose:public:'Done' Umpire.Messages.Contracts.EnvelopeStage",
         "expose:public:'Handle' Umpire.Messages.Contracts.EnvelopeStage",
         "expose:public:'Validate' Umpire.Messages.Contracts.EnvelopeStage",
@@ -195,13 +184,11 @@
       "paths": ["Components/Messages/Contracts/IEnvelope.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        "expose:public:'EndedRun' System.Boolean@netstandard",
         "expose:public:'Items' System.Collections.Generic.IDictionary`2@netstandard System.Object@netstandard System.String@netstandard",
         "expose:public:'Services' System.IServiceProvider@netstandard",
         "expose:public:'Depth' System.Int32@netstandard",
         "expose:public:'Id' System.Int64@netstandard",
         "expose:public:'Cancellation' System.Threading.CancellationToken@netstandard",
-        "expose:public:'EndRun()' System.Void@netstandard",
         "expose:public:'Reject(Error)' System.Void@netstandard Umpire.Messages.Contracts.Error",
         "expose:public:'Parent' Umpire.Messages.Contracts.Envelope",
         "expose:public:'Stage' Umpire.Messages.Contracts.EnvelopeStage",
