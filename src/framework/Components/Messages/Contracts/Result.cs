@@ -1,5 +1,21 @@
 namespace Umpire.Messages.Contracts;
 
+public readonly record struct Result : IMessageResult {
+    Result(Error? error, Envelope? envelope) {
+        Error = error;
+        Envelope = envelope;
+    }
+
+    public static Result Success { get; } = new(null, null);
+
+    public Error? Error { get; }
+    public bool IsSuccess => Error is null;
+    public Envelope? Envelope { get; }
+    object? IMessageResult.Value => null;
+
+    public static implicit operator Result(Error error) => new(error, null);
+}
+
 public readonly record struct Result<T> : IMessageResult {
     Result(T value, Error? error, Envelope? envelope) {
         Value = value;

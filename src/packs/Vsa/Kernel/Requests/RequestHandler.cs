@@ -7,5 +7,9 @@ using Umpire.Messages.Contracts;
 public abstract class RequestHandler<TRequest, TResponse> : IHandler<TRequest, TResponse>
     where TRequest : class, IRequest<TResponse>
     where TResponse : IResponse {
+    public TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public virtual int Priority => 0;
+
     public abstract Task<Result<TResponse>> HandleAsync(IEnvelope<TRequest> envelope);
 }

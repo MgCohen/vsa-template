@@ -29,6 +29,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",

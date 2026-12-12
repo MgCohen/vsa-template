@@ -266,6 +266,10 @@ public sealed class BaseHandlerTests {
 
     public sealed class BothHandler(Calls calls)
         : IIntegrationEventHandler<ItemChanged>, IIntegrationEventHandler<CardChanged> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public Task<Result<Unit>> HandleAsync(IEnvelope<ItemChanged> envelope) {
             calls.Lines.Add("both:item");
             return Task.FromResult<Result<Unit>>(Unit.Value);

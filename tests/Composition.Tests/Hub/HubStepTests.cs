@@ -238,6 +238,10 @@ public sealed class HubStepTests {
     }
 
     sealed class AuditHandler(HubLog log) : IIntegrationEventHandler<Scored> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public Task<Result<Unit>> HandleAsync(IEnvelope<Scored> envelope) {
             log.Lines.Add("audit");
             return Task.FromResult<Result<Unit>>(Unit.Value);

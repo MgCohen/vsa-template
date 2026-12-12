@@ -326,6 +326,10 @@ public sealed class BusTests {
     }
 
     public sealed class OfBoth(BusLog log) : ITestHandler<IB, Unit>, ITestHandler<IC, Unit> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public Task<Result<Unit>> HandleAsync(IEnvelope<IB> envelope) => Run();
 
         public Task<Result<Unit>> HandleAsync(IEnvelope<IC> envelope) => Run();

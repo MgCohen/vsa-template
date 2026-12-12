@@ -144,6 +144,15 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Contracts.IBehaviour",
+      "paths": ["Components/Messages/Contracts/IBehaviour.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'Scope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope"
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Contracts.IBus",
       "paths": ["Components/Messages/Contracts/IBus.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
@@ -162,6 +171,7 @@
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "implements Umpire.Messages.Contracts.ICommand",
+        "implements Umpire.Messages.Contracts.IMessage",
         "implements Umpire.Messages.Contracts.IMessage`1"
       ]
     },
@@ -198,6 +208,7 @@
       "paths": ["Components/Messages/Contracts/IEvent.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IMessage",
         "implements Umpire.Messages.Contracts.IMessage`1<Umpire.Messages.Contracts.Unit>",
         "use Umpire.Messages.Contracts.Unit"
       ]
@@ -213,13 +224,17 @@
     {
       "ref": "Umpire.Messages.Contracts.IHandler",
       "paths": ["Components/Messages/Contracts/IHandler.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour"
+      ]
     },
     {
       "ref": "Umpire.Messages.Contracts.IHandler`1",
       "paths": ["Components/Messages/Contracts/IHandler.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour",
         "implements Umpire.Messages.Contracts.IHandler"
       ]
     },
@@ -228,11 +243,17 @@
       "paths": ["Components/Messages/Contracts/IHandler.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour",
         "implements Umpire.Messages.Contracts.IHandler",
         "implements Umpire.Messages.Contracts.IHandler`1",
         "expose:public:'HandleAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1 Umpire.Messages.Contracts.Result`1",
         "use Umpire.Messages.Contracts.IMessage`1"
       ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessage",
+      "paths": ["Components/Messages/Contracts/IMessage.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
     },
     {
       "ref": "Umpire.Messages.Contracts.IMessageResult",
@@ -247,7 +268,10 @@
     {
       "ref": "Umpire.Messages.Contracts.IMessage`1",
       "paths": ["Components/Messages/Contracts/IMessage.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IMessage"
+      ]
     },
     {
       "ref": "Umpire.Messages.Contracts.IRequest",
@@ -259,6 +283,7 @@
       "paths": ["Components/Messages/Contracts/IRequest.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IMessage",
         "implements Umpire.Messages.Contracts.IMessage`1",
         "implements Umpire.Messages.Contracts.IRequest",
         "use Umpire.Messages.Contracts.IResponse"
@@ -268,6 +293,23 @@
       "ref": "Umpire.Messages.Contracts.IResponse",
       "paths": ["Components/Messages/Contracts/IResponse.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result",
+      "paths": ["Components/Messages/Contracts/Result.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Result>",
+        "implements Umpire.Messages.Contracts.IMessageResult",
+        "expose:public:'IsSuccess' System.Boolean@netstandard",
+        "expose:internal:'IMessageResult.Value' System.Object@netstandard",
+        "expose:internal:'.ctor(Error,Envelope)' Umpire.Messages.Contracts.Envelope Umpire.Messages.Contracts.Error",
+        "expose:public:'Envelope' Umpire.Messages.Contracts.Envelope",
+        "expose:public:'Error' Umpire.Messages.Contracts.Error",
+        "expose:public:'op_Implicit(Error)' Umpire.Messages.Contracts.Error Umpire.Messages.Contracts.Result",
+        "expose:public:'Success' Umpire.Messages.Contracts.Result"
+      ]
     },
     {
       "ref": "Umpire.Messages.Contracts.Result`1",
@@ -285,6 +327,20 @@
         "expose:public:'Error' Umpire.Messages.Contracts.Error",
         "expose:public:'op_Implicit(Error)' Umpire.Messages.Contracts.Error Umpire.Messages.Contracts.Result`1",
         "expose:public:'op_Implicit(T)' Umpire.Messages.Contracts.Result`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.TriggerScope",
+      "paths": ["Components/Messages/Contracts/TriggerScope.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'EachHandler' Umpire.Messages.Contracts.TriggerScope",
+        "expose:public:'EachPipeline' Umpire.Messages.Contracts.TriggerScope",
+        "expose:public:'EachPublish' Umpire.Messages.Contracts.TriggerScope"
       ]
     },
     {

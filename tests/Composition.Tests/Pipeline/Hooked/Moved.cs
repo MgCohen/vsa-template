@@ -8,6 +8,10 @@ public record Moved(int Distance, bool Trip) : IMessage<Unit>;
 public sealed record Hopped(int Distance, bool Trip) : Moved(Distance, Trip);
 
 public sealed class HoppedHandler(HookLog log) : IHandler<Hopped, Unit> {
+    public TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public int Priority => 0;
+
     public Task<Result<Unit>> HandleAsync(IEnvelope<Hopped> envelope) {
         log.Lines.Add($"hop:{envelope.Message.Distance}");
         return Task.FromResult<Result<Unit>>(Unit.Value);
@@ -15,6 +19,10 @@ public sealed class HoppedHandler(HookLog log) : IHandler<Hopped, Unit> {
 }
 
 public sealed class MovedHandler(HookLog log) : IHandler<Moved, Unit> {
+    public TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public int Priority => 0;
+
     public const string TripCode = "moved.trip";
 
     public Task<Result<Unit>> HandleAsync(IEnvelope<Moved> envelope) {

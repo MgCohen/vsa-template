@@ -109,6 +109,7 @@
       "relations": [
         "base Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "implements System.IDisposable@System.Runtime",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
@@ -147,6 +148,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest,Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest,Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
@@ -171,6 +173,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
@@ -203,6 +206,7 @@
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "expose:public:'.ctor(Guid,Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
         "expose:public:'AuthorId' System.Guid@System.Runtime",
@@ -218,6 +222,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest,Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest,Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
@@ -237,6 +242,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
@@ -269,6 +275,7 @@
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
         "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'NoteId' System.Guid@System.Runtime",
@@ -282,6 +289,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest,Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest,Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
@@ -303,6 +311,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
@@ -343,6 +352,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed", "partial"],
       "relations": [
         "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated,Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
@@ -368,6 +378,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Ping.Slices.Ping.PingRequest,Notes.Features.Ping.Slices.Ping.PingResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingRequest,Notes.Features.Ping.Slices.Ping.PingResponse>",
@@ -382,6 +393,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Ping.Slices.Ping.PingRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingResponse>",

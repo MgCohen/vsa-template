@@ -69,12 +69,20 @@ public sealed class ValidatorBaseTests {
 
     [AutoRegister]
     public abstract class NoteCheck<TMessage> : IValidation where TMessage : class {
+        public TriggerScope? Scope => null;
+
+        public int Priority => 0;
+
         public abstract Error? Check(IEnvelope<TMessage> envelope);
 
         Error? IValidation.Validate(Envelope envelope) => Check((IEnvelope<TMessage>)envelope);
     }
 
     public abstract class TwoMessageCheck<TFirst, TSecond> : IValidation {
+        public TriggerScope? Scope => null;
+
+        public int Priority => 0;
+
         public Error? Validate(Envelope envelope) => null;
     }
 

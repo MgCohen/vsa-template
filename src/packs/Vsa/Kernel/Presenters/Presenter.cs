@@ -7,6 +7,10 @@ using Umpire.Messages.Contracts;
 public abstract class Presenter(IBus bus) : IDisposable {
     public event Action? Changed;
 
+    public TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public virtual int Priority => 0;
+
     protected IBus Bus => bus;
 
     internal void RaiseChanged() => Changed?.Invoke();

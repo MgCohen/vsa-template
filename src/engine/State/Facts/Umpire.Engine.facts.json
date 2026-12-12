@@ -269,6 +269,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Blocks.Domain.Shared.FindBlocksResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Blocks.Domain.Shared.FindBlocksResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Blocks.Domain.Shared.FindBlocksResult>",
         "expose:public:'.ctor(String,String,String,Boolean,String)' System.Boolean@netstandard System.String@netstandard",
         "expose:public:'IsUsed' System.Boolean@netstandard",
@@ -296,6 +297,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Blocks.Slices.FindBlocks.FindBlocksCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult>",
@@ -524,6 +526,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Build.Domain.Shared.BuildAppResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Build.Domain.Shared.BuildAppResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Build.Domain.Shared.BuildAppResult>",
         "expose:public:'Group' System.Int32@netstandard",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
@@ -541,6 +544,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Build.Slices.BuildApp.BuildAppCommand,Build.Domain.Shared.BuildAppResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Build.Slices.BuildApp.BuildAppCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Build.Slices.BuildApp.BuildAppCommand,Build.Domain.Shared.BuildAppResult>",
@@ -599,6 +603,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,CodeCheck.Slices.CheckCode.CheckCodeResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeResult>",
         "expose:public:'.ctor(CompileProject,CompileStage,CodeFile,CodeType)' Facts.Domain.Shared.Compile.CodeFile Facts.Domain.Shared.Compile.CodeType Facts.Domain.Shared.Compile.CompileProject Facts.Domain.Shared.Compile.CompileStage",
         "expose:public:'File' Facts.Domain.Shared.Compile.CodeFile",
@@ -616,6 +621,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<CodeCheck.Slices.CheckCode.CheckCodeCommand,CodeCheck.Slices.CheckCode.CheckCodeResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeCommand,CodeCheck.Slices.CheckCode.CheckCodeResult>",
@@ -2648,6 +2654,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.BuildJob.BuildJobRequest,Jobs.Slices.BuildJob.BuildJobReport>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobRequest,Jobs.Slices.BuildJob.BuildJobReport>",
@@ -2702,6 +2709,7 @@
         "base Operations.Requests.JobRequest`1<Jobs.Slices.BuildJob.BuildJobReport>",
         "implements System.IEquatable`1@netstandard<Jobs.Slices.BuildJob.BuildJobRequest>",
         "implements System.IEquatable`1@netstandard<Operations.Requests.JobRequest`1,Jobs.Slices.BuildJob.BuildJobReport>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobReport>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobReport>",
@@ -2718,6 +2726,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.BundleJob.BundleJobRequest,Jobs.Slices.BundleJob.BundleJobReport>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.BundleJob.BundleJobRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Jobs.Slices.BundleJob.BundleJobRequest,Jobs.Slices.BundleJob.BundleJobReport>",
@@ -2754,6 +2763,7 @@
         "base Operations.Requests.JobRequest`1<Jobs.Slices.BundleJob.BundleJobReport>",
         "implements System.IEquatable`1@netstandard<Jobs.Slices.BundleJob.BundleJobRequest>",
         "implements System.IEquatable`1@netstandard<Operations.Requests.JobRequest`1,Jobs.Slices.BundleJob.BundleJobReport>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Jobs.Slices.BundleJob.BundleJobReport>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Jobs.Slices.BundleJob.BundleJobReport>",
@@ -2770,6 +2780,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.CheckJob.CheckJobRequest,Jobs.Slices.CheckJob.CheckJobReport>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobRequest,Jobs.Slices.CheckJob.CheckJobReport>",
@@ -2826,6 +2837,7 @@
         "base Operations.Requests.JobRequest`1<Jobs.Slices.CheckJob.CheckJobReport>",
         "implements System.IEquatable`1@netstandard<Jobs.Slices.CheckJob.CheckJobRequest>",
         "implements System.IEquatable`1@netstandard<Operations.Requests.JobRequest`1,Jobs.Slices.CheckJob.CheckJobReport>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobReport>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobReport>",
@@ -2843,6 +2855,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.CompileJob.CompileJobRequest,Jobs.Slices.CompileJob.CompileJobReport>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.CompileJob.CompileJobRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Jobs.Slices.CompileJob.CompileJobRequest,Jobs.Slices.CompileJob.CompileJobReport>",
@@ -2887,6 +2900,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Jobs.Slices.CompileJob.CompileJobRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Jobs.Slices.CompileJob.CompileJobReport>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Jobs.Slices.CompileJob.CompileJobReport>",
@@ -2970,6 +2984,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,LoadApp.Domain.Shared.AppInput>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<LoadApp.Domain.Shared.AppInput>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<LoadApp.Domain.Shared.AppInput>",
         "expose:public:'.ctor(BlockTree,BinIndex,String,Boolean)' Blocks.Domain.Shared.BlockTree Facts.Domain.Shared.BinIndex System.Boolean@netstandard System.String@netstandard",
         "expose:public:'Blocks' Blocks.Domain.Shared.BlockTree",
@@ -3001,6 +3016,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<LoadApp.Slices.LoadApp.LoadAppCommand,LoadApp.Domain.Shared.AppInput>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<LoadApp.Slices.LoadApp.LoadAppCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<LoadApp.Slices.LoadApp.LoadAppCommand,LoadApp.Domain.Shared.AppInput>",
@@ -3169,6 +3185,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.BundleFacts.BundleFactsCommand>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsResult>",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
         "expose:public:'Output' System.String@netstandard",
@@ -3183,6 +3200,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.BundleFacts.BundleFactsCommand,Model.Slices.BundleFacts.BundleFactsResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsCommand,Model.Slices.BundleFacts.BundleFactsResult>",
@@ -3216,6 +3234,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Model.Slices.CheckBlock.CheckBlockResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockResult>",
         "expose:public:'.ctor(String,String,Nullable`1<ReportMode>,IReadOnlyList`1<String>,IReadOnlyList`1<String>,String,String)' Operations.Domain.Shared.ReportMode System.Collections.Generic.IReadOnlyList`1@netstandard System.Nullable`1@netstandard System.String@netstandard",
         "expose:public:'Mode' Operations.Domain.Shared.ReportMode System.Nullable`1@netstandard",
@@ -3236,6 +3255,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.CheckBlock.CheckBlockCommand,Model.Slices.CheckBlock.CheckBlockResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockCommand,Model.Slices.CheckBlock.CheckBlockResult>",
@@ -3290,6 +3310,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Model.Slices.CheckCompilation.CheckCompilationResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationResult>",
         "expose:public:'.ctor(CompileProject,CompileStage,CodeType)' Facts.Domain.Shared.Compile.CodeType Facts.Domain.Shared.Compile.CompileProject Facts.Domain.Shared.Compile.CompileStage",
         "expose:public:'Type' Facts.Domain.Shared.Compile.CodeType",
@@ -3306,6 +3327,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.CheckCompilation.CheckCompilationCommand,Model.Slices.CheckCompilation.CheckCompilationResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationCommand,Model.Slices.CheckCompilation.CheckCompilationResult>",
@@ -3353,6 +3375,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Model.Slices.ExportModel.ExportModelResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelResult>",
         "expose:public:'.ctor(AppInput,String,ReportMode)' LoadApp.Domain.Shared.AppInput Operations.Domain.Shared.ReportMode System.String@netstandard",
         "expose:public:'App' LoadApp.Domain.Shared.AppInput",
@@ -3369,6 +3392,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.ExportModel.ExportModelCommand,Model.Slices.ExportModel.ExportModelResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelCommand,Model.Slices.ExportModel.ExportModelResult>",
@@ -3422,6 +3446,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.ReadSources.ReadSourcesCommand>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Facts.Domain.Shared.SourceIndex>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Facts.Domain.Shared.SourceIndex>",
         "expose:public:'.ctor(String)' System.String@netstandard",
         "expose:public:'Folder' System.String@netstandard",
@@ -3435,6 +3460,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.ReadSources.ReadSourcesCommand,Facts.Domain.Shared.SourceIndex>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.ReadSources.ReadSourcesCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.ReadSources.ReadSourcesCommand,Facts.Domain.Shared.SourceIndex>",
@@ -3483,6 +3509,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1,Model.Slices.SaveFacts.SaveFactsResult>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsResult>",
         "expose:public:'.ctor(CompileProject,Boolean)' Facts.Domain.Shared.Compile.CompileProject System.Boolean@netstandard",
         "expose:public:'Project' Facts.Domain.Shared.Compile.CompileProject",
@@ -3498,6 +3525,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.SaveFacts.SaveFactsCommand,Model.Slices.SaveFacts.SaveFactsResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsCommand,Model.Slices.SaveFacts.SaveFactsResult>",
@@ -3553,6 +3581,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Commands.JobOperation`1>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
         "use Operations.Commands.JobOperation`1"
       ]
@@ -3794,6 +3823,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Messages.Handlers.AfterStep`1@Umpire.Kernels<Operations.Domain.Shared.IJobOperation>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
         "expose:internal:'Findings(IEnvelope`1<IJobOperation>)' Operations.Domain.Shared.Finding Operations.Domain.Shared.IJobOperation System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<IJobOperation>)' Operations.Domain.Shared.IJobOperation System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
@@ -3922,6 +3952,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Operations.Requests.JobRequest`1>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
@@ -6895,6 +6926,7 @@
         "implements System.IEquatable`1@netstandard<Versions.Slices.CheckVersions.CheckVersionsCommand>",
         "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Versions.Domain.Shared.CheckVersionsResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Versions.Domain.Shared.CheckVersionsResult>",
         "expose:public:'Group' System.Int32@netstandard",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
@@ -6910,6 +6942,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Versions.Slices.CheckVersions.CheckVersionsCommand,Versions.Domain.Shared.CheckVersionsResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Versions.Slices.CheckVersions.CheckVersionsCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Versions.Slices.CheckVersions.CheckVersionsCommand,Versions.Domain.Shared.CheckVersionsResult>",

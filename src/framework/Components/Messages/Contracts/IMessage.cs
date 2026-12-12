@@ -1,3 +1,5 @@
 namespace Umpire.Messages.Contracts;
 
-public interface IMessage<TResponse>;
+public interface IMessage;
+
+public interface IMessage<TResponse> : IMessage;
