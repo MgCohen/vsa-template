@@ -32,7 +32,8 @@
     <PortableProject Include="$(RepoRoot)src/architecture/Umpire.Architecture.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
-    <PortableProject Include="$(RepoRoot)src/framework/Components/Binding/Umpire.Components.Binding.csproj" />
+    <PortableProject Include="$(RepoRoot)src/check/Umpire.Check.csproj" />
+    <PortableProject Include="$(RepoRoot)src/framework/Binding/Umpire.Components.Binding.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Config/Umpire.Config.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Types/Umpire.Types.csproj" />

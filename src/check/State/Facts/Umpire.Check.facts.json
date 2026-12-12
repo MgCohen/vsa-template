@@ -1,0 +1,842 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Check"},
+  "projectFile": "Umpire.Check.csproj",
+  "references": ["Umpire.Architecture", "Umpire.Config", "Umpire.Kernels"],
+  "types": [
+    {
+      "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
+      "relations": [
+        "base System.Attribute@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Enum@netstandard",
+      "relations": [
+        "base System.ValueType@netstandard"
+      ]
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ArchType",
+      "paths": ["Types/ArchType.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.ArchType>",
+        "expose:public:'.ctor(TypeRef,IReadOnlyTagSet`1<TypeTag>,IReadOnlyList`1<Relation>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.Relation Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Relations' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Relation",
+        "expose:public:'Tags' Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Ref' Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "use Umpire.Architecture.ArchType"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Binding",
+      "paths": ["Rules/Binding.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Binding>",
+        "expose:public:'.ctor(SourceType,Part,IReadOnlyDictionary`2<String,String>,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:public:'External' System.Boolean@netstandard",
+        "expose:public:'FollowsUser' System.Boolean@netstandard",
+        "expose:public:'FromDll' System.Boolean@netstandard",
+        "expose:public:'Values' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
+        "expose:public:'Path' System.String@netstandard",
+        "expose:public:'Where' System.String@netstandard",
+        "expose:public:'Part' Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Type' Umpire.Architecture.SourceType",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.Binding",
+        "use Umpire.Architecture.TypeRef@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Bindings",
+      "paths": ["Queries/Bindings.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'byName' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.Binding",
+        "expose:public:'.ctor(IReadOnlyList`1<Binding>,IReadOnlyList`1<UnmappedType>,Lineage)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Binding Umpire.Architecture.Lineage Umpire.Architecture.UnmappedType",
+        "expose:public:'All' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Binding",
+        "expose:public:'AppTypes' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.SourceType",
+        "expose:public:'BoundTypes' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.SourceType",
+        "expose:public:'Unmapped' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.UnmappedType",
+        "expose:public:'Of(String)' System.String@netstandard Umpire.Architecture.Binding",
+        "expose:public:'Lineage' Umpire.Architecture.Lineage",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.TypeRef@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Compiler",
+      "paths": ["Rules/Compiler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'PassesFilters(Part,Entry)' System.Boolean@netstandard Umpire.Architecture.Entry@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'RefuseNoCounted(Type,String,Func`2<Part,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard System.Void@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'partOptions' System.Collections.Generic.Dictionary`2@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:internal:'Branch(Entry)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Entry@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'Expand(Part,Depth)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Depth@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'Required()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.CountStatement",
+        "expose:internal:'RuleExternals()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'Validate(IEnumerable`1<Entry>,String)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard System.Void@netstandard Umpire.Architecture.Entry@Umpire.Architecture",
+        "expose:public:'OptionsByPart' System.Collections.Generic.IReadOnlyDictionary`2@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:internal:'Of(String,IReadOnlyList`1<Match>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Match@Umpire.Architecture Umpire.Architecture.MatchStatement",
+        "expose:internal:'Subjects(IReadOnlyList`1<Entry>,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Entry@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Counts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.CountStatement",
+        "expose:public:'Matches' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.MatchStatement",
+        "expose:public:'Parts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Places' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.PlaceStatement",
+        "expose:public:'Traits' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitStatement",
+        "expose:public:'UseRules' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.PartRule",
+        "expose:internal:'AddRule(List`1<PartRule>,Rule)' System.Collections.Generic.List`1@netstandard System.Void@netstandard Umpire.Architecture.PartRule Umpire.Architecture.Rule@Umpire.Architecture",
+        "expose:internal:'AddSameConcept(List`1<PartRule>)' System.Collections.Generic.List`1@netstandard System.Void@netstandard Umpire.Architecture.PartRule",
+        "expose:internal:'CompileUseRules()' System.Collections.Generic.List`1@netstandard Umpire.Architecture.PartRule",
+        "expose:internal:'RefuseNoFamily(Type,String)' System.String@netstandard System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'RefuseNoGroup(Type,String,String)' System.String@netstandard System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'SameConceptText' System.String@netstandard",
+        "expose:internal:'RefuseAbstractExternal(Type)' System.Type@netstandard",
+        "expose:internal:'CheckNames()' System.Void@netstandard",
+        "expose:internal:'CheckSameFolder()' System.Void@netstandard",
+        "expose:internal:'CheckShared()' System.Void@netstandard",
+        "expose:internal:'Boundaries(Part,Part,Condition,Entry)' Umpire.Architecture.Condition Umpire.Architecture.Entry@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'ConditionOf(Part,Part,Entry)' Umpire.Architecture.Condition Umpire.Architecture.Entry@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'Of(Count)' Umpire.Architecture.Count@Umpire.Architecture Umpire.Architecture.CountStatement",
+        "expose:internal:'.ctor(Definition)' Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Config' Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:internal:'OptionsOf(Part)' Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:public:'Root' Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Options' Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:internal:'Of(PlaceLimit)' Umpire.Architecture.PlaceLimit@Umpire.Architecture Umpire.Architecture.PlaceStatement",
+        "expose:internal:'book' Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:public:'Book' Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:internal:'Of(TraitRule)' Umpire.Architecture.TraitRule@Umpire.Architecture Umpire.Architecture.TraitStatement",
+        "use System.Activator@netstandard",
+        "use System.Collections.Generic.HashSet`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.Boundary@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Extension@Umpire.Architecture",
+        "use Umpire.Architecture.ExtensionKey",
+        "use Umpire.Architecture.External@Umpire.Architecture",
+        "use Umpire.Architecture.Filter@Umpire.Architecture",
+        "use Umpire.Architecture.FilterKind@Umpire.Architecture",
+        "use Umpire.Architecture.MatchKey",
+        "use Umpire.Architecture.NamePattern@Umpire.Architecture",
+        "use Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Architecture.Presence@Umpire.Architecture",
+        "use Umpire.Architecture.RootPlace@Umpire.Architecture",
+        "use Umpire.Architecture.Roots@Umpire.Architecture",
+        "use Umpire.Architecture.SameConcept@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Condition",
+      "paths": ["Rules/Condition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Condition>",
+        "expose:internal:'Holds(IReadOnlyDictionary`2<String,String>,IReadOnlyDictionary`2<String,String>)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
+        "expose:public:'Equals(Object)' System.Boolean@netstandard System.Object@netstandard",
+        "expose:internal:'.ctor(IReadOnlyList`1<Part>,IReadOnlyList`1<Part>,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'terms' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'Other' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Same' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'GetHashCode()' System.Int32@netstandard",
+        "expose:public:'ToString()' System.String@netstandard",
+        "expose:internal:'AndOther(Part)' Umpire.Architecture.Condition Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'AndSame(Part)' Umpire.Architecture.Condition Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Always' Umpire.Architecture.Condition",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.GroupValues"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ContentCheck",
+      "paths": ["Queries/ContentCheck.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Uses(Lineage,ArchType,String)' System.Boolean@netstandard System.String@netstandard Umpire.Architecture.ArchType Umpire.Architecture.Lineage",
+        "expose:internal:'Attributes(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.ArchType",
+        "expose:internal:'Checked(Bindings)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Binding Umpire.Architecture.Bindings",
+        "expose:internal:'Outside(Type,List`1<PlaceStatement>,Bindings)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.List`1@netstandard System.Type@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.PlaceStatement",
+        "expose:internal:'Targets(ArchType,RelationKind)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.ArchType Umpire.Architecture.RelationKind",
+        "expose:internal:'Traits(TraitStatement,TraitTerm,Bindings)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.TraitStatement Umpire.Architecture.TraitTerm@Umpire.Architecture",
+        "expose:public:'Names(Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult",
+        "expose:public:'Places(IReadOnlyList`1<PlaceStatement>,Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.PlaceStatement",
+        "expose:public:'Traits(IReadOnlyList`1<TraitStatement>,Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.TraitStatement",
+        "use System.Attribute@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
+        "use Umpire.Architecture.NamePattern@Umpire.Architecture",
+        "use Umpire.Architecture.NamePatternChecks",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Relation",
+        "use Umpire.Architecture.SourceType",
+        "use Umpire.Architecture.Trait@Umpire.Architecture",
+        "use Umpire.Architecture.TraitTermChecks",
+        "use Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "use Umpire.Architecture.TypeText@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ContentResult",
+      "paths": ["Queries/ContentResult.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.ContentResult>",
+        "expose:public:'.ctor(String,Binding,String)' System.String@netstandard Umpire.Architecture.Binding",
+        "expose:public:'Message' System.String@netstandard",
+        "expose:public:'Rule' System.String@netstandard",
+        "expose:public:'At' Umpire.Architecture.Binding",
+        "use Umpire.Architecture.ContentResult"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.CountStatement",
+      "paths": ["Rules/CountStatement.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.CountStatement>",
+        "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Boolean,IReadOnlyList`1<Part>,Type,String,Nullable`1<Int32>,Nullable`1<Int32>,Boolean,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.Nullable`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'OneKind' System.Boolean@netstandard",
+        "expose:public:'PerPart' System.Boolean@netstandard",
+        "expose:public:'WholeApp' System.Boolean@netstandard",
+        "expose:public:'CountedParts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Subjects' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Max' System.Int32@netstandard System.Nullable`1@netstandard",
+        "expose:public:'Min' System.Int32@netstandard System.Nullable`1@netstandard",
+        "expose:public:'Counted' System.String@netstandard",
+        "expose:public:'Rule' System.String@netstandard",
+        "expose:public:'CountedType' System.Type@netstandard",
+        "use Umpire.Architecture.CountStatement"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Decision",
+      "paths": ["Queries/Decision.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Decision>",
+        "expose:public:'.ctor(PartRule,Permission)' Umpire.Architecture.PartRule Umpire.Architecture.Permission@Umpire.Architecture",
+        "expose:public:'Rule' Umpire.Architecture.PartRule",
+        "expose:public:'Default' Umpire.Architecture.Permission@Umpire.Architecture",
+        "expose:public:'Permission' Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Architecture.Decision"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ExtensionKey",
+      "paths": ["Rules/ExtensionKey.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.ExtensionKey>",
+        "expose:public:'.ctor(Type,Type,String)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'Under' System.String@netstandard",
+        "expose:public:'Body' System.Type@netstandard",
+        "expose:public:'Target' System.Type@netstandard",
+        "use Umpire.Architecture.ExtensionKey"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.GroupValues",
+      "paths": ["Rules/GroupValues.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'ValueOf(IReadOnlyDictionary`2<String,String>,String)' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Lineage",
+      "paths": ["Types/Lineage.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsUseOnlyEntry(ArchType)' System.Boolean@netstandard Umpire.Architecture.ArchType",
+        "expose:public:'Is(ArchType,String)' System.Boolean@netstandard System.String@netstandard Umpire.Architecture.ArchType",
+        "expose:internal:'byRef' System.Collections.Generic.Dictionary`2@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'cache' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Chain(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Targets(ArchType,RelationKind)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'.ctor(IEnumerable`1<ArchType>)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType",
+        "expose:public:'BaseArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'ChainArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'Of(ArchType)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'BaseOf(ArchType)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Known(TypeRef)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "use System.Collections.Generic.HashSet`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.Relation"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.MatchKey",
+      "paths": ["Rules/MatchKey.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.MatchKey>",
+        "expose:public:'.ctor(Type,Boolean,Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'IsReverse' System.Boolean@netstandard",
+        "expose:public:'Concept' System.Type@netstandard",
+        "expose:public:'Group' System.Type@netstandard",
+        "expose:public:'Taken' System.Type@netstandard",
+        "expose:public:'Of(Match)' Umpire.Architecture.Match@Umpire.Architecture Umpire.Architecture.MatchKey",
+        "use Umpire.Architecture.Part@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.MatchStatement",
+      "paths": ["Rules/MatchStatement.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.MatchStatement>",
+        "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Type,Type,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'IsReverse' System.Boolean@netstandard",
+        "expose:public:'Subjects' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rule' System.String@netstandard",
+        "expose:public:'Group' System.Type@netstandard",
+        "expose:public:'Taken' System.Type@netstandard",
+        "use Umpire.Architecture.MatchStatement"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.NamePatternChecks",
+      "paths": ["Rules/NamePatternChecks.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Fits(NamePattern,Binding)' System.Boolean@netstandard Umpire.Architecture.Binding Umpire.Architecture.NamePattern@Umpire.Architecture",
+        "expose:internal:'Expected(NamePattern,Binding)' System.String@netstandard Umpire.Architecture.Binding Umpire.Architecture.NamePattern@Umpire.Architecture",
+        "expose:internal:'Fix(NamePattern,Binding)' System.String@netstandard Umpire.Architecture.Binding Umpire.Architecture.NamePattern@Umpire.Architecture",
+        "use System.Collections.Generic.IReadOnlyDictionary`2@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.SourceType",
+        "use Umpire.Architecture.TypeRef@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf",
+      "paths": ["Queries/PartOf.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'FollowOnce(List`1<Binding>)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard Umpire.Architecture.Binding",
+        "expose:internal:'InInnerBlock(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'Is(SourceType,Type)' System.Boolean@netstandard System.Type@netstandard Umpire.Architecture.SourceType",
+        "expose:internal:'IsTaken(Part,SourceType)' System.Boolean@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:internal:'takenBy' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.HashSet`1@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'ParentFolderChildren(Part)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'RootsOf(Part,String[])' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'.ctor(ResolvedDefinition,IReadOnlyList`1<SourceType>,Lineage,String,IReadOnlyList`1<String>,IReadOnlyList`1<FolderAlias>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.FolderAlias@Umpire.Architecture Umpire.Architecture.Lineage Umpire.Architecture.ResolvedDefinition Umpire.Architecture.SourceType",
+        "expose:internal:'BasePart(IReadOnlyList`1<Binding>,Binding)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Binding Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'BlockPlace(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.PartOf+FolderMatch",
+        "expose:internal:'Folder(IReadOnlyList`1<String>,Part)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOf+FolderMatch",
+        "expose:internal:'TopFile(IReadOnlyList`1<String>,SourceType)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:internal:'UserPart(IReadOnlyList`1<Binding>,Binding)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Binding Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'aliases' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.FolderAlias@Umpire.Architecture",
+        "expose:internal:'blockPlaces' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'dllPlaces' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'folderParts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'innerBlocks' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'Bind(ResolvedDefinition,IReadOnlyList`1<SourceType>,Lineage,String,IReadOnlyList`1<String>,IReadOnlyList`1<FolderAlias>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Bindings Umpire.Architecture.FolderAlias@Umpire.Architecture Umpire.Architecture.Lineage Umpire.Architecture.ResolvedDefinition Umpire.Architecture.SourceType",
+        "expose:internal:'AliasedPaths(String)' System.Collections.Generic.List`1@netstandard System.String@netstandard",
+        "expose:internal:'FollowUsers(List`1<Binding>)' System.Collections.Generic.List`1@netstandard Umpire.Architecture.Binding",
+        "expose:internal:'PathsInBlock(String)' System.Collections.Generic.List`1@netstandard System.String@netstandard",
+        "expose:internal:'Place(SourceType,List`1<Binding>,List`1<UnmappedType>)' System.Collections.Generic.List`1@netstandard System.Void@netstandard Umpire.Architecture.Binding Umpire.Architecture.SourceType Umpire.Architecture.UnmappedType",
+        "expose:internal:'InPlacedBlock(String,SourceType)' System.String@netstandard Umpire.Architecture.Binding Umpire.Architecture.SourceType",
+        "expose:internal:'OwnName(TypeRef)' System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'blockFolder' System.String@netstandard",
+        "expose:internal:'BindTo(PartOf+FolderMatch,SourceType)' Umpire.Architecture.Binding Umpire.Architecture.PartOf+FolderMatch Umpire.Architecture.SourceType",
+        "expose:internal:'ExternalBinding(SourceType,Part)' Umpire.Architecture.Binding Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:internal:'lineage' Umpire.Architecture.Lineage",
+        "expose:internal:'Select(Part,SourceType)' Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:internal:'resolved' Umpire.Architecture.ResolvedDefinition",
+        "expose:internal:'ignored' Umpire.IO.IgnoredFolders",
+        "use System.Array@netstandard",
+        "use System.Char@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Int32@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparer@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "use Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "use Umpire.Architecture.PartOf+PlacedRoot",
+        "use Umpire.IO.PathText",
+        "use Umpire.Utility.CompilerNames"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf+FolderMatch",
+      "paths": ["Queries/PartOf.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOf+FolderMatch>",
+        "expose:internal:'Fits(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsUndeclaredGroupFolder' System.Boolean@netstandard",
+        "expose:public:'Matches' System.Boolean@netstandard",
+        "expose:public:'.ctor(Part,String[],String[])' System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Folders' System.String@netstandard",
+        "expose:public:'Pattern' System.String@netstandard",
+        "expose:public:'Part' Umpire.Architecture.Part@Umpire.Architecture",
+        "use System.Array@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Architecture.PartOf+FolderMatch"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf+PlacedRoot",
+      "paths": ["Queries/PartOf.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOf+PlacedRoot>",
+        "expose:public:'.ctor(Part,String)' System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rest' System.String@netstandard",
+        "expose:public:'Place' Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.PartOf+PlacedRoot"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartRule",
+      "paths": ["Rules/PartRule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartRule>",
+        "expose:public:'.ctor(Part,Part,Condition,Permission,String,Access)' System.String@netstandard Umpire.Architecture.Access@Umpire.Architecture Umpire.Architecture.Condition Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.Permission@Umpire.Architecture",
+        "expose:public:'Text' System.String@netstandard",
+        "expose:public:'Access' Umpire.Architecture.Access@Umpire.Architecture",
+        "expose:public:'Condition' Umpire.Architecture.Condition",
+        "expose:public:'From' Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'To' Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Permission' Umpire.Architecture.Permission@Umpire.Architecture",
+        "use Umpire.Architecture.PartRule"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PlaceStatement",
+      "paths": ["Rules/PlaceStatement.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.PlaceStatement>",
+        "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Places' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rule' System.String@netstandard",
+        "expose:public:'Type' System.Type@netstandard",
+        "use Umpire.Architecture.PlaceStatement"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Relation",
+      "paths": ["Types/Relation.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Relation>",
+        "expose:public:'.ctor(RelationKind,TypeRef,IReadOnlyList`1<TypeRef>,Access,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Access@Umpire.Architecture Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'Args' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'Member' System.String@netstandard",
+        "expose:public:'Access' Umpire.Architecture.Access@Umpire.Architecture",
+        "expose:public:'Kind' Umpire.Architecture.RelationKind",
+        "expose:public:'Target' Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "use Umpire.Architecture.Relation"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.RelationKind",
+      "paths": ["Types/RelationKind.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@netstandard",
+        "implements System.IComparable@netstandard",
+        "implements System.IConvertible@netstandard",
+        "implements System.IFormattable@netstandard",
+        "expose:public:'Attribute' Umpire.Architecture.RelationKind",
+        "expose:public:'Base' Umpire.Architecture.RelationKind",
+        "expose:public:'Expose' Umpire.Architecture.RelationKind",
+        "expose:public:'Implements' Umpire.Architecture.RelationKind",
+        "expose:public:'MemberAttribute' Umpire.Architecture.RelationKind",
+        "expose:public:'Mention' Umpire.Architecture.RelationKind",
+        "expose:public:'Use' Umpire.Architecture.RelationKind"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ResolvedDefinition",
+      "paths": ["Queries/ResolvedDefinition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsUnder(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'partOptions' System.Collections.Generic.IReadOnlyDictionary`2@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:public:'ActingRule(Part,IReadOnlyDictionary`2<String,String>,Part,IReadOnlyDictionary`2<String,String>)' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartRule",
+        "expose:public:'DecisionFor(Part,IReadOnlyDictionary`2<String,String>,Part,IReadOnlyDictionary`2<String,String>)' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard Umpire.Architecture.Decision Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'externalParts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:internal:'places' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.PlaceStatement",
+        "expose:internal:'traits' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitStatement",
+        "expose:public:'Names(Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult",
+        "expose:public:'Parts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Place(IReadOnlyList`1<SourceType>,Lineage,String,IReadOnlyList`1<String>,IReadOnlyList`1<FolderAlias>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Bindings Umpire.Architecture.FolderAlias@Umpire.Architecture Umpire.Architecture.Lineage Umpire.Architecture.SourceType",
+        "expose:public:'Place(IReadOnlyList`1<SourceType>,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Bindings Umpire.Architecture.SourceType",
+        "expose:public:'Place(IReadOnlyList`1<SourceType>,String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Bindings Umpire.Architecture.SourceType",
+        "expose:public:'Place(IReadOnlyList`1<SourceType>,String,IReadOnlyList`1<String>,IReadOnlyList`1<FolderAlias>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Bindings Umpire.Architecture.FolderAlias@Umpire.Architecture Umpire.Architecture.SourceType",
+        "expose:public:'Places(Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult",
+        "expose:public:'Traits(Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult",
+        "expose:public:'UseRules' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.PartRule",
+        "expose:internal:'NamespaceOf(String)' System.String@netstandard",
+        "expose:public:'ExternalPart(String)' System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'ExternalPart(String,String)' System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'DecisionFor(Binding,Binding)' Umpire.Architecture.Binding Umpire.Architecture.Decision",
+        "expose:internal:'Compiled' Umpire.Architecture.Compiler",
+        "expose:public:'.ctor(Definition)' Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Definition' Umpire.Architecture.Definition@Umpire.Architecture",
+        "expose:public:'Config' Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'OptionsOf(Part)' Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "expose:public:'Root' Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Options' Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "memberAttribute:'Names' System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.Architecture.ArchType",
+        "use Umpire.Architecture.Condition",
+        "use Umpire.Architecture.ContentCheck",
+        "use Umpire.Architecture.PartOf"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Source",
+      "paths": ["Rules/Source.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Source>",
+        "expose:public:'.ctor(String,Int32,Int32)' System.Int32@netstandard System.String@netstandard",
+        "expose:public:'Column' System.Int32@netstandard",
+        "expose:public:'Line' System.Int32@netstandard",
+        "expose:public:'File' System.String@netstandard",
+        "use Umpire.Architecture.Source"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.SourceType",
+      "paths": ["Types/SourceType.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.SourceType>",
+        "expose:public:'IsNested' System.Boolean@netstandard",
+        "expose:public:'Mentions(TypeRef)' System.Boolean@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:public:'.ctor(ArchType,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.ArchType",
+        "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'File' System.String@netstandard",
+        "expose:public:'Type' Umpire.Architecture.ArchType",
+        "expose:public:'Ref' Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.Relation",
+        "use Umpire.Architecture.SourceType"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.TraitStatement",
+      "paths": ["Rules/TraitStatement.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitStatement>",
+        "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Trait)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.Trait@Umpire.Architecture",
+        "expose:public:'Subjects' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Rule' System.String@netstandard",
+        "expose:public:'Trait' Umpire.Architecture.Trait@Umpire.Architecture",
+        "use Umpire.Architecture.TraitStatement"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.TraitTermChecks",
+      "paths": ["Rules/TraitTermChecks.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Fits(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'MutableMembers(IReadOnlyTagSet`1<TypeTag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Miss(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Architecture.AllOfTerm@Umpire.Architecture",
+        "use Umpire.Architecture.AnyOfTerm@Umpire.Architecture",
+        "use Umpire.Architecture.ITag@Umpire.Architecture",
+        "use Umpire.Architecture.NotTerm@Umpire.Architecture",
+        "use Umpire.Architecture.TagTerm@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.UnmappedType",
+      "paths": ["Queries/UnmappedType.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.UnmappedType>",
+        "expose:public:'.ctor(SourceType)' Umpire.Architecture.SourceType",
+        "expose:public:'Type' Umpire.Architecture.SourceType",
+        "use Umpire.Architecture.UnmappedType"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.CheckOptions",
+      "paths": ["Paths/CheckOptions.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Config.CheckOptions>",
+        "implements Umpire.Config.IUmpireOptions@Umpire.Config",
+        "expose:public:'ProjectChecks' System.Boolean@netstandard",
+        "expose:public:'IgnoredFolderList' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'IgnoredFolders' System.String@netstandard",
+        "expose:public:'In(String)' System.String@netstandard Umpire.Config.CheckOptions",
+        "expose:public:'Mode' System.String@netstandard",
+        "expose:public:'References' System.String@netstandard",
+        "expose:public:'Of(UmpireConfig)' Umpire.Config.CheckOptions Umpire.Config.UmpireConfig@Umpire.Config",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.RootConfig",
+        "use Umpire.Config.UmpireConfigReads@Umpire.Kernels",
+        "use Umpire.IO.PathText"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.FactsPaths",
+      "paths": ["Paths/FactsPaths.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsOwn(String,IgnoredFolders)' System.Boolean@netstandard System.String@netstandard Umpire.IO.IgnoredFolders",
+        "expose:public:'FolderOf(IgnoredFolders,IEnumerable`1<String>)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.IO.IgnoredFolders",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.IO.PathText"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.RootConfig",
+      "paths": ["Paths/RootConfig.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'SetsStatePath' System.Boolean@netstandard",
+        "expose:public:'NearestFile(IEnumerable`1<String>)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
+        "expose:public:'IgnoredIn(String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.IO.IgnoredFolders",
+        "expose:internal:'CommonFolderBelowRoot(List`1<String>)' System.Collections.Generic.List`1@netstandard System.String@netstandard",
+        "expose:internal:'StatePath' System.String@netstandard",
+        "expose:public:'ArchitectureKey' System.String@netstandard",
+        "expose:public:'Artifacts' System.String@netstandard",
+        "expose:public:'BlockOf(String,String)' System.String@netstandard",
+        "expose:public:'DefaultStatePath' System.String@netstandard",
+        "expose:public:'DefinitionNameOf(UmpireConfig)' System.String@netstandard Umpire.Config.UmpireConfig@Umpire.Config",
+        "expose:public:'Find(String)' System.String@netstandard Umpire.Config.RootConfig",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'OwnerOf(String)' System.String@netstandard Umpire.Config.RootConfig",
+        "expose:public:'ReadText(String)' System.String@netstandard",
+        "expose:public:'StateFolder' System.String@netstandard",
+        "expose:public:'StateFolderOf(String,String)' System.String@netstandard",
+        "expose:public:'Check' Umpire.Config.ConfigKey@Umpire.Config",
+        "expose:public:'Paths' Umpire.Config.ConfigKey@Umpire.Config",
+        "expose:public:'StatePaths' Umpire.Config.StatePaths",
+        "expose:internal:'.ctor(UmpireConfig)' Umpire.Config.UmpireConfig@Umpire.Config",
+        "expose:public:'Config' Umpire.Config.UmpireConfig@Umpire.Config",
+        "use System.IO.File@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.IO.FolderWalk",
+        "use Umpire.IO.PathText"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.StateLayout",
+      "paths": ["Paths/StateLayout.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'FrameworkSeparator' System.Char@netstandard",
+        "expose:internal:'FrameworkCount(String)' System.Int32@netstandard System.String@netstandard",
+        "expose:public:'.ctor(String,StatePaths)' System.String@netstandard Umpire.Config.StatePaths",
+        "expose:public:'DefinitionExtension' System.String@netstandard",
+        "expose:public:'DefinitionFile(String)' System.String@netstandard",
+        "expose:public:'DefinitionFileName(String)' System.String@netstandard",
+        "expose:public:'Definitions' System.String@netstandard",
+        "expose:public:'DefinitionsFolder' System.String@netstandard",
+        "expose:public:'Facts' System.String@netstandard",
+        "expose:public:'FactsExtension' System.String@netstandard",
+        "expose:public:'FactsFile(String,String,String)' System.String@netstandard",
+        "expose:public:'FactsFileName(String,String,String)' System.String@netstandard",
+        "expose:public:'FactsFolder' System.String@netstandard",
+        "expose:public:'FactsTargetOf(String,String)' System.String@netstandard",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'For(String,String)' System.String@netstandard Umpire.Config.StateLayout",
+        "expose:public:'Paths' Umpire.Config.StatePaths",
+        "use System.IO.Path@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Config.RootConfig"
+      ]
+    },
+    {
+      "ref": "Umpire.Config.StatePaths",
+      "paths": ["Paths/StatePaths.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'State':'Facts':'Definitions':'Artifacts'"
+      ],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Config.IUmpireOptions@Umpire.Config",
+        "expose:public:'Artifacts' System.String@netstandard",
+        "expose:public:'Definitions' System.String@netstandard",
+        "expose:public:'Facts' System.String@netstandard",
+        "expose:public:'State' System.String@netstandard",
+        "expose:public:'Of(UmpireConfig)' Umpire.Config.StatePaths Umpire.Config.UmpireConfig@Umpire.Config",
+        "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.RootConfig",
+        "use Umpire.Config.StateLayout",
+        "use Umpire.Config.UmpireConfigReads@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.IO.FolderWalk",
+      "paths": ["Paths/FolderWalk.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'FindFolder(String,Func`2<String,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard",
+        "expose:public:'Up(String)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
+        "expose:public:'FindFile(String,String)' System.String@netstandard",
+        "use System.IO.DirectoryInfo@netstandard",
+        "use System.IO.File@netstandard",
+        "use System.IO.FileSystemInfo@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Linq.Enumerable@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.IO.IgnoredFolders",
+      "paths": ["Paths/IgnoredFolders.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'HasDrive(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'IsListed(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'Contains(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'ContainsFolder(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsBuildOutput(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsInBuildOutput(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsName(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'given' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'.ctor(String,IReadOnlyList`1<String>,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'DefaultList' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:internal:'CurrentFolder' System.String@netstandard",
+        "expose:internal:'Listed(String,String)' System.String@netstandard",
+        "expose:internal:'ParentFolder' System.String@netstandard",
+        "expose:internal:'Relative(String)' System.String@netstandard",
+        "expose:internal:'Slashed(String)' System.String@netstandard",
+        "expose:internal:'buildOutput' System.String@netstandard",
+        "expose:internal:'listed' System.String@netstandard",
+        "expose:public:'At(String)' System.String@netstandard Umpire.IO.IgnoredFolders",
+        "expose:public:'DefaultArtifacts' System.String@netstandard",
+        "expose:public:'Default' Umpire.IO.IgnoredFolders",
+        "use System.Array@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparer@netstandard",
+        "use System.StringComparison@netstandard",
+        "use Umpire.IO.PathText"
+      ]
+    },
+    {
+      "ref": "Umpire.IO.PathText",
+      "paths": ["Paths/PathText.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'EndsInSeparator(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'Equal(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsAtOrUnder(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsInSlashFolder(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsOutside(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'IsUnder(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'separators' System.Char@netstandard",
+        "expose:internal:'caseInsensitivePlatforms' System.Runtime.InteropServices.OSPlatform@netstandard",
+        "expose:internal:'CurrentFolder' System.String@netstandard",
+        "expose:public:'Aliased(String,String,String)' System.String@netstandard",
+        "expose:public:'FoldersOf(String)' System.String@netstandard",
+        "expose:public:'Full(String)' System.String@netstandard",
+        "expose:public:'Normal(String)' System.String@netstandard",
+        "expose:public:'Of(String,String)' System.String@netstandard",
+        "expose:public:'SlashOf(String,String)' System.String@netstandard",
+        "expose:public:'Comparer' System.StringComparer@netstandard",
+        "expose:public:'Comparison' System.StringComparison@netstandard",
+        "use System.Array@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Runtime.InteropServices.RuntimeInformation@netstandard",
+        "use System.StringSplitOptions@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.CompilerNames",
+      "paths": ["Paths/CompilerNames.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'IsGenerated(String)' System.Boolean@netstandard System.String@netstandard",
+        "use System.StringComparison@netstandard"
+      ]
+    }
+  ]
+}

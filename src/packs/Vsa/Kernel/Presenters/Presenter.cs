@@ -13,7 +13,12 @@ public abstract class Presenter(IBus bus) : IDisposable {
 
     protected IBus Bus => bus;
 
-    internal void RaiseChanged() => Changed?.Invoke();
+    protected Task<Result> Show() => Show(Result.Success);
+
+    protected Task<Result> Show(Result result) {
+        Changed?.Invoke();
+        return Task.FromResult(result);
+    }
 
     protected async Task Run(OpState op, Func<Task<Error?>> body) {
         op.Busy = true;

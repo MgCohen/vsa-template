@@ -6,7 +6,5 @@ using Umpire.Messages.Handlers;
 
 public static class RequestHandlerServiceCollectionExtensions {
     public static IServiceCollection AddRequestHandlers(this IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder(typeof(IRequest<>))
-            .SingleHandler()
-            .EndsRun());
+        services.AddPipeline(new PipelineBuilder(typeof(IRequest<>)));
 }

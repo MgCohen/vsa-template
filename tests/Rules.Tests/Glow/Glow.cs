@@ -28,7 +28,7 @@ public sealed class FlareHandler(GlowLog log) : IntegrationEventHandler<Flared> 
 public sealed class GlowPresenter(IBus bus, GlowLog log) : Presenter(bus), IIntegrationEventHandler<Glowed>, IIntegrationEventHandler<Flared> {
     public Task<Result> HandleAsync(IEnvelope<Glowed> envelope) {
         log.Lines.Add("presenter");
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 
     public Task<Result> HandleAsync(IEnvelope<Flared> envelope) {

@@ -11,7 +11,7 @@
     "System.Linq",
     "System.Runtime",
     "Umpire.Architecture",
-    "Umpire.Kernels.Definition",
+    "Umpire.Check",
     "Umpire.Messages.Contracts",
     "Umpire.Types",
     "Umpire.Vsa.Definition"
@@ -47,24 +47,24 @@
         "expose:internal:'IsSettable(PropertyInfo)' System.Boolean@System.Runtime System.Reflection.PropertyInfo@System.Runtime",
         "expose:internal:'IsWritten(MemberInfo)' System.Boolean@System.Runtime System.Reflection.MemberInfo@System.Runtime",
         "expose:internal:'AttributesOf(IEnumerable`1<CustomAttributeData>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.CustomAttributeData@System.Runtime System.Type@System.Runtime",
-        "expose:internal:'BaseRelation(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Architecture",
+        "expose:internal:'BaseRelation(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check",
         "expose:internal:'DirectBases(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Expand(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Inherited(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Mentions(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
         "expose:internal:'MutableMembers(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Referenced(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
-        "expose:internal:'Relations(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Architecture",
+        "expose:internal:'Relations(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check",
         "expose:internal:'Signature(MethodInfo)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.MethodInfo@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Targets(Type,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
-        "expose:public:'Chain(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.ArchType@Umpire.Architecture",
+        "expose:public:'Chain(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.ArchType@Umpire.Check",
         "expose:internal:'ArgumentsOf(Type)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
-        "expose:internal:'Link(RelationKind,Type,IReadOnlyList`1<TypeRef>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Architecture Umpire.Architecture.RelationKind@Umpire.Architecture Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'Link(RelationKind,Type,IReadOnlyList`1<TypeRef>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Check Umpire.Architecture.RelationKind@Umpire.Check Umpire.Architecture.TypeRef@Umpire.Architecture",
         "expose:internal:'Declared' System.Reflection.BindingFlags@System.Runtime",
         "expose:internal:'NameOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
         "expose:internal:'PlainAssembly' System.String@System.Runtime",
-        "expose:public:'InOwnFile(Type,String)' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.SourceType@Umpire.Architecture",
-        "expose:public:'Plain(String,String)' System.String@System.Runtime Umpire.Architecture.SourceType@Umpire.Architecture",
+        "expose:public:'InOwnFile(Type,String)' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.SourceType@Umpire.Check",
+        "expose:public:'Plain(String,String)' System.String@System.Runtime Umpire.Architecture.SourceType@Umpire.Check",
         "expose:internal:'KindOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
         "expose:internal:'Open(Type)' System.Type@System.Runtime",
         "expose:internal:'RefOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
@@ -87,7 +87,7 @@
         "use Umpire.Architecture.TypeTag+Record@Umpire.Architecture",
         "use Umpire.Architecture.TypeTag+Sealed@Umpire.Architecture",
         "use Umpire.Architecture.TypeTag+Static@Umpire.Architecture",
-        "use Umpire.Utility.CompilerNames@Umpire.Kernels.Definition"
+        "use Umpire.Utility.CompilerNames@Umpire.Check"
       ]
     },
     {
@@ -107,9 +107,9 @@
         "expose:public:'At(String)' System.String@System.Runtime Umpire.Architecture.Place",
         "expose:public:'At(String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
         "expose:public:'At(Type,String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
-        "expose:public:'MayUse(Place,Place)' Umpire.Architecture.Decision@Umpire.Kernels.Definition Umpire.Architecture.Place",
-        "expose:internal:'Resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Kernels.Definition",
-        "expose:internal:'resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Kernels.Definition",
+        "expose:public:'MayUse(Place,Place)' Umpire.Architecture.Decision@Umpire.Check Umpire.Architecture.Place",
+        "expose:internal:'Resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Check",
+        "expose:internal:'resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Check",
         "use System.ArgumentException@System.Runtime",
         "use System.Array@System.Runtime",
         "use System.Char@System.Runtime",
@@ -121,16 +121,16 @@
         "use System.Reflection.MemberInfo@System.Runtime",
         "use System.StringComparison@System.Runtime",
         "use System.StringSplitOptions@System.Runtime",
-        "use Umpire.Architecture.ArchType@Umpire.Architecture",
+        "use Umpire.Architecture.ArchType@Umpire.Check",
         "use Umpire.Architecture.ArchTypeOf",
-        "use Umpire.Architecture.Binding@Umpire.Architecture",
-        "use Umpire.Architecture.Bindings@Umpire.Kernels.Definition",
-        "use Umpire.Architecture.ContentResult@Umpire.Kernels.Definition",
+        "use Umpire.Architecture.Binding@Umpire.Check",
+        "use Umpire.Architecture.Bindings@Umpire.Check",
+        "use Umpire.Architecture.ContentResult@Umpire.Check",
         "use Umpire.Architecture.Definition@Umpire.Architecture",
         "use Umpire.Architecture.FolderAlias@Umpire.Architecture",
-        "use Umpire.Architecture.Lineage@Umpire.Architecture",
+        "use Umpire.Architecture.Lineage@Umpire.Check",
         "use Umpire.Architecture.Part@Umpire.Architecture",
-        "use Umpire.Architecture.SourceType@Umpire.Architecture",
+        "use Umpire.Architecture.SourceType@Umpire.Check",
         "use Umpire.Architecture.TypeRef@Umpire.Architecture"
       ]
     },
@@ -143,12 +143,12 @@
         "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Place>",
         "expose:public:'IsMapped' System.Boolean@System.Runtime",
         "expose:public:'Values' System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime System.String@System.Runtime",
-        "expose:public:'.ctor(String,Binding)' System.String@System.Runtime Umpire.Architecture.Binding@Umpire.Architecture",
+        "expose:public:'.ctor(String,Binding)' System.String@System.Runtime Umpire.Architecture.Binding@Umpire.Check",
         "expose:public:'Folder' System.String@System.Runtime",
         "expose:public:'Part' System.String@System.Runtime",
         "expose:public:'Path' System.String@System.Runtime",
-        "expose:public:'Binding' Umpire.Architecture.Binding@Umpire.Architecture",
-        "expose:internal:'Placed' Umpire.Architecture.Bindings@Umpire.Kernels.Definition",
+        "expose:public:'Binding' Umpire.Architecture.Binding@Umpire.Check",
+        "expose:internal:'Placed' Umpire.Architecture.Bindings@Umpire.Check",
         "use System.Collections.Generic.Dictionary`2@System.Collections",
         "use Umpire.Architecture.Part@Umpire.Architecture",
         "use Umpire.Architecture.Place"
@@ -179,19 +179,7 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels",
-      "relations": [
-        "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels",
-      "relations": [
-        "base Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
+      "ref": "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -200,20 +188,6 @@
       "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers",
-      "paths": ["Tests/Unit/HoldEventHandlers.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
-        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -236,20 +210,21 @@
       "paths": ["Tests/Unit/RecordEvents.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
-        "expose:public:'BeforeAsync(Object,IServiceProvider,CancellationToken)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa"
+        "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "expose:public:'HandleAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents"
       ]
     },
     {
       "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents",
       "paths": ["Tests/Unit/RecordedEvents.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'RunHandlers'"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@System.Runtime",
-        "expose:public:'RunHandlers' System.Boolean@System.Runtime",
         "expose:public:'OfType()' System.Collections.Generic.IEnumerable`1@System.Runtime",
         "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
@@ -364,14 +339,11 @@
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
         "use Umpire.Utility.ClosedBase@Umpire.Types",
         "use Umpire.Utility.LoadedTypes@Umpire.Types",
         "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
-        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
-        "use Umpire.Vsa.Testing.Unit.HoldEventHandlers",
-        "use Umpire.Vsa.Testing.Unit.RecordEvents"
+        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa"
       ]
     }
   ]

@@ -10,6 +10,6 @@ public sealed class BellPresenter(IBus bus) : Presenter(bus), IIntegrationEventH
 
     public Task<Result> HandleAsync(IEnvelope<Rang> envelope) {
         Last = envelope.Message.Bell;
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 }

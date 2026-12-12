@@ -301,7 +301,7 @@ public interface IHandler<in TMessage, TResponse> : IHandler<TMessage> where TMe
 - For each handler of a route, the pipeline closes one internal call over the message type of the handler and its response type, one time. The message type is the type argument of the handler contract, not the run-time type of the message.
 - A pipeline needs no call line for a handler kind.
 - `IHandler<TMessage>` is a marker with no members. A class that implements only the marker is not a handler: the type scan, `.Handlers(...)` and `Subscribe` stop with an error that names the class and `IHandler<TMessage, TResponse>`.
-- `.AfterHandled<THandler>(action)` runs the action on each handler instance of type `THandler` after its call returns a result, also an error result. A throw skips the action. The same action two times runs one time. `services.AddAfterHandled<THandler>(action)` adds it to each pipeline: the presenters raise `Changed` with it.
+- `.AfterHandled<THandler>(action)` runs the action on each handler instance of type `THandler` after its call returns a result, also an error result. A throw skips the action. The same action two times runs one time. `services.AddAfterHandled<THandler>(action)` adds it to each pipeline.
 - `.HandlersOf(base)` is the filter of the pipeline: it takes only the handlers that derive from the base or implement the interface, for example `.HandlersOf(typeof(IIntegrationEventHandler<>))`.
 
 The call casts the handler to the closed handler type of its message type. Thus one class can handle many message types, for example a presenter:

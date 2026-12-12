@@ -512,7 +512,7 @@ src/architecture/                          Umpire.Architecture: Definition
 src/libraries/Types/                       Umpire.Types: LoadedTypes, ClosedBase (Umpire.Utility); OpenGenerics, ConstraintTypeArguments, ServiceImplementation (Umpire.Kernels)
 src/framework/Components/Messages/
   Contracts/                           IMessage, Envelope, Result, Error, Effect
-src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
+src/framework/Binding/                     Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
 src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaDefinition, the VSA layers, Feature and Plugin
   Kernel/
@@ -570,7 +570,7 @@ An app with a container that cannot read `IServiceCollection` builds the Microso
 
 A factory makes objects that the container cannot make, for example Unity objects from a prefab. The binder gives an object that the container did not make the service that it needs, for example a scoped presenter. Only the composition root, the factories and the binder resolve services. The made objects and the bound objects do not get `IServiceProvider`.
 
-The package `Umpire.Binding` (`src/framework/Components/Binding/`) holds the factories and the binder. It needs only the DI abstractions, not the kernel. Only a host that binds objects references it, for example the Unity host. The core `Umpire` has no factory and no binder.
+The package `Umpire.Binding` (`src/framework/Binding/`) holds the factories and the binder. It needs only the DI abstractions, not the kernel. Only a host that binds objects references it, for example the Unity host. The core `Umpire` has no factory and no binder.
 
 | Type | Use |
 |---|---|

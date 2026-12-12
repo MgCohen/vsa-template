@@ -4,10 +4,10 @@
   "projectFile": "Versions/Umpire.Engine.Versions.csproj",
   "references": [
     "System.Text.Json",
+    "Umpire.Check",
     "Umpire.Config",
     "Umpire.Engine.Versions",
     "Umpire.Files",
-    "Umpire.Kernels.Definition",
     "netstandard"
   ],
   "types": [
@@ -26,7 +26,7 @@
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Config.UmpireConfig@Umpire.Config",
         "use Umpire.Engine.Versions.VersionSlots",
-        "use Umpire.IO.FolderWalk@Umpire.Kernels.Definition"
+        "use Umpire.IO.FolderWalk@Umpire.Check"
       ]
     },
     {
@@ -145,12 +145,12 @@
         "use System.Xml.Linq.XContainer@netstandard",
         "use System.Xml.Linq.XName@netstandard",
         "use System.Xml.XmlException@netstandard",
-        "use Umpire.Config.RootConfig@Umpire.Kernels.Definition",
+        "use Umpire.Config.RootConfig@Umpire.Check",
         "use Umpire.Files.TextFile@Umpire.Files",
         "use Umpire.IO.CentralVersions@Umpire.Files",
-        "use Umpire.IO.FolderWalk@Umpire.Kernels.Definition",
-        "use Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition",
+        "use Umpire.IO.FolderWalk@Umpire.Check",
+        "use Umpire.IO.IgnoredFolders@Umpire.Check",
+        "use Umpire.IO.PathText@Umpire.Check",
         "use Umpire.IO.XmlFile@Umpire.Files"
       ]
     },

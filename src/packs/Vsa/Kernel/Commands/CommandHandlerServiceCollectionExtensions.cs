@@ -7,7 +7,5 @@ using Umpire.Messages.Handlers;
 
 public static class CommandHandlerServiceCollectionExtensions {
     public static IServiceCollection AddCommandHandlers(this IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder(typeof(ICommand<>))
-            .SingleHandler()
-            .EndsRun());
+        services.AddPipeline(new PipelineBuilder(typeof(ICommand<>)));
 }

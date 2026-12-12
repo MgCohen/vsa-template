@@ -27,12 +27,12 @@ public sealed class NotebookPresenter(IBus bus)
     public Task<Result> HandleAsync(IEnvelope<NoteCreated> envelope) {
         var created = envelope.Message;
         Notes = [.. Notes.Where(n => n.Id != created.NoteId), new NoteItem(created.NoteId, created.Title)];
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 
     public Task<Result> HandleAsync(IEnvelope<NoteDeleted> envelope) {
         Notes = [.. Notes.Where(n => n.Id != envelope.Message.NoteId)];
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 
     async Task<Error?> Refresh() {

@@ -33,6 +33,7 @@ public sealed class EmbeddedPdbTests {
 
     static bool IsDefinitionSource(string file) =>
         (file.StartsWith("/_/architecture/", StringComparison.Ordinal) && !file.StartsWith("/_/architecture/Markers/", StringComparison.Ordinal))
+        || file.StartsWith("/_/check/", StringComparison.Ordinal)
         || file.StartsWith("/_/framework/Kernel/Definition/", StringComparison.Ordinal)
         || file.StartsWith("/_/packs/Vsa/Definition/", StringComparison.Ordinal);
 

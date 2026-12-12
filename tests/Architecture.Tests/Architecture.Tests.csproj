@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Tests of the rule answers (the queries, src/framework/Kernel/Definition/Queries) and the Rules step of the engine on the fixture apps in tests/Fixtures/Architecture,
+  <!-- Tests of the rule answers (the queries, src/check/Queries) and the Rules step of the engine on the fixture apps in tests/Fixtures/Architecture,
        with a small test definition, and the pack variant of tests/Fixtures/PackVariant. -->
   <PropertyGroup>
     <RootNamespace>EngineCore.Tests</RootNamespace>

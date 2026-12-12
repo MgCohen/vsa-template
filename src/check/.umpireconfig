@@ -1,0 +1,4 @@
+# The Umpire file of the framework blocks in this folder (TOML). The analyzer writes the facts of their projects to the
+# State/ folder next to this file, and the engine and the tool check each block that they use from that State/.
+# The findings of this repository are errors.
+umpire.check.mode = "Error"
