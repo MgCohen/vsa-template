@@ -16,6 +16,7 @@ public sealed class Pipeline {
     readonly ConcurrentDictionary<Type, MessageRoute> routes = new();
     readonly ConcurrentDictionary<HandlerKey, IHandleCall> calls = new();
     readonly ConcurrentDictionary<Type, OwnPlan> ownPlans = new();
+    readonly ConcurrentDictionary<Type, ScopedRoute> scoped = new();
     HandlerSource? own;
 
     internal Pipeline(PipelineDefinition definition, IServiceProvider services, IReadOnlyList<AfterHandledCall> globalAfterHandled) {
@@ -94,6 +95,15 @@ public sealed class Pipeline {
     }
 
     internal MessageRoute RouteOf(Type message) => routes.GetOrAdd(message, Route);
+
+    internal ScopedRoute ScopedOf(Envelope envelope) {
+        var message = envelope.Message.GetType();
+        if (scoped.TryGetValue(message, out var found)) {
+            return found;
+        }
+        var made = ScopedRoute.Of(RouteOf(message), Definition.TriggerScope, envelope);
+        return made.Complete ? scoped.GetOrAdd(message, made) : made;
+    }
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {
         var call = calls.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), _ => HandleCalls.For(handler));

@@ -11,13 +11,15 @@ public sealed class SampleLines {
     public List<string> Lines { get; } = [];
 }
 
+public interface ISample : IMessage;
+
 public sealed record Receipt(int Count);
 
-public sealed record BuyPack(int Count) : ICommand<Receipt>;
+public sealed record BuyPack(int Count) : ICommand<Receipt>, ISample;
 
 public interface IGoldChange : IMessage;
 
-public sealed record GoldChanged(int Amount) : IGoldChange;
+public sealed record GoldChanged(int Amount) : IGoldChange, ISample;
 
 public sealed class BuyPackValidator(SampleLines lines) : Validator<BuyPack> {
     public override Error? Validate(IEnvelope<BuyPack> envelope) {
@@ -61,7 +63,7 @@ public interface IDamage;
 
 public interface ICritical : IMessage;
 
-public record DamageDealt(int Amount) : ICommand<DamageResult>, IDamage;
+public record DamageDealt(int Amount) : ICommand<DamageResult>, IDamage, ISample;
 
 public sealed record FireballHit(int Amount) : DamageDealt(Amount), ICritical;
 
@@ -90,5 +92,39 @@ public sealed class ShowCritical(SampleLines lines) : ITestReaction<ICritical> {
     public Task<Result> HandleAsync(IEnvelope<ICritical> envelope) {
         lines.Lines.Add("critical");
         return Task.FromResult(Result.Success);
+    }
+}
+
+public sealed class RecordEvents(SampleLines lines) : AfterHook<ISample> {
+    public override TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public override Task AfterAsync(IEnvelope<ISample> envelope, IMessageResult outcome) {
+        lines.Lines.Add($"record:{envelope.Message.GetType().Name}");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class GoldAudit(SampleLines lines) : AfterHook<IGoldChange> {
+    public override Task AfterAsync(IEnvelope<IGoldChange> envelope, IMessageResult outcome) {
+        lines.Lines.Add("audit");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class GoldSummary(SampleLines lines) : AfterHook<IGoldChange> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task AfterAsync(IEnvelope<IGoldChange> envelope, IMessageResult outcome) {
+        lines.Lines.Add("summary");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class DamageSummary(SampleLines lines) : AfterHook<IDamage> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task AfterAsync(IEnvelope<IDamage> envelope, IMessageResult outcome) {
+        lines.Lines.Add("summary");
+        return Task.CompletedTask;
     }
 }

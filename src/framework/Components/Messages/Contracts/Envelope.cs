@@ -3,6 +3,7 @@ namespace Umpire.Messages.Contracts;
 public abstract class Envelope : IEnvelope {
     static long lastId;
     readonly List<Exception> handlerExceptions = [];
+    int localRunStart;
 
     private protected Envelope(Envelope? parent, IServiceProvider services, CancellationToken cancellation) {
         Id = Interlocked.Increment(ref lastId);
@@ -24,7 +25,8 @@ public abstract class Envelope : IEnvelope {
     public IMessageResult? Result { get; private set; }
     public bool EndedRun { get; private set; }
     public Exception? Exception { get; private set; }
-    public IReadOnlyList<Exception> HandlerExceptions => handlerExceptions;
+    public IReadOnlyList<Exception> HandlerExceptions =>
+        localRunStart == 0 ? handlerExceptions : handlerExceptions.GetRange(localRunStart, handlerExceptions.Count - localRunStart);
     public object Message => UntypedMessage;
     protected abstract object UntypedMessage { get; }
 
@@ -66,8 +68,10 @@ public abstract class Envelope : IEnvelope {
         Result = null;
         Error = null;
         Exception = null;
-        handlerExceptions.Clear();
+        localRunStart = handlerExceptions.Count;
     }
+
+    internal void EndLocalRuns() => localRunStart = 0;
 
     internal void AddHandlerException(Exception exception) => handlerExceptions.Add(exception);
 

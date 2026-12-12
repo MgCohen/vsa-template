@@ -10,17 +10,20 @@ sealed class PipelineRun(
         CurrentEnvelope.Value = envelope;
         envelope.State = EnvelopeState.Running;
         var fault = new FirstFault(envelope);
-        var scope = pipeline.Definition.TriggerScope;
-        var wide = RunBehaviours.At(route, envelope, scope,
-            at => at == TriggerScope.EachPipeline || (alone && at == TriggerScope.EachPublish));
-        var narrow = RunBehaviours.At(route, envelope, scope, at => at == TriggerScope.EachHandler);
+        IReadOnlyList<IAfterCall> wideAfterHooks = [];
         try {
+            var scoped = pipeline.ScopedOf(envelope);
+            var wideLists = alone
+                ? scoped.At(TriggerScope.EachPipeline).And(scoped.At(TriggerScope.EachPublish))
+                : scoped.At(TriggerScope.EachPipeline);
+            var wide = RunBehaviours.Of(wideLists, envelope, made => wideAfterHooks = made);
+            var narrow = RunBehaviours.Of(scoped.At(TriggerScope.EachHandler), envelope, _ => { });
             await UntilHandledAsync(envelope, wide, narrow, fault);
         } catch (Exception e) {
             fault.Add(e);
         }
         envelope.Stage = EnvelopeStage.AfterHooks;
-        await EachAfterAsync(wide.AfterHooks, envelope, fault);
+        await EachAfterAsync(wideAfterHooks, envelope, fault);
         envelope.Stage = EnvelopeStage.AfterSteps;
         await EachAfterAsync(Steps<IAfterCall>(route.AfterSteps, envelope), envelope, fault);
         envelope.Stage = EnvelopeStage.Done;

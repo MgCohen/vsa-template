@@ -6,7 +6,7 @@ using Umpire.Messages.Handlers;
 
 public interface IMarked : IMessage;
 
-public sealed record MarkedCommand : ICommand<int>, IMarked;
+public sealed record MarkedCommand : ICommand<int>, IMarked, ISample;
 
 public sealed class MarkedResponder(SampleLines lines) : ITestHandler<MarkedCommand, int> {
     public Task<Result<int>> HandleAsync(IEnvelope<MarkedCommand> envelope) {
@@ -22,7 +22,7 @@ public sealed class MarkedReaction(SampleLines lines) : ITestReaction<IMarked> {
     }
 }
 
-public sealed record Locked(bool Reject) : ICommand<int>;
+public sealed record Locked(bool Reject) : ICommand<int>, ISample;
 
 public sealed class LockedResponder(SampleLines lines) : ITestHandler<Locked, int> {
     public Task<Result<int>> HandleAsync(IEnvelope<Locked> envelope) {
@@ -47,7 +47,7 @@ public sealed class LockedValidator(SampleLines lines) : Validator<Locked> {
 
 public interface ISpill : IMessage;
 
-public sealed record Spill : ISpill;
+public sealed record Spill : ISpill, ISample;
 
 public sealed class SpillThrows : ITestReaction<Spill> {
     public Task<Result> HandleAsync(IEnvelope<Spill> envelope) => throw new InvalidOperationException("spill");
@@ -67,7 +67,7 @@ public sealed class SpillCount(SampleLines lines) : AfterStep {
     }
 }
 
-public sealed record Paused : ICommand<Unit>;
+public sealed record Paused : ICommand<Unit>, ISample;
 
 public sealed class PausedResponder(SampleLines lines) : ITestHandler<Paused, Unit> {
     public Task<Result<Unit>> HandleAsync(IEnvelope<Paused> envelope) {

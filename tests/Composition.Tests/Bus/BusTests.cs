@@ -75,7 +75,7 @@ public sealed class BusTests {
         using var services = Services([
             new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ITestReaction<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>()
+            new PipelineBuilder<IMessage>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
         ], s => s.AddPipelineStep<StepC>());
 

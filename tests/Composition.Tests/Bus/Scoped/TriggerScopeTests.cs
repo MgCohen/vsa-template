@@ -109,19 +109,6 @@ public sealed class TriggerScopeTests {
 
     static List<string> LinesOf(ServiceProvider services) => services.GetRequiredService<ScopeLines>().Lines;
 
-    public sealed class ScopeLines {
-        public List<string> Lines { get; } = [];
-    }
-
-    public abstract class LoggedReaction<TMessage>(ScopeLines lines, string line) : ITestReaction<TMessage> where TMessage : class, IMessage {
-        public virtual int Priority => 0;
-
-        public Task<Result> HandleAsync(IEnvelope<TMessage> envelope) {
-            lines.Lines.Add(line);
-            return Task.FromResult(Result.Success);
-        }
-    }
-
     public sealed record Bell(int RejectAfter = -1) : IMessage;
 
     public sealed class BellA(ScopeLines lines) : LoggedReaction<Bell>(lines, "a");
