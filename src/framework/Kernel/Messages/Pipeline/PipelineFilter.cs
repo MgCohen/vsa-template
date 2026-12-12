@@ -23,6 +23,26 @@ sealed record PipelineFilter(Type Kind, Type? Base, Func<Type, bool>? Test) {
         Base is { } type ? $"Where<{Kind.Name}>({TypeText.Of(type)})"
         : $"Filter<{Kind.Name}>";
 
+    internal static Type CheckBase(Type kind, Type type) =>
+        IsBaseOf(kind, type)
+            ? type
+            : throw new ArgumentException(
+                $"{type.FullName} is not a filter type of the kind {kind.Name}. "
+                + $"Use a type that implements {kind.Name}, a marker interface, a base class, "
+                + $"or an open generic base of {kind.Name} with the message as its first type parameter{ShapeText(kind)}.",
+                nameof(type));
+
+    static bool IsBaseOf(Type kind, Type type) =>
+        type.IsGenericTypeDefinition
+            ? kind.IsAssignableFrom(type) && type.GetGenericArguments().Length <= MaxParameters(kind)
+            : kind.IsAssignableFrom(type) || type.IsInterface || (type.IsClass && !type.IsSealed);
+
+    static int MaxParameters(Type kind) =>
+        kind == typeof(IValidation) || kind == typeof(IBeforeCall) ? 1 : 2;
+
+    static string ShapeText(Type kind) =>
+        MaxParameters(kind) == 1 ? ", and no other type parameter" : ", and at most one other type parameter, the response";
+
     internal static Type CheckKind(Type kind) =>
         kind == typeof(IBehaviour) || kind == typeof(IMessage) || BehaviourKinds.Contains(kind)
             ? kind

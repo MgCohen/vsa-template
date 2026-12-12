@@ -60,6 +60,16 @@ public sealed class SpillSeen(SampleLines lines) : ITestReaction<ISpill> {
     }
 }
 
+public sealed class SpillCount(SampleLines lines) : AfterHook<ISpill> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task AfterAsync(IEnvelope<ISpill> envelope, IMessageResult outcome) {
+        var run = (Envelope)envelope;
+        lines.Lines.Add($"exceptions:{run.HandlerExceptions.Count}:{run.Exception is null}");
+        return Task.CompletedTask;
+    }
+}
+
 
 
 

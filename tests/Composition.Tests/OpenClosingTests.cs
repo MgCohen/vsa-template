@@ -382,8 +382,8 @@ public sealed class OpenClosingTests {
 
     [Test]
     public async Task An_open_handler_closes_for_the_default_pipeline_also_next_to_a_registered_pipeline_and_runs_there() {
-        var services = Composed(new RelayModule());
-        services.AddPipeline(new PipelineBuilder<IntegrationEvent>());
+        var services = Composed(new RelayModule(), s => s.AddPipeline(new PipelineBuilder<IntegrationEvent>()));
+        Assert.That(services.Count(d => d.ImplementationInstance is PipelineDefinition), Is.EqualTo(1));
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
@@ -407,8 +407,11 @@ public sealed class OpenClosingTests {
 
     static TestApp TillApp() => new(new TillModule());
 
-    static ServiceCollection Composed(Module module) {
+    static ServiceCollection Composed(Module module) => Composed(module, _ => { });
+
+    static ServiceCollection Composed(Module module, Action<IServiceCollection> before) {
         var services = new ServiceCollection();
+        before(services);
         new Composer(new Kernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
         return services;
     }

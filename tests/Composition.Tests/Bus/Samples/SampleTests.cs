@@ -78,7 +78,7 @@ public sealed class SampleTests {
 
         var result = await Bus(services).Publish(new Spill());
 
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "seen", "record:Spill" }));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "exceptions:1:True", "seen", "exceptions:0:True", "record:Spill" }));
         Assert.That(result.Envelope!.HandlerExceptions.Select(e => e.Message), Is.EqualTo(new[] { "spill" }));
     }
 

@@ -31,6 +31,13 @@ public sealed class RideResponder(ScopeLines lines) : ITestHandler<Ride, int> {
     }
 }
 
+public sealed class RideCheck(ScopeLines lines) : Validator<Ride> {
+    public override Error? Validate(IEnvelope<Ride> envelope) {
+        lines.Lines.Add("check");
+        return null;
+    }
+}
+
 public sealed class RidePipe(ScopeLines lines) : BeforeHook<Ride> {
     public override TriggerScope? Scope => TriggerScope.EachPipeline;
 

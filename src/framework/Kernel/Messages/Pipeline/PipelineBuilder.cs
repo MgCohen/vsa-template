@@ -48,8 +48,8 @@ public class PipelineBuilder {
         Where<TKind>(typeof(TBase));
 
     public PipelineBuilder Where<TKind>(Type type) where TKind : class {
-        var filter = new PipelineFilter(
-            PipelineFilter.CheckKind(typeof(TKind)), type ?? throw new ArgumentNullException(nameof(type)), null);
+        var kind = PipelineFilter.CheckKind(typeof(TKind));
+        var filter = new PipelineFilter(kind, PipelineFilter.CheckBase(kind, type ?? throw new ArgumentNullException(nameof(type))), null);
         if (!filters.Contains(filter)) {
             filters.Add(filter);
         }

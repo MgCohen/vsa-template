@@ -34,9 +34,10 @@ public sealed class DefaultPipelineTests {
 
         await Bus(services).Publish(new Ride());
 
+        Assert.That(LinesOf(services).Count(line => line == "check"), Is.EqualTo(2));
         Assert.That(LinesOf(services).Count(line => line == "pipe"), Is.EqualTo(2));
         Assert.That(LinesOf(services).Count(line => line == "each"), Is.EqualTo(2));
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "pipe", "each", "ride:seen", "pipe", "each", "ride:respond" }));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "pipe", "check", "each", "ride:seen", "pipe", "check", "each", "ride:respond" }));
     }
 
     static IBus Bus(ServiceProvider services) => services.CreateScope().ServiceProvider.GetRequiredService<IBus>();

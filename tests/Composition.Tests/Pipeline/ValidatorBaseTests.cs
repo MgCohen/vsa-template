@@ -39,6 +39,36 @@ public sealed class ValidatorBaseTests {
         Assert.That(plain.Error?.Code, Is.EqualTo("note.plain"));
     }
 
+    [TestCase(typeof(string))]
+    [TestCase(typeof(TwoMessageCheck<,>))]
+    [TestCase(typeof(BeforeHook<>))]
+    public void Where_of_validators_refuses_a_type_that_is_not_a_validator_type(Type notAValidatorType) {
+        var error = Assert.Throws<ArgumentException>(() => new PipelineBuilder<Note>().Where<IValidation>(notAValidatorType));
+
+        Assert.That(error!.Message, Does.StartWith($"{notAValidatorType.FullName} is not a filter type of the kind IValidation."));
+    }
+
+    [Test]
+    public void Where_of_each_kind_refuses_a_sealed_type_that_is_not_of_that_kind() {
+        var builder = new PipelineBuilder<Note>();
+
+        Assert.Throws<ArgumentException>(() => builder.Where<IHandler>(typeof(string)));
+        Assert.Throws<ArgumentException>(() => builder.Where<IBeforeCall>(typeof(Validator<>)));
+        Assert.Throws<ArgumentException>(() => builder.Where<IAfterCall>(typeof(string)));
+        Assert.Throws<ArgumentException>(() => builder.Where<IMessage>(typeof(string)));
+        Assert.Throws<ArgumentException>(() => builder.Where<IBehaviour>(typeof(int)));
+    }
+
+    [Test]
+    public void Where_accepts_a_marker_interface_a_base_class_and_an_open_base_of_the_kind() {
+        var builder = new PipelineBuilder<Note>();
+
+        Assert.DoesNotThrow(() => builder.Where<IHandler>(typeof(IDisposable)));
+        Assert.DoesNotThrow(() => builder.Where<IBehaviour>(typeof(Stream)));
+        Assert.DoesNotThrow(() => builder.Where<IValidation>(typeof(NoteCheck<>)));
+        Assert.DoesNotThrow(() => builder.Where<IAfterCall>(typeof(AfterHook<,>)));
+    }
+
     static async Task<Result<string>> Send(PipelineBuilder builder, Note note) {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules(), typeof(ValidatorBaseTests).Assembly));
