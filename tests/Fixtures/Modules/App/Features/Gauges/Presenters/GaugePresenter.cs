@@ -13,6 +13,6 @@ public sealed class GaugePresenter<T>(IBus bus)
 
     public Task<Result> HandleAsync(IEnvelope<GaugeRead> envelope) {
         Last = envelope.Message.Value;
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 }

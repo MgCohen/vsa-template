@@ -179,19 +179,7 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels",
-      "relations": [
-        "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels",
-      "relations": [
-        "base Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
+      "ref": "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -200,20 +188,6 @@
       "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers",
-      "paths": ["Tests/Unit/HoldEventHandlers.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
-        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -236,20 +210,21 @@
       "paths": ["Tests/Unit/RecordEvents.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
-        "expose:public:'BeforeAsync(Object,IServiceProvider,CancellationToken)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa"
+        "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "expose:public:'HandleAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents"
       ]
     },
     {
       "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents",
       "paths": ["Tests/Unit/RecordedEvents.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'RunHandlers'"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@System.Runtime",
-        "expose:public:'RunHandlers' System.Boolean@System.Runtime",
         "expose:public:'OfType()' System.Collections.Generic.IEnumerable`1@System.Runtime",
         "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
@@ -364,14 +339,11 @@
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
         "use Umpire.Utility.ClosedBase@Umpire.Types",
         "use Umpire.Utility.LoadedTypes@Umpire.Types",
         "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
-        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
-        "use Umpire.Vsa.Testing.Unit.HoldEventHandlers",
-        "use Umpire.Vsa.Testing.Unit.RecordEvents"
+        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa"
       ]
     }
   ]

@@ -13,8 +13,6 @@ public sealed class RecordedEvents {
         }
     }
 
-    public bool RunHandlers { get; set; }
-
     public IEnumerable<TEvent> OfType<TEvent>() where TEvent : IntegrationEvent => Published.OfType<TEvent>();
 
     internal void Add(IntegrationEvent published) {

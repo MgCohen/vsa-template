@@ -36,7 +36,7 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 |---|---|---|
 | `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa` (`Events/`) | The one handler shape for an event: `IHandler<TEvent, Unit>`, with `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
 | `Presenter` | `Umpire.Vsa` (`Presenters/`) | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
-| `AddPresenters` | `Umpire.Vsa` (`Presenters/`) | Adds the presenter pipeline: `HandlersOf(typeof(Presenter))` with `AcrossScopes()`. Raises `Changed` after each handled event of a presenter in each pipeline (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
+| `AddPresenters` | `Umpire.Vsa` (`Presenters/`) | Adds the presenter pipeline: `Where<IBehaviour, Presenter>()` with `AcrossScopes()`, so it takes only presenters, and no hook or validator that is not a presenter. A presenter handler ends with `return Show();` (or `return Show(error);`), which raises `Changed`. A presenter with a lifetime other than `Scoped` stops the start |
 | `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa` (`Events/`) | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
 | `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` listens to `Changed` of each presenter and renders |
 | `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
@@ -69,7 +69,7 @@ The router obeys these rules:
 - A presenter constructor does not publish.
 - The module handlers of an event run first, in the event pipeline. The presenters run after them, in the presenter pipeline. The handlers in one pipeline have no order.
 - A rejection or an `EndRun` in the event pipeline (a validator, a before step or a `BeforeHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
-- `Changed` is raised after each handler that completes, also with an error result. It is not raised after a handler that throws, so a view does not render a state that a throw left half changed.
+- A presenter handler raises `Changed` with `return Show();` after it changes its state. A handler that throws does not reach `Show()`, so a view does not render a state that a throw left half changed.
 - If a presenter handler throws or returns an error, the next handler runs, and the error is the result of the publish.
 - The event comes before the response: the handler publishes the event inside the run of the request (`InlineRunner`), so the presenter has the change when `Run` ends. Make `HandleAsync` safe for a change that the presenter already applied, for example replace by ID.
 - Do not block on `Publish` (`.Result`, `.Wait()`) on the thread of the circuit or the main thread.

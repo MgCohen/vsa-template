@@ -19,6 +19,6 @@ public sealed class GlowModule : Module {
 public sealed class GlowPresenter(IBus bus, GlowLog log) : Presenter(bus), IIntegrationEventHandler<Glowed> {
     public Task<Result> HandleAsync(IEnvelope<Glowed> envelope) {
         log.Lines.Add("presenter");
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 }

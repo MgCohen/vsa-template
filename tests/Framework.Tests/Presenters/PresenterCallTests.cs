@@ -71,10 +71,10 @@ public sealed class PresenterCallTests {
                 throw new InvalidOperationException("broken");
             }
             if (envelope.Message.By < 0) {
-                return Task.FromResult<Result>(new Error("beep.negative", "Negative."));
+                return Show(new Error("beep.negative", "Negative."));
             }
             Beeps += envelope.Message.By;
-            return Task.FromResult(Result.Success);
+            return Show();
         }
     }
 }

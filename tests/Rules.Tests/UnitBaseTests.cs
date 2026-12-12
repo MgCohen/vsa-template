@@ -66,7 +66,6 @@ public sealed class UnitBaseEventTests : VsaUnitTest {
 
     [Test]
     public async Task An_event_that_runs_in_two_pipelines_is_recorded_one_time() {
-        Events.RunHandlers = true;
         using var scope = Provider.CreateScope();
 
         await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Pinged());
@@ -86,12 +85,12 @@ public sealed class UnitBasePresenterTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new Glow.GlowModule());
 
     [Test]
-    public async Task An_event_that_only_a_presenter_handles_is_held_when_the_handlers_do_not_run() {
+    public async Task An_event_that_only_a_presenter_handles_runs_the_presenter_and_is_recorded() {
         using var scope = Provider.CreateScope();
 
         await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Glowed());
 
-        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "presenter" }));
         Assert.That(Events.Published, Has.Count.EqualTo(1));
     }
 }
