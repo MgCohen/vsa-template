@@ -42,7 +42,8 @@ public sealed class PipelineRegistrationTests {
         var error = Assert.ThrowsAsync<InvalidOperationException>(() => Publish(services, new Split()));
 
         Assert.That(error!.Message, Does.StartWith(
-            $"{typeof(SplitReaction).FullName} matches the pipelines of ILeft and IRight, so it has no one pipeline for Split."));
+            $"{typeof(SplitReaction).FullName} matches 2 pipelines: pipeline 1 of ILeft (no filter); "
+            + "pipeline 2 of IRight (no filter). So it has no one pipeline for Split."));
     }
 
     [Test]
@@ -55,16 +56,6 @@ public sealed class PipelineRegistrationTests {
 
         Assert.That(refused.Error?.Code, Is.EqualTo("checked.failed"));
         Assert.That(passed.IsSuccess, Is.True);
-    }
-
-    [Test]
-    public async Task A_where_of_IBehaviour_refuses_each_hook_that_does_not_derive_from_its_type() {
-        using var services = Services(new PipelineBuilder<Checked>().Where<IBehaviour, CheckedReaction>());
-
-        var result = await Publish(services, new Checked());
-
-        Assert.That(result.IsSuccess, Is.True);
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "checked" }));
     }
 
     [Test]

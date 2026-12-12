@@ -197,6 +197,19 @@ public sealed class PipelineTests {
     }
 
     [Test]
+    public async Task A_second_command_pipeline_that_takes_each_command_handler_starts_and_runs_them() {
+        using var app = new TestApp(new ArenaModule())
+            .With(services => services.AddPipeline(
+                new PipelineBuilder(typeof(ICommand<>)).SingleHandler().HandlersOf(typeof(CommandHandler<,>))))
+            .Build();
+        await using var appScope = app.Services.CreateAsyncScope();
+
+        var result = await appScope.ServiceProvider.GetRequiredService<IBus>().Publish(new FeintCommand(), default);
+
+        Assert.That(result.Value, Is.EqualTo(1));
+    }
+
+    [Test]
     public void A_pipeline_rejects_a_message_that_is_not_of_its_base() {
         var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);

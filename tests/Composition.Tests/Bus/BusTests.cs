@@ -112,7 +112,10 @@ public sealed class BusTests {
         var start = () => new TestApp(new Doubled.DoubledModule()).Build();
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.Contains(
-            "Composition.Tests.Bus.Doubled.DoubledHandler matches the pipelines of DoubledEvent and DoubledEvent"));
+            "Composition.Tests.Bus.Doubled.DoubledHandler matches 2 pipelines: ")
+            .And.Message.Contains("of DoubledEvent (Where<IHandler>(ITestHandler<,>)); ")
+            .And.Message.Contains("of DoubledEvent (Where<IHandler>(DoubledHandler)). So it has no one pipeline for DoubledEvent. "
+                + "Make all but one of these pipelines refuse it with Where or Filter."));
     }
 
     [Test]

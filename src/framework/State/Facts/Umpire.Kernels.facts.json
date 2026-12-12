@@ -1253,14 +1253,16 @@
         "base System.Object@netstandard",
         "expose:internal:'Prefer(List`1<Pipeline>,Func`2<Pipeline,Boolean>)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard Umpire.Messages.Handlers.Pipeline",
         "expose:internal:'OwnerOf(Type,Type,IReadOnlyList`1<Pipeline>,Pipeline)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline",
-        "expose:internal:'Tie(Type,Type,List`1<Pipeline>)' System.Collections.Generic.List`1@netstandard System.InvalidOperationException@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline",
+        "expose:internal:'Tie(Type,Type,List`1<Pipeline>,IReadOnlyList`1<Pipeline>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.InvalidOperationException@netstandard System.Type@netstandard Umpire.Messages.Handlers.Pipeline",
+        "use System.Char@netstandard",
+        "use System.Int32@netstandard",
         "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
         "use System.String@netstandard",
         "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Acceptance",
         "use Umpire.Messages.Handlers.MessageTypes",
-        "use Umpire.Messages.Handlers.PipelineDefinition"
+        "use Umpire.Messages.Handlers.PipelineDefinition",
+        "use Umpire.Messages.Handlers.TypeText"
       ]
     },
     {
@@ -1696,6 +1698,7 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PipelineDefinition>",
         "implements Umpire.Kernels.IDispatchClose",
+        "expose:internal:'IsListed(Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:internal:'Routes(Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:internal:'SameTargetAs(PipelineDefinition)' System.Boolean@netstandard Umpire.Messages.Handlers.PipelineDefinition",
         "expose:internal:'Takes(Type)' System.Boolean@netstandard System.Type@netstandard",
@@ -1717,11 +1720,13 @@
         "expose:public:'HookBases' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'ValidatorBases' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'Priority' System.Int32@netstandard",
+        "expose:internal:'FilterText' System.String@netstandard",
         "expose:internal:'Accepts(Type,Type)' System.Type@netstandard Umpire.Messages.Handlers.Acceptance",
         "expose:public:'Message' System.Type@netstandard",
         "expose:public:'Runner' System.Type@netstandard",
         "expose:internal:'Default()' Umpire.Messages.Handlers.PipelineDefinition",
         "expose:internal:'Follower()' Umpire.Messages.Handlers.PipelineDefinition",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
@@ -1739,24 +1744,27 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.PipelineFilter>",
         "expose:internal:'AppliesTo(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:public:'.ctor(Type,Type,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(Type,Type,Func`2<Type,Boolean>,Boolean)' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:public:'Refuses' System.Boolean@netstandard",
         "expose:public:'Test' System.Boolean@netstandard System.Func`2@netstandard System.Type@netstandard",
         "expose:internal:'Of(IEnumerable`1<PipelineFilter>,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.Acceptance Umpire.Messages.Handlers.PipelineFilter",
         "expose:internal:'BehaviourKinds' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Text' System.String@netstandard",
         "expose:internal:'CheckKind(Type)' System.Type@netstandard",
         "expose:public:'Base' System.Type@netstandard",
         "expose:public:'Kind' System.Type@netstandard",
         "use System.ArgumentException@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
-        "use System.String@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
         "use Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.IAfterCall",
         "use Umpire.Messages.Handlers.IBeforeCall",
         "use Umpire.Messages.Handlers.IValidation",
-        "use Umpire.Messages.Handlers.MessageTypes"
+        "use Umpire.Messages.Handlers.MessageTypes",
+        "use Umpire.Messages.Handlers.TypeText"
       ]
     },
     {
@@ -2077,6 +2085,19 @@
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Threading.CancellationToken@netstandard",
         "use Umpire.Messages.Handlers.ScopeRun"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.TypeText",
+      "paths": ["Kernel/Messages/Pipeline/TypeText.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Of(Type)' System.String@netstandard System.Type@netstandard",
+        "use System.Array@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard"
       ]
     },
     {

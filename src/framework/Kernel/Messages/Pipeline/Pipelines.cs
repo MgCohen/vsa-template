@@ -92,11 +92,13 @@ public sealed class Pipelines {
                 }
             }
         }
+        var tied = new HashSet<RouteHandler>();
         foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
                 try {
                     OwnersOf(new RouteHandler(message, handler));
                 } catch (InvalidOperationException tie) {
+                    tied.Add(new RouteHandler(message, handler));
                     errors.Add(tie.Message);
                 }
             }
@@ -104,6 +106,7 @@ public sealed class Pipelines {
         var exact = appTypes.Closed
             .Where(h => MessageScan.InModule(types, h))
             .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))
+            .Where(r => !tied.Contains(r))
             .Where(r => MessageTypes.ResponseOf(r.Message) is null || MessageTypes.IsResponderOf(r))
             .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => new OwnedHandler(p, r)))
             .GroupBy(e => new PipelineMessage(e.Pipeline, e.Handler.Message))

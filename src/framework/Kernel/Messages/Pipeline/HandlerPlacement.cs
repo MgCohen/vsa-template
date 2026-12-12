@@ -12,7 +12,7 @@ static class HandlerPlacement {
         return left.Count switch {
             0 => fallback,
             1 => left[0],
-            _ => throw Tie(handler, message, left),
+            _ => throw Tie(handler, message, left, pipelines),
         };
     }
 
@@ -24,8 +24,15 @@ static class HandlerPlacement {
         return preferred.Count > 0 ? preferred : left;
     }
 
-    static InvalidOperationException Tie(Type handler, Type message, List<Pipeline> left) =>
-        new($"{handler.FullName} matches the pipelines of {left[0].Message.Name} and {left[1].Message.Name}, "
-            + $"so it has no one pipeline for {message.Name}. Add new PipelineBuilder<{message.Name}>(), "
-            + "or make one of the pipelines refuse it with Where or Filter.");
+    static InvalidOperationException Tie(Type handler, Type message, List<Pipeline> left, IReadOnlyList<Pipeline> pipelines) {
+        var name = TypeText.Of(message);
+        var refuse = "make all but one of these pipelines refuse it with Where or Filter.";
+        var fix = left.TrueForAll(p => p.Message == message)
+            ? char.ToUpperInvariant(refuse[0]) + refuse.Substring(1)
+            : $"Add new PipelineBuilder<{name}>(), or {refuse}";
+        var tied = string.Join("; ", left.Select(p =>
+            $"pipeline {pipelines.ToList().IndexOf(p) + 1} of {TypeText.Of(p.Message)} ({p.Definition.FilterText})"));
+        return new($"{handler.FullName} matches {left.Count} pipelines: {tied}. "
+            + $"So it has no one pipeline for {name}. {fix}");
+    }
 }

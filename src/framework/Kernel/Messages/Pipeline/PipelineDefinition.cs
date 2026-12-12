@@ -34,12 +34,17 @@ sealed record PipelineDefinition(
         };
 
     internal IReadOnlyList<Type> HandlerBases =>
-        [.. Filters.Where(f => f.AppliesTo(typeof(IHandler))).Select(f => f.Base).OfType<Type>()];
+        [.. Filters.Where(f => !f.Refuses && f.AppliesTo(typeof(IHandler))).Select(f => f.Base).OfType<Type>()];
 
     internal Acceptance Accepts(Type kind, Type behaviour) =>
-        kind == typeof(IHandler) && Handlers.Contains(behaviour)
+        kind == typeof(IHandler) && IsListed(behaviour)
             ? Acceptance.Match
             : PipelineFilter.Of(Filters, kind, behaviour);
+
+    internal string FilterText => Filters.Count == 0 ? "no filter" : string.Join(", ", Filters.Select(f => f.Text));
+
+    bool IsListed(Type handler) =>
+        Handlers.Contains(handler) || (handler.IsGenericType && Handlers.Contains(handler.GetGenericTypeDefinition()));
 
     internal bool Takes(Type handler) => Accepts(typeof(IHandler), handler) != Acceptance.Refuse;
 

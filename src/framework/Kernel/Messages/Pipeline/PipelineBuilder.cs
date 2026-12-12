@@ -74,7 +74,11 @@ public class PipelineBuilder {
         if (handlerBase is null) {
             throw new ArgumentNullException(nameof(handlerBase));
         }
-        return Filter<IHandler>(handler => !MessageTypes.DerivesFrom(handler, handlerBase));
+        var filter = new PipelineFilter(typeof(IHandler), handlerBase, null, Refuses: true);
+        if (!filters.Contains(filter)) {
+            filters.Add(filter);
+        }
+        return this;
     }
 
     public PipelineBuilder Handlers(params Type[] handlers) {
