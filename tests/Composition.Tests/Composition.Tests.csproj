@@ -10,7 +10,6 @@
     <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Binding/Umpire.Components.Binding.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Echo/Echo.csproj" />
-    <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Arena/Arena.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Answers/Answers.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Signals/Signals.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Meters/Meters.csproj" />
