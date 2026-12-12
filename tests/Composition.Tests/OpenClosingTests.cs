@@ -375,8 +375,29 @@ public sealed class OpenClosingTests {
 
     [Test]
     public void An_open_handler_in_an_app_with_no_registered_pipeline_closes_for_the_default_pipeline() {
-        Assert.DoesNotThrow(() => Composed(new RelayModule()));
+        var services = Composed(new RelayModule());
+
+        Assert.That(ClosedRelayHandlers(services), Is.EqualTo(new[] { "RelayHandler`1[String]" }));
     }
+
+    [Test]
+    public async Task An_open_handler_closes_for_the_default_pipeline_also_next_to_a_registered_pipeline_and_runs_there() {
+        var services = Composed(new RelayModule());
+        services.AddPipeline(new PipelineBuilder<IntegrationEvent>());
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new NameRelay("Ada"), default);
+
+        Assert.That(ClosedRelayHandlers(services), Is.EqualTo(new[] { "RelayHandler`1[String]" }));
+        Assert.That(relay.Value, Is.EqualTo("String Ada"));
+    }
+
+    static string[] ClosedRelayHandlers(IServiceCollection services) =>
+        [.. services.Select(d => d.ServiceType)
+            .Where(t => t.IsConstructedGenericType && t.Name == "RelayHandler`1")
+            .Select(t => $"{t.Name}[{string.Join(",", t.GetGenericArguments().Select(a => a.Name))}]")
+            .Distinct()];
 
     static Type Registered(string name) =>
         new AppTypes(new FixedModules(new MetersModule())).Registered()
