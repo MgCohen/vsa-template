@@ -133,7 +133,7 @@ public sealed class PipelineTests {
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
 
         Assert.That(result.Value, Is.EqualTo(4));
-        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:none", "after:StrikeCommand:Accepted:0:none" }));
+        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:arena", "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted" }));
     }
 
     [Test]
@@ -169,7 +169,7 @@ public sealed class PipelineTests {
             .Publish(new UppercutCommand(), default);
 
         Assert.That(result.Value, Is.EqualTo(9));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "after:UppercutCommand:Accepted:0:none" }));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "after:UppercutCommand:Accepted:0:none", "audit:UppercutCommand:Accepted" }));
     }
 
     [Test]

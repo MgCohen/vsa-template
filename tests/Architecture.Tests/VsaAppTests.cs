@@ -37,7 +37,6 @@ public sealed class VsaAppTests {
     [TestCase(Notebook + "Slices/ReadNote/")]
     [TestCase("VsaApp/App/Plugins/Tools/Infrastructure/ToolClock.cs")]
     [TestCase("VsaApp/App/Plugins/Clock/")]
-    [TestCase("VsaApp/App/Plugins/Clock/Infrastructure/ClockHubStep.cs")]
     [TestCase(Shop + "Domain/Shared/Amount.cs")]
     [TestCase(Shop + "Domain/Shared/Discount.cs")]
     [TestCase(Shop + "Presenters/ShopPresenter.cs")]

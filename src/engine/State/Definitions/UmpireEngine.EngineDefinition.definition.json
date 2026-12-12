@@ -34,7 +34,6 @@
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
       "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
-      "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
       "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
@@ -674,10 +673,6 @@
       {
         "selection": "Blocks.Module depth:self",
         "verb": "countTypes Object atMost:1"
-      },
-      {
-        "selection": "Feature",
-        "verb": "countTypes HubStep atMost:0"
       },
       {
         "selection": "Slice",
