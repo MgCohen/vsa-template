@@ -4,7 +4,7 @@ using Facts.Domain.Shared;
 using Facts.Infrastructure;
 
 sealed class PdbBinSource : IFactSource<BinQuery, BinFacts> {
-    readonly Dictionary<string, IReadOnlyDictionary<string, ProjectSources>> read = new(StringComparer.Ordinal);
+    static readonly Dictionary<string, IReadOnlyDictionary<string, ProjectSources>> read = new(StringComparer.Ordinal);
 
     public BinFacts Read(BinQuery query) =>
         new BinSource().Read(query with {
