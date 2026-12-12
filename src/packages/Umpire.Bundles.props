@@ -44,7 +44,7 @@
     <UmpireBundle Include="Umpire.Console" ProjectFile="$(_UmpireBundleDir)Console/Umpire.Console.csproj" DependsOn="Umpire"
                   Parts="$(_UmpireBundleSrc)framework/Hosts/Console/Umpire.Hosts.Console.csproj" />
     <UmpireBundle Include="Umpire.Binding" ProjectFile="$(_UmpireBundleDir)Binding/Umpire.Binding.csproj" DependsOn="Umpire"
-                  Parts="$(_UmpireBundleSrc)framework/Components/Binding/Umpire.Components.Binding.csproj" />
+                  Parts="$(_UmpireBundleSrc)framework/Binding/Umpire.Components.Binding.csproj" />
     <UmpireBundle Include="Umpire.Testing" ProjectFile="$(_UmpireBundleDir)Testing/Umpire.Testing.csproj"
                   DependsOn="Umpire.Vsa;Umpire.Definition;Umpire.Vsa.Definition"
                   Parts="$(_UmpireBundleSrc)packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" />
