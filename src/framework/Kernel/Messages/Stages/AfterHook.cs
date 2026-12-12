@@ -5,6 +5,10 @@ using Umpire.Messages.Contracts;
 
 [AutoRegister]
 public abstract class AfterHook<TMessage> : IAfterCall where TMessage : class {
+    public virtual TriggerScope? Scope => null;
+
+    public virtual int Priority => 0;
+
     public abstract Task AfterAsync(IEnvelope<TMessage> envelope, IMessageResult outcome);
 
     private protected virtual IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Untyped(envelope);

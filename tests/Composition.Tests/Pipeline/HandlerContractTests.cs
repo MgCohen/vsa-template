@@ -122,9 +122,17 @@ public sealed class HandlerContractTests {
 
     public sealed record Rung : IntegrationEvent;
 
-    public sealed class MarkerOnlyHandler<TMessage> : IHandler<TMessage> where TMessage : class;
+    public sealed class MarkerOnlyHandler<TMessage> : IHandler<TMessage> where TMessage : class {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+    }
 
     public sealed class InterfaceRungHandler : IIntegrationEventHandler<Rung> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public int Handled { get; private set; }
 
         public Task<Result<Unit>> HandleAsync(IEnvelope<Rung> envelope) {

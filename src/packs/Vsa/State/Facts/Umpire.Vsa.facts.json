@@ -48,6 +48,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
@@ -55,6 +56,7 @@
         "use System.Threading.Tasks.Task`1@netstandard",
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Commands.ICommand`1"
       ]
     },
@@ -68,6 +70,7 @@
       "paths": ["Kernel/Commands/ICommand.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
         "implements Umpire.Vsa.Commands.ICommand"
       ]
@@ -101,6 +104,7 @@
       "paths": ["Kernel/Events/IIntegrationEventHandler.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
@@ -116,6 +120,7 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Events.IntegrationEvent>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "expose:public:'OccurredAt' System.DateTimeOffset@netstandard",
         "expose:public:'EventId' System.Guid@netstandard",
@@ -129,6 +134,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
@@ -137,6 +143,7 @@
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.Threading.Tasks.Task@netstandard",
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Events.IntegrationEvent"
       ]
     },
@@ -372,6 +379,8 @@
         "expose:public:'Changed' System.Action@netstandard",
         "expose:public:'Dispose(Boolean)' System.Boolean@netstandard System.Void@netstandard",
         "expose:public:'Run(OpState,Func`1<Task`1<Error>>)' System.Func`1@netstandard System.Threading.Tasks.Task@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Vsa.Presenters.OpState",
+        "expose:public:'Priority' System.Int32@netstandard",
+        "expose:public:'Scope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "expose:internal:'RaiseChanged()' System.Void@netstandard",
         "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
@@ -418,6 +427,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
@@ -426,7 +436,8 @@
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
     {

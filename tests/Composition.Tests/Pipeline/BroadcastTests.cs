@@ -80,6 +80,10 @@ public sealed class BroadcastTests {
     }
 
     sealed class AuditPing(PingLog log) : IIntegrationEventHandler<IntegrationEvent> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public Task<Result<Unit>> HandleAsync(IEnvelope<IntegrationEvent> envelope) {
             log.Lines.Add("audit");
             return Task.FromResult<Result<Unit>>(Unit.Value);

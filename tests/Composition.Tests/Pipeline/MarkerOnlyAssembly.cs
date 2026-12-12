@@ -14,6 +14,7 @@ public static class MarkerOnlyAssembly {
         var module = NewModule();
         var handler = module.DefineType(ClosedName, TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class);
         handler.AddInterfaceImplementation(typeof(IHandler<>).MakeGenericType(message));
+        AddBehaviourGetters(handler);
         handler.DefineDefaultConstructor(MethodAttributes.Public);
         handler.CreateType();
         return module.Assembly;
@@ -27,9 +28,33 @@ public static class MarkerOnlyAssembly {
         handler.AddInterfaceImplementation(typeof(IHandler<>).MakeGenericType(message));
         handler.SetCustomAttribute(new CustomAttributeBuilder(
             typeof(AutoRegisterAttribute).GetConstructor([typeof(Lifetime)])!, [Lifetime.Scoped]));
+        AddBehaviourGetters(handler);
         handler.DefineDefaultConstructor(MethodAttributes.Public);
         handler.CreateType();
         return module.Assembly;
+    }
+
+    static void AddBehaviourGetters(TypeBuilder handler) {
+        var scope = Getter(handler, nameof(IBehaviour.Scope), typeof(TriggerScope?));
+        var noScope = scope.DeclareLocal(typeof(TriggerScope?));
+        scope.Emit(OpCodes.Ldloca_S, noScope);
+        scope.Emit(OpCodes.Initobj, typeof(TriggerScope?));
+        scope.Emit(OpCodes.Ldloc, noScope);
+        scope.Emit(OpCodes.Ret);
+        var priority = Getter(handler, nameof(IBehaviour.Priority), typeof(int));
+        priority.Emit(OpCodes.Ldc_I4_0);
+        priority.Emit(OpCodes.Ret);
+    }
+
+    static ILGenerator Getter(TypeBuilder handler, string property, Type type) {
+        var getter = handler.DefineMethod(
+            $"get_{property}",
+            MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.Final | MethodAttributes.HideBySig
+                | MethodAttributes.NewSlot | MethodAttributes.SpecialName,
+            type,
+            Type.EmptyTypes);
+        handler.DefineMethodOverride(getter, typeof(IBehaviour).GetProperty(property)!.GetMethod!);
+        return getter.GetILGenerator();
     }
 
     static ModuleBuilder NewModule() {

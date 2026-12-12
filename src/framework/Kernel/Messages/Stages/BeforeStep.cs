@@ -3,6 +3,10 @@ namespace Umpire.Messages.Handlers;
 using Umpire.Messages.Contracts;
 
 public abstract class BeforeStep : IBeforeCall {
+    public virtual TriggerScope? Scope => null;
+
+    public virtual int Priority => 0;
+
     public abstract Task<object> BeforeAsync(Envelope envelope);
 
     Task<object> IBeforeCall.CallAsync(Envelope envelope) => BeforeAsync(envelope);

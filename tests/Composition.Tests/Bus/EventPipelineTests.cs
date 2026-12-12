@@ -46,6 +46,10 @@ public sealed class EventPipelineTests {
     }
 
     sealed class Listener(EventLog log) : IIntegrationEventHandler<Heard> {
+        public TriggerScope? Scope => TriggerScope.EachPublish;
+
+        public int Priority => 0;
+
         public Task<Result<Unit>> HandleAsync(IEnvelope<Heard> envelope) {
             log.Lines.Add("handler");
             return Task.FromResult<Result<Unit>>(Unit.Value);

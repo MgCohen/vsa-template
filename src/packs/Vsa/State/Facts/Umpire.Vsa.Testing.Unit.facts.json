@@ -207,6 +207,7 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
         "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",

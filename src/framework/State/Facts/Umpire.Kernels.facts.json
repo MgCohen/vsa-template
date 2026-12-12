@@ -1044,11 +1044,13 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall",
         "expose:internal:'IAfterCall.CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<TMessage>,IMessageResult)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
         "expose:internal:'OutcomeOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.EnvelopeResults"
       ]
     },
@@ -1058,6 +1060,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Messages.Handlers.AfterHook`1",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall",
         "expose:public:'AfterAsync(IEnvelope`1<TMessage>,IMessageResult)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<TMessage>,Result`1<TResponse>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -1072,9 +1075,11 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall",
         "expose:internal:'IAfterCall.CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
-        "expose:public:'AfterAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+        "expose:public:'AfterAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -1083,6 +1088,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Messages.Handlers.AfterStep",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall",
         "expose:public:'AfterAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
@@ -1094,10 +1100,12 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IBeforeCall",
         "expose:internal:'IBeforeCall.CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'BeforeAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute"
+        "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -1106,9 +1114,11 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IBeforeCall",
         "expose:internal:'IBeforeCall.CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
-        "expose:public:'BeforeAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
+        "expose:public:'BeforeAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -1117,6 +1127,7 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Messages.Handlers.BeforeStep",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IBeforeCall",
         "expose:public:'BeforeAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'BeforeAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
@@ -1357,6 +1368,7 @@
       "paths": ["Kernel/Messages/Stages/IAfterCall.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "expose:public:'CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
       ]
     },
@@ -1365,6 +1377,7 @@
       "paths": ["Kernel/Messages/Stages/IBeforeCall.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "expose:public:'CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
       ]
     },
@@ -1389,6 +1402,7 @@
       "paths": ["Kernel/Messages/Stages/IValidation.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "expose:public:'Validate(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
       ]
     },
@@ -2097,10 +2111,12 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IValidation",
         "expose:internal:'IValidation.Validate(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "expose:public:'Validate(IEnvelope`1<TMessage>)' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute"
+        "attribute Umpire.Markers.AutoRegisterAttribute",
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
     {
