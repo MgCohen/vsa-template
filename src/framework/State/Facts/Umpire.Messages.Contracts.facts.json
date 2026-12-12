@@ -148,8 +148,6 @@
       "paths": ["Components/Messages/Contracts/IBus.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        "expose:public:'Subscribe()' System.IDisposable@netstandard",
-        "expose:public:'Subscribe(Object)' System.IDisposable@netstandard System.Object@netstandard",
         "expose:public:'Publish(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1 Umpire.Messages.Contracts.Result`1"
       ]
     },
