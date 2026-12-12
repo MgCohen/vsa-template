@@ -3,32 +3,31 @@ namespace Composition.Tests.Pipeline.Hooked;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 
-public record Moved(int Distance, bool Trip) : IMessage<Unit>;
+public record Moved(int Distance, bool Trip) : IMessage;
 
 public sealed record Hopped(int Distance, bool Trip) : Moved(Distance, Trip);
 
-public sealed class HoppedHandler(HookLog log) : IHandler<Hopped, Unit> {
+public sealed class HoppedHandler(HookLog log) : IHandler<Hopped> {
     public TriggerScope? Scope => TriggerScope.EachPublish;
 
     public int Priority => 0;
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<Hopped> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<Hopped> envelope) {
         log.Lines.Add($"hop:{envelope.Message.Distance}");
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Task.FromResult(Result.Success);
     }
 }
 
-public sealed class MovedHandler(HookLog log) : IHandler<Moved, Unit> {
+public sealed class MovedHandler(HookLog log) : IHandler<Moved> {
     public TriggerScope? Scope => TriggerScope.EachPublish;
 
     public int Priority => 0;
 
     public const string TripCode = "moved.trip";
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<Moved> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<Moved> envelope) {
         log.Lines.Add($"move:{envelope.Message.Distance}");
-        return Task.FromResult<Result<Unit>>(
-            envelope.Message.Trip ? new Error(TripCode, "The move trips.") : Unit.Value);
+        return Task.FromResult(envelope.Message.Trip ? new Error(TripCode, "The move trips.") : Result.Success);
     }
 }
 

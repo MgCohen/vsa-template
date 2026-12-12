@@ -9,7 +9,7 @@ using Umpire.Vsa.Events;
 
 public sealed class EventHookTests {
     [Test]
-    public async Task The_event_hooks_run_one_time_around_the_event_handler_with_the_event_and_presenter_pipelines() {
+    public async Task The_event_hooks_run_around_the_event_handler_and_again_around_the_presenter() {
         using var host = new TestApp(new SignalsModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
 
@@ -19,11 +19,11 @@ public sealed class EventHookTests {
         var log = host.Services.GetRequiredService<RingLog>();
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(log.Bells, Is.EqualTo(new[] { "door" }));
-        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted" }));
+        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted", "silence:door", "chime:door:Accepted" }));
     }
 
     [Test]
-    public async Task The_event_hooks_run_one_time_when_a_narrow_pipeline_and_the_event_pipeline_run_the_event() {
+    public async Task The_event_hooks_run_around_the_handler_of_a_narrow_pipeline_and_again_around_the_presenter() {
         using var host = new TestApp(new SignalsModule())
             .With(services => services.AddPipeline(new PipelineBuilder<Rang>()))
             .Build();
@@ -35,7 +35,7 @@ public sealed class EventHookTests {
         var log = host.Services.GetRequiredService<RingLog>();
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(log.Bells, Is.EqualTo(new[] { "door" }));
-        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted" }));
+        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted", "silence:door", "chime:door:Accepted" }));
     }
 
     [Test]

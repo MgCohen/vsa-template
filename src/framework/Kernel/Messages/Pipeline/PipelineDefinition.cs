@@ -16,17 +16,11 @@ sealed record PipelineDefinition(
     public bool SingleHandler { get; init; }
     public bool EndsRun { get; init; }
     public bool AcrossScopes { get; init; }
-    public bool DefaultValidators { get; init; }
     public int Priority { get; init; }
+    public TriggerScope? TriggerScope { get; init; }
+    public IReadOnlyList<Type> AddedSteps { get; init; } = [];
 
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
-
-    internal static IReadOnlyList<PipelineDefinition> SharedStagesOnFirst(
-        IEnumerable<PipelineDefinition> definitions, IEnumerable<AddedStep> added) {
-        List<AddedStep> steps = [.. added];
-        var first = new HashSet<Type>();
-        return [.. definitions.Select(d => first.Add(d.Message) ? d.With(steps) : d.Follower())];
-    }
 
     internal static PipelineDefinition Default() =>
         new(typeof(IMessage), [], [], [], [], typeof(InlineRunner), [], [], []) {
@@ -58,12 +52,11 @@ sealed record PipelineDefinition(
     internal PipelineDefinition With(IEnumerable<AddedStep> added) {
         List<AddedStep> all = [.. added];
         return all.Count == 0 ? this : this with {
+            AddedSteps = [.. all.Select(a => a.Step.Step).Where(step => !BeforeSteps.Concat(AfterSteps).Any(s => s.Step == step))],
             BeforeSteps = [.. BeforeSteps, .. all.Where(a => a.Before && !BeforeSteps.Any(s => s.Step == a.Step.Step)).Select(a => a.Step)],
             AfterSteps = [.. AfterSteps, .. all.Where(a => !a.Before && !AfterSteps.Any(s => s.Step == a.Step.Step)).Select(a => a.Step)],
         };
     }
 
     static HashSet<PipelineFilter> Bases(IEnumerable<PipelineFilter> filters) => [.. filters];
-
-    PipelineDefinition Follower() => this with { HookBases = [], ValidatorBases = DefaultValidators ? [] : ValidatorBases };
 }

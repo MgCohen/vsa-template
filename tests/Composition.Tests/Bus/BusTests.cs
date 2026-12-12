@@ -8,41 +8,43 @@ using Umpire.Messages.Handlers;
 
 public sealed class BusTests {
     [Test]
-    public async Task A_message_runs_each_pipeline_of_its_types_most_specific_first_and_a_shared_base_one_time() {
-        using var services = Services(A(), B(), C());
+    public async Task A_message_runs_each_reached_pipeline_nearest_type_first_then_in_creation_order() {
+        using var services = Services(A().Handlers(typeof(OfA)), B().Handlers(typeof(OfB)), C().Handlers(typeof(OfC)));
 
         var result = await Publish(services, new Both());
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "C", "A" }));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "b", "C", "c", "A", "a" }));
     }
 
     [Test]
-    public async Task A_pipeline_that_ends_the_run_stops_only_its_own_branch() {
-        using var services = Services(A(), B().EndsRun(), C());
+    public async Task EndsRun_has_no_effect_on_the_wider_pipelines() {
+        using var services = Services(
+            A().Handlers(typeof(OfA)), B().Handlers(typeof(OfB)).EndsRun(), C().Handlers(typeof(OfC)).EndsRun());
 
         await Publish(services, new Both());
 
-        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "C", "A" }));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "b", "C", "c", "A", "a" }));
     }
 
     [Test]
-    public async Task A_base_does_not_run_when_each_branch_that_reaches_it_ends() {
-        using var services = Services(A(), B().EndsRun(), C().EndsRun());
+    public async Task A_pipeline_with_no_handler_for_the_message_runs_nothing() {
+        using var services = Services(A().Handlers(typeof(OfA)), B(), C());
 
         await Publish(services, new Both());
 
-        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "C" }));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "A", "a" }));
     }
 
     [Test]
-    public async Task A_rejection_stops_only_its_own_branch_and_is_the_result() {
-        using var services = Services(A(), B().BeforeStep<RejectStep>(), C());
+    public async Task A_rejection_ends_the_publish_also_the_wider_pipelines_and_is_the_result() {
+        using var services = Services(
+            A().Handlers(typeof(OfA)), B().BeforeStep<RejectStep>().Handlers(typeof(OfB)), C().Handlers(typeof(OfC)));
 
         var result = await Publish(services, new Both());
 
         Assert.That(result.Error?.Code, Is.EqualTo("test.rejected"));
-        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "reject", "C", "A" }));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "B", "reject" }));
     }
 
     [Test]
@@ -58,7 +60,7 @@ public sealed class BusTests {
     public async Task Two_pipelines_of_one_type_split_by_handler_base_each_run_their_own_handler() {
         using var services = Services(
             new PipelineBuilder<Tick>().BeforeStep<StepA>()
-                .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+                .HandlersOf(typeof(ITestReaction<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
             new PipelineBuilder<Tick>().BeforeStep<StepB>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
 
@@ -69,11 +71,11 @@ public sealed class BusTests {
     }
 
     [Test]
-    public async Task A_step_of_each_pipeline_runs_one_time_for_two_pipelines_of_one_type() {
+    public async Task An_added_step_runs_one_time_in_the_first_reached_pipeline() {
         using var services = Services([
             new PipelineBuilder<Tick>()
-                .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>()
+                .HandlersOf(typeof(ITestReaction<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+            new PipelineBuilder<IMessage>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
         ], s => s.AddPipelineStep<StepC>());
 
@@ -86,7 +88,7 @@ public sealed class BusTests {
     public async Task A_rejection_in_the_first_pipeline_of_a_type_stops_the_second() {
         using var services = Services(
             new PipelineBuilder<Tick>().BeforeStep<RejectStep>()
-                .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+                .HandlersOf(typeof(ITestReaction<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
             new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
 
@@ -99,10 +101,10 @@ public sealed class BusTests {
     [Test]
     public void A_second_pipeline_of_one_type_with_the_same_filter_fails() {
         var services = new ServiceCollection()
-            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>)));
+            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestReaction<>)));
 
         var error = Assert.Throws<InvalidOperationException>(() => services
-            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>))));
+            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestReaction<>))));
 
         Assert.That(error!.Message, Does.Contain("with the same filters"));
     }
@@ -129,13 +131,13 @@ public sealed class BusTests {
     }
 
     [Test]
-    public async Task A_message_with_a_value_and_no_pipeline_with_one_handler_gives_an_error() {
+    public async Task A_message_with_a_value_gets_it_from_its_responder_in_a_pipeline_with_many_handlers() {
         using var services = Services(A().Handlers(typeof(Answer)));
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Question());
 
-        Assert.That(result.Error?.Code, Is.EqualTo("message.no_value"));
+        Assert.That(result.Value, Is.EqualTo(42));
     }
 
     [Test]
@@ -189,7 +191,7 @@ public sealed class BusTests {
         var pipeline = new PipelineBuilder<IA>().ValidatorsOf(typeof(EndingValidator<>))
             .Handlers(typeof(OfBoth)).Build(services);
 
-        var result = await pipeline.SendAsync<Unit>(new Both());
+        var result = await pipeline.SendAsync(new Both());
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(Lines(services), Is.EqualTo(new[] { "end" }));
@@ -262,12 +264,12 @@ public sealed class BusTests {
         return services.BuildServiceProvider();
     }
 
-    static async Task<Result<Unit>> Publish(IServiceProvider services, IMessage<Unit> message) {
+    static async Task<Result> Publish(IServiceProvider services, IMessage message) {
         using var scope = services.CreateScope();
         return await scope.ServiceProvider.GetRequiredService<IBus>().Publish(message);
     }
 
-    static Task<Result<Unit>> Publish(IServiceScope scope, IMessage<Unit> message) =>
+    static Task<Result> Publish(IServiceScope scope, IMessage message) =>
         scope.ServiceProvider.GetRequiredService<IBus>().Publish(message);
 
     static IReadOnlyList<string> Lines(IServiceProvider services) => services.GetRequiredService<BusLog>().Lines;
@@ -276,7 +278,7 @@ public sealed class BusTests {
         public List<string> Lines { get; } = [];
     }
 
-    public interface IA : IMessage<Unit>;
+    public interface IA : IMessage;
 
     public interface IB : IA;
 
@@ -284,7 +286,7 @@ public sealed class BusTests {
 
     public sealed record Both : IB, IC;
 
-    public sealed record Tick : IMessage<Unit>;
+    public sealed record Tick : IMessage;
 
     public sealed record Question : ICommand<int>;
 
@@ -328,32 +330,46 @@ public sealed class BusTests {
         }
     }
 
-    public sealed class OfBoth(BusLog log) : ITestHandler<IB, Unit>, ITestHandler<IC, Unit> {
+    public sealed class OfBoth(BusLog log) : IHandler<IB>, IHandler<IC> {
         public TriggerScope? Scope => TriggerScope.EachPublish;
 
         public int Priority => 0;
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IB> envelope) => Run();
+        public Task<Result> HandleAsync(IEnvelope<IB> envelope) => Run();
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IC> envelope) => Run();
+        public Task<Result> HandleAsync(IEnvelope<IC> envelope) => Run();
 
-        Task<Result<Unit>> Run() {
+        Task<Result> Run() {
             log.Lines.Add("handler");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
-    public sealed class OfTick(BusLog log) : ITestHandler<Tick, Unit> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Tick> envelope) {
+    public abstract class LogReaction<TMessage>(BusLog log, string line) : ITestReaction<TMessage>
+        where TMessage : class, IMessage {
+        public Task<Result> HandleAsync(IEnvelope<TMessage> envelope) {
+            log.Lines.Add(line);
+            return Task.FromResult(Result.Success);
+        }
+    }
+
+    public sealed class OfA(BusLog log) : LogReaction<IA>(log, "a");
+
+    public sealed class OfB(BusLog log) : LogReaction<IB>(log, "b");
+
+    public sealed class OfC(BusLog log) : LogReaction<IC>(log, "c");
+
+    public sealed class OfTick(BusLog log) : ITestReaction<Tick> {
+        public Task<Result> HandleAsync(IEnvelope<Tick> envelope) {
             log.Lines.Add("tick");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
-    public sealed class ViewOfTick(BusLog log) : ITestHandler<Tick, Unit> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Tick> envelope) {
+    public sealed class ViewOfTick(BusLog log) : ITestReaction<Tick> {
+        public Task<Result> HandleAsync(IEnvelope<Tick> envelope) {
             log.Lines.Add("view");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
@@ -362,12 +378,12 @@ public sealed class BusTests {
             Task.FromResult<Result<int>>(42);
     }
 
-    public sealed class ContextProbe : ITestHandler<IA, Unit> {
+    public sealed class ContextProbe : ITestReaction<IA> {
         public SynchronizationContext? Seen { get; private set; }
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IA> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<IA> envelope) {
             Seen = SynchronizationContext.Current;
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 

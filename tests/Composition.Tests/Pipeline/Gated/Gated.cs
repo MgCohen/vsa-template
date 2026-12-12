@@ -10,6 +10,8 @@ public sealed record Opened : IGated, IOpen;
 
 public sealed record Shut : IGated;
 
+public interface IGatedReaction : IHandler<IGated>;
+
 public interface ILeftGate : IMessage;
 
 public interface IRightGate : IMessage;

@@ -81,3 +81,26 @@ public sealed class PingModule : Module {
     protected override void Configure(IServiceCollection services) =>
         services.AddPipeline(new PipelineBuilder<Pinged>());
 }
+
+public sealed class UnitBasePresenterTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new Glow.GlowModule());
+
+    [Test]
+    public async Task An_event_that_only_a_presenter_handles_is_held_when_the_handlers_do_not_run() {
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Glowed());
+
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+        Assert.That(Events.Published, Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public async Task An_end_of_the_run_in_the_event_pipeline_also_stops_the_presenter_pipeline() {
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Flared());
+
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+    }
+}

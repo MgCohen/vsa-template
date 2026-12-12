@@ -11,6 +11,7 @@ public sealed class StepPriorityTests {
     [Test]
     public async Task A_step_with_a_priority_below_validation_runs_before_the_validators() {
         using var run = Services(new PipelineBuilder<Move>().SingleHandler()
+            .Scope(TriggerScope.EachPipeline)
             .Handlers(typeof(MoveHandler))
             .BeforeStep<TagStep>()
             .BeforeStep<EnterLock>(LockPriority)

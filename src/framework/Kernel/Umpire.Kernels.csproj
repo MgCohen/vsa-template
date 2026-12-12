@@ -21,7 +21,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Vsa" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
     <InternalsVisibleTo Include="Umpire.Hosts.Web" />
     <InternalsVisibleTo Include="Umpire.Hosts.Console" />
     <InternalsVisibleTo Include="Umpire.Cli" />

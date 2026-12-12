@@ -62,16 +62,16 @@ public sealed class ReactionRuleTests {
     }
 
     [Test]
-    public async Task A_failed_reaction_of_a_message_with_a_response_keeps_a_typed_outcome() {
+    public async Task A_failed_reaction_next_to_the_responder_does_not_change_the_response() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Tap>()
-            .Handlers(typeof(FailedTapReaction))
+            .Handlers(typeof(FailedTapReaction), typeof(TapResponder))
             .AfterStep<ResultProbe>()
             .Build(services);
 
         var result = await pipeline.SendAsync<Unit>(new Tap());
 
-        Assert.That(result.Error?.Code, Is.EqualTo("tap.failed"));
+        Assert.That(result.IsSuccess, Is.True);
         Assert.That(services.GetRequiredService<Reactions>().Lines, Is.EqualTo(new[] { "result:Result`1" }));
     }
 
@@ -89,16 +89,17 @@ public sealed class ReactionRuleTests {
     }
 
     [Test]
-    public void A_message_with_an_int_response_and_only_a_reaction_stops_the_start_with_no_one_handler_pipeline() {
+    public void A_message_with_an_int_response_and_only_a_reaction_gives_the_no_handler_finding_at_the_start() {
         using var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(new OnlyReactionsModule())))
+            .AddSingleton(new MessageChecks { NoHandler = MessageCheckLevel.Error })
             .AddPipeline(new PipelineBuilder<Counted>().Handlers(typeof(ICountedReaction)))
             .BuildServiceProvider();
 
         var error = Assert.Throws<InvalidOperationException>(() => MessageStart.Check(services));
 
         Assert.That(error!.Message, Does.StartWith(
-            $"{typeof(ICountedReaction).FullName} handles Counted, which returns Int32, and no pipeline with one handler runs Counted"));
+            $"{typeof(Counted).FullName} returns Int32, and it has no responder, so its reactions do not run."));
     }
 
     [Test]
@@ -192,6 +193,10 @@ public sealed class ReactionRuleTests {
 
         public Task<Result> HandleAsync(IEnvelope<Tap> envelope) =>
             Task.FromResult<Result>(new Error("tap.failed", "The tap failed."));
+    }
+
+    public sealed class TapResponder : ITestHandler<Tap, Unit> {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<Tap> envelope) => Task.FromResult<Result<Unit>>(Unit.Value);
     }
 
     public sealed class DerivedRangReaction(Reactions reactions) : ITestReaction<Rang> {
