@@ -20,12 +20,18 @@ public sealed class TestBus : IAsyncDisposable {
 
     public static TestBus Start(Module module, params PipelineBuilder[] pipelines) => Start([module], pipelines);
 
-    public static TestBus Start(IReadOnlyList<Module> modules, params PipelineBuilder[] pipelines) {
+    public static TestBus Start(IReadOnlyList<Module> modules, params PipelineBuilder[] pipelines) =>
+        Start(modules, _ => { }, pipelines);
+
+    public static TestBus Start(IReadOnlyList<Module> modules, Action<IServiceCollection> more, params PipelineBuilder[] pipelines) {
         var host = new BusHost();
         var app = AppBuilder<BusApp>.WithHost(host)
             .WithModules(new FixedModules([.. modules]))
             .WithSettings(new NoSettings())
-            .WithServices(services => Add(services, pipelines))
+            .WithServices(services => {
+                Add(services, pipelines);
+                more(services);
+            })
             .Run();
         return new TestBus(app, host);
     }
