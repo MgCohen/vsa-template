@@ -935,23 +935,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.ServiceCollectionExtensions",
-      "paths": ["Kernel/Services/ServiceCollectionExtensions.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Replace(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use System.Collections.Generic.ICollection`1@netstandard",
-        "use System.InvalidOperationException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.String@netstandard",
-        "use System.Type@netstandard"
-      ]
-    },
-    {
       "ref": "Umpire.Kernels.ServiceImplementation",
       "paths": ["Kernel/Scan/ServiceImplementation.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
