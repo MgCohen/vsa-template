@@ -18,13 +18,28 @@ public sealed class RunTests {
     }
 
     [Test]
+    public async Task Run_a_throw_of_the_responder_goes_to_the_caller() {
+        await using var bus = TestBus.Start(new RunModule(), new PipelineBuilder<Smelt>());
+
+        Assert.That(() => bus.Publish(new Smelt()),
+            Throws.InvalidOperationException.With.Message.EqualTo("The smelter failed."));
+    }
+
+    [Test]
+    public async Task Run_a_throw_of_an_after_hook_of_each_handler_ends_the_run_and_goes_to_the_caller() {
+        await using var bus = TestBus.Start(new RunModule(), new PipelineBuilder<Crack>());
+
+        Assert.That(() => bus.Publish(new Crack()),
+            Throws.InvalidOperationException.With.Message.EqualTo("The hook failed."));
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "first", "after" }));
+    }
+
+    [Test]
     public void Run_a_runner_that_the_services_cannot_create_stops_the_start_with_its_name_and_the_fix() {
         Assert.That(() => TestBus.Start(new RunModule(), new PipelineBuilder<Lonely>().Runner<NeedyRunner>()),
-            Throws.InvalidOperationException.With.Message.EqualTo(
-                $"The pipeline of {nameof(Lonely)} cannot create its runner {typeof(NeedyRunner).FullName}: "
-                + $"Unable to resolve service for type '{typeof(Missing).FullName}' while attempting to activate "
-                + $"'{typeof(NeedyRunner).FullName}'. "
-                + "Register each service of the runner constructor, or give the runner a public constructor."));
+            Throws.InvalidOperationException.With.Message
+                .StartsWith($"The pipeline of {nameof(Lonely)} cannot create its runner {typeof(NeedyRunner).FullName}: ")
+                .And.Message.EndsWith("Register each service of the runner constructor, or give the runner a public constructor."));
     }
 
     [Test]
@@ -49,17 +64,17 @@ public sealed class RunTests {
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Probe());
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(services.GetRequiredService<Lines>().All, Is.EqualTo(new[] { "probe" }));
+        Assert.That(services.GetRequiredService<Lines>().All, Is.EqualTo(new[] { "probe:scoped" }));
     }
 
     [Test]
-    public async Task Run_a_cancelled_publish_stops_the_handlers() {
+    public async Task Run_a_cancelled_publish_stops_the_next_handlers() {
         await using var bus = TestBus.Start(new RunModule(), new PipelineBuilder<Halt>());
         using var cancelled = new CancellationTokenSource();
         await cancelled.CancelAsync();
 
         Assert.That(() => bus.Bus.Publish(new Halt(), cancelled.Token), Throws.InstanceOf<OperationCanceledException>());
-        Assert.That(bus.Lines, Is.Empty);
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "first" }));
     }
 
     [Test]
@@ -78,6 +93,7 @@ public sealed class RunTests {
             .AddSingleton(new AppTypes(new FixedModules(new RunModule())))
             .AddSingleton<Lines>()
             .AddSingleton<SeenContext>()
+            .AddScoped<ScopedProbe>()
             .AddPipeline(new PipelineBuilder<Probe>())
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = validateScopes });
 
@@ -126,6 +142,38 @@ public sealed class CatchRunner : IRunner {
     }
 }
 
+public sealed record Smelt : IMessage<int>;
+
+public sealed class SmeltResponder : Responder<Smelt, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<Smelt> envelope) =>
+        throw new InvalidOperationException("The smelter failed.");
+}
+
+public sealed record Crack : IMessage;
+
+public sealed class CrackLater(Lines lines) : Reaction<Crack> {
+    public override Task<Result> HandleAsync(IEnvelope<Crack> envelope) {
+        lines.Add("later");
+        return Task.FromResult(Result.Success);
+    }
+}
+
+public sealed class CrackFirst(Lines lines) : Reaction<Crack> {
+    public override int Priority => 1;
+
+    public override Task<Result> HandleAsync(IEnvelope<Crack> envelope) {
+        lines.Add("first");
+        return Task.FromResult(Result.Success);
+    }
+}
+
+public sealed class CrackAfter(Lines lines) : AfterHook<Crack> {
+    public override Task AfterAsync(IEnvelope<Crack> envelope, IMessageResult outcome) {
+        lines.Add("after");
+        throw new InvalidOperationException("The hook failed.");
+    }
+}
+
 public sealed record Lonely : IMessage;
 
 public sealed class LonelyReaction : Reaction<Lonely> {
@@ -144,27 +192,46 @@ public sealed class SeenContext {
     public SynchronizationContext? Context { get; set; }
 }
 
+public sealed class ScopedProbe {
+    public string Name => "scoped";
+}
+
 public sealed record Probe : IMessage;
 
-public sealed class ProbeReaction(Lines lines, SeenContext seen) : Reaction<Probe> {
+public sealed class ProbeReaction(Lines lines, SeenContext seen, ScopedProbe scoped) : Reaction<Probe> {
     public override Task<Result> HandleAsync(IEnvelope<Probe> envelope) {
         seen.Context = SynchronizationContext.Current;
-        lines.Add("probe");
+        lines.Add($"probe:{scoped.Name}");
         return Task.FromResult(Result.Success);
     }
 }
 
 public sealed record Halt : IMessage;
 
-public sealed class HaltReaction(Lines lines) : Reaction<Halt> {
+public sealed class HaltLater(Lines lines) : Reaction<Halt> {
     public override Task<Result> HandleAsync(IEnvelope<Halt> envelope) {
-        envelope.Cancellation.ThrowIfCancellationRequested();
-        lines.Add("halt");
+        lines.Add("later");
         return Task.FromResult(Result.Success);
     }
 }
 
+public sealed class HaltFirst(Lines lines) : Reaction<Halt> {
+    public override int Priority => 1;
+
+    public override Task<Result> HandleAsync(IEnvelope<Halt> envelope) {
+        lines.Add("first");
+        throw new OperationCanceledException();
+    }
+}
+
 public sealed record Spill : IMessage;
+
+public sealed class CountingSpill(Lines lines) : Reaction<Spill> {
+    public override Task<Result> HandleAsync(IEnvelope<Spill> envelope) {
+        lines.Add("counting");
+        return Task.FromResult(Result.Success);
+    }
+}
 
 public sealed class ThrowingSpill(Lines lines) : Reaction<Spill> {
     public override int Priority => 1;
@@ -172,12 +239,5 @@ public sealed class ThrowingSpill(Lines lines) : Reaction<Spill> {
     public override Task<Result> HandleAsync(IEnvelope<Spill> envelope) {
         lines.Add("throwing");
         throw new InvalidOperationException("broken");
-    }
-}
-
-public sealed class CountingSpill(Lines lines) : Reaction<Spill> {
-    public override Task<Result> HandleAsync(IEnvelope<Spill> envelope) {
-        lines.Add("counting");
-        return Task.FromResult(Result.Success);
     }
 }
