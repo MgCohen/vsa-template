@@ -14,6 +14,8 @@ public sealed class RepositoryConfigTests {
         ["src/framework/Hosts/Console/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/Hosts/Web/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/Kernel/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/libraries/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/libraries/Types/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/tooling/Files/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },

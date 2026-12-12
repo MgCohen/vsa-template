@@ -14,7 +14,8 @@
     "Umpire.Engine.Versions",
     "Umpire.Files",
     "Umpire.Kernels.Definition",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages.Contracts",
+    "Umpire.Types"
   ],
   "types": [
     {
@@ -2287,7 +2288,7 @@
         "use System.StringComparer@netstandard",
         "use System.Type@netstandard",
         "use Umpire.Architecture.Definition@Umpire.Architecture",
-        "use Umpire.Utility.LoadedTypes@Umpire.Kernels"
+        "use Umpire.Kernels.Kernel@Umpire.Kernels"
       ]
     },
     {
@@ -3156,7 +3157,7 @@
         "use Umpire.CheckModel.ArchCheck",
         "use Umpire.CheckModel.AreCheck",
         "use Umpire.CheckModel.DataCheck",
-        "use Umpire.Utility.LoadedTypes@Umpire.Kernels"
+        "use Umpire.Utility.LoadedTypes@Umpire.Types"
       ]
     },
     {

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The type operations below the kernel and the definition API: the load-safe type read, the closed generic base and the
+       close of an open generic. It references no project. It is a portable layer, so it targets netstandard2.0. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The type operations of Umpire.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Kernels" />
+    <InternalsVisibleTo Include="Composition.Tests" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

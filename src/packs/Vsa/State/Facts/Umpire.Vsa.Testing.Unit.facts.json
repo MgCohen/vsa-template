@@ -13,6 +13,7 @@
     "Umpire.Architecture",
     "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts",
+    "Umpire.Types",
     "Umpire.Vsa.Definition"
   ],
   "types": [
@@ -363,8 +364,8 @@
         "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Utility.ClosedBase@Umpire.Kernels",
-        "use Umpire.Utility.LoadedTypes@Umpire.Kernels",
+        "use Umpire.Utility.ClosedBase@Umpire.Types",
+        "use Umpire.Utility.LoadedTypes@Umpire.Types",
         "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",

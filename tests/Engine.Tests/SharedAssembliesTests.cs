@@ -6,7 +6,8 @@ public sealed class SharedAssembliesTests {
     [TestCase("Umpire.Architecture")]
     [TestCase("Umpire.Kernels")]
     [TestCase("umpire.kernels")]
-    public void The_definition_and_the_kernel_are_shared_with_the_loaded_app(string assembly) =>
+    [TestCase("Umpire.Types")]
+    public void The_definition_the_kernel_and_their_libraries_are_shared_with_the_loaded_app(string assembly) =>
         Assert.That(SharedAssemblies.Contains(assembly), Is.True);
 
     [Test]
