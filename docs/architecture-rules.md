@@ -341,7 +341,7 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 
 `Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<IBus>()` in `Configure`, and give the result of each command.
 
-A handler whose service the test host cannot make gives a fault result of `Publish`, not a throw.
+If the test host cannot make a service of a reaction (for example an event handler), `Publish` gives a fault result, not a throw. If it cannot make a service of a responder (a request or command handler), the exception goes to the caller, unless the pipeline has `ThrowStop.LocalRun`.
 
 The reaction `RecordEvents` makes four differences between a unit test and the app (`tests/Rules.Tests/LampTests.cs`):
 

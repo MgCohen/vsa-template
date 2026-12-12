@@ -105,7 +105,7 @@ sealed class RangHandler(RingLog log) : IntegrationEventHandler<Rang> {
 
 - The bus calls the handler through the contract of its message type, not the run-time type of the message. Thus one class can handle many message types, for example a presenter.
 - A handler of a base message type also handles each derived message.
-- `IHandler` is a marker with no members. A class that implements only the marker is not a handler: the type scan and `.Handlers(...)` stop with an error.
+- `IHandler` declares no member of its own: it has only `Scope` and `Priority` from `IBehaviour`. A class that implements only `IHandler` is not a handler. The type scan ignores it, and `.Handlers(...)` stops with an error.
 
 #### Open handlers
 
